@@ -62,6 +62,29 @@
         // Source passages are transfer exam material, never the learned unit passage.
         return { context: c, conceptId: `reading-skill:${skills[0]}`, kind: 'reading-skill', skill: skills[0], label: SKILLS[skills[0]] };
     }
+    function adaptive(rows, user, now = Date.now()) {
+        const exam = rows.filter(({ published, payload: e }) => published === true && e?.userId === user
+            && e.kind === 'mock' && e.status === 'submitted' && !e.integrity?.translationDetected && !e.translationDetected
+            && e.submittedAt <= now && e.submittedAt >= now - 28 * 86400000
+            && e.questions?.length && e.questions.length === e.initialAttempts?.length)
+            .sort((a, b) => b.payload.submittedAt - a.payload.submittedAt)[0]?.payload;
+        if (!exam) return null;
+        const questions = new Map(exam.questions.map(q => [q.id, q])), seen = new Set(), counts = {}, units = {};
+        for (const attempt of exam.initialAttempts) {
+            const q = questions.get(attempt.questionId);
+            if (!q || seen.has(q.id) || q.subject !== attempt.subject) return null;
+            seen.add(q.id);
+            if (typeof attempt.correct !== 'boolean' || attempt.status === 'pending' || q.answerFormat === 'english-form') continue;
+            const count = counts[q.subject] ||= { total: 0, correct: 0 };
+            count.total++;
+            count.correct += Number(attempt.correct);
+            if (!attempt.correct && q.context?.unitId) {
+                const quizType = root.SmartStudy?.LearningBudgetPolicy?.quizType(q.subject, q);
+                (units[q.subject] ||= []).push({ ...q.context, quizType });
+            }
+        }
+        return { assessmentId: exam.assessmentId, expiresAt: exam.submittedAt + 28 * 86400000, counts, units };
+    }
     function analyze(snapshot, suppliedCatalogs) {
         const result = { components: Object.fromEntries(SUBJECTS.map(s => [s, { correct: 0, total: 0 }])), targets: [], unmapped: [] };
         if (!snapshot || snapshot.status !== 'submitted' || !text(snapshot.assessmentId) || !time(snapshot.submittedAt)) return result;
@@ -186,7 +209,7 @@
         output.reason = output.completed ? '서로 다른 날의 새 문제와 하루 뒤 확인을 마쳤어요.' : !review.reviewDone ? '원래 시험 문제를 먼저 복습해요.' : incompleteMetadata && !evidence.length ? '첫 제출과 새 문제 정보를 더 확인해야 해요.' : successful.length ? '다른 날에 새 문제로 한 번 더 확인해요.' : '같은 개념의 새 문제 첫 답안을 모으고 있어요.';
         return output;
     }
-    const api = Object.freeze({ analyze, progress, fingerprint, matchAttempt, version, thresholds });
+    const api = Object.freeze({ adaptive, analyze, progress, fingerprint, matchAttempt, version, thresholds });
     root.SmartStudy = root.SmartStudy || {}; root.SmartStudy.MockLearningPolicy = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -79,8 +79,9 @@
         const due = dueWrongWordIds();
         // Review mode practises every unmastered wrong word of the level; a normal quiz covers the unit.
         const words = reviewMode ? levelWords().filter(word => due.includes(word.id)) : unitWords();
-        questions = KoreanVocabQuiz.build({ words, pool: levelWords(), count: reviewMode ? Math.min(10, Math.max(5, words.length)) : 10, priority: due,
-            rank: window.QuizExposure?.select ? candidates => QuizExposure.select(window.SmartStudy.LocalRepository.getActiveUser(), SUBJECT, candidates, candidates.length, { review: reviewMode }).items : undefined });
+        const count = reviewMode ? Math.min(10, Math.max(5, words.length)) : 10;
+        questions = KoreanVocabQuiz.build({ words, pool: levelWords(), count, priority: due,
+            rank: window.QuizExposure?.select ? candidates => QuizExposure.select(window.SmartStudy.LocalRepository.getActiveUser(), SUBJECT, candidates, count, { review: reviewMode, key: item => item.wordId }).items : undefined });
         if (!questions.length) { alert(reviewMode ? '복습할 어휘 오답이 없습니다.' : '이 단원의 퀴즈를 준비하지 못했습니다.'); renderStudy(); return; }
         questionIndex = 0; score = 0; attempts = []; sessionId = `${SUBJECT}-${Date.now()}`; startTime = Date.now(); mode = 'quiz';
         quizActiveTimer?.destroy();

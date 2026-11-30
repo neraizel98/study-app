@@ -179,8 +179,9 @@ function startQuiz(customList) {
     if (window.HanjaQuiz) {
         const sourceWords = quizWords, optionPool = isReviewMode || customList ? Object.values(vocabHanja).flat() : vocabHanja[currentLevel] || [];
         const dueCharacters = typeof WrongNote !== 'undefined' ? (WrongNote.getAll().hanja || []).filter(w => !w.deleted && !w.invalid && (!w.isMastered || LearningPolicy.isDue(w))).map(w => w.hanja) : [];
-        quizWords = HanjaQuiz.select({ words: sourceWords, pool: optionPool, count: customList || reviewWords ? sourceWords.length : 10, priority: dueCharacters,
-            rank: window.QuizExposure?.select ? candidates => QuizExposure.select(window.SmartStudy.LocalRepository.getActiveUser(), 'hanja', candidates, candidates.length, { review: isReviewMode || !!customList }).items : undefined });
+        const count = customList || reviewWords ? sourceWords.length : 10;
+        quizWords = HanjaQuiz.select({ words: sourceWords, pool: optionPool, count, priority: dueCharacters,
+            rank: window.QuizExposure?.select ? candidates => QuizExposure.select(window.SmartStudy.LocalRepository.getActiveUser(), 'hanja', candidates, count, { review: isReviewMode || !!customList, key: item => item.hanja }).items : undefined });
     }
     if (!quizWords.length) { alert('이 범위에서 출제할 수 있는 한자 문제가 없습니다.'); return; }
     quizIndex = 0;

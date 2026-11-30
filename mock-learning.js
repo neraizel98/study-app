@@ -2,6 +2,7 @@
     'use strict';
     const app = root.SmartStudy = root.SmartStudy || {};
     let state = null;
+    let adaptation = null;
     let generation = 0;
     const queues = new Map();
     const copy = value => JSON.parse(JSON.stringify(value));
@@ -57,7 +58,8 @@
     }
     function signature(user) {
         const current = getState(user);
-        return current ? JSON.stringify([current.signature, app.MockLearningPolicy.version, current.targets.map(t => [t.id, t.progress.stage, t.progress.completed])]) : null;
+        const automatic = adaptationFor(user);
+        return current || automatic ? JSON.stringify([automatic?.assessmentId, current?.signature, app.MockLearningPolicy.version, current?.targets.map(t => [t.id, t.progress.stage, t.progress.completed])]) : null;
     }
     function serial(user, action) {
         const run = (queues.get(user) || Promise.resolve()).catch(() => {}).then(action);
@@ -135,6 +137,13 @@
     async function refresh(user) {
         const request = ++generation;
         let next = null;
+        let automatic;
+        try {
+            const rows = await app.MockPublication.list?.(user, { weeks: 5 });
+            if (rows) automatic = app.MockLearningPolicy.adaptive(rows, user);
+        } catch (error) {
+            console.warn('모의고사 자동 보충 자료를 불러오지 못했습니다.', error);
+        }
         try {
             const settings = await app.MockLearningRepository.get(user);
             if (settings?.confirmedUnassisted && settings.assessmentId) {
@@ -151,6 +160,7 @@
             console.warn('영어 진단 기준을 불러오지 못했습니다.', error);
         }
         if (request !== generation || !active(user)) return null;
+        if (automatic !== undefined) adaptation = automatic ? { ...automatic, user } : null;
         state = next;
         if (next) {
             try { await sync(user); }
@@ -191,6 +201,29 @@
         return null;
     }
 
-    app.MockLearning = { refresh, recommend, signature, getState, recordReview, reviewEvents, sync };
+    function adaptationFor(user) {
+        return active(user) && adaptation?.user === user && Date.now() <= adaptation.expiresAt ? adaptation : null;
+    }
+
+    function recommendUnit(user, subject, choices, contextKey) {
+        const data = adaptationFor(user), count = data?.counts[subject];
+        if (!count || count.total < 4 || count.correct / count.total >= 0.7) return null;
+        const misses = (data.units[subject] || []).map(context => contextKey(subject, context));
+        const ranked = choices.map(choice => ({ choice, wrong: misses.filter(key => key === contextKey(subject, choice.context)).length }));
+        const strongest = ranked.sort((a, b) => b.wrong - a.wrong)[0];
+        if (!(strongest?.wrong >= 2)) return null;
+        const types = new Map();
+        for (const item of data.units[subject]) {
+            if (item.quizType && contextKey(subject, item) === contextKey(subject, strongest.choice.context)) {
+                types.set(item.quizType, (types.get(item.quizType) || 0) + 1);
+            }
+        }
+        const priority = type => ['reference', 'evidence', 'inference'].includes(type) ? 1 : 0;
+        const quizFocus = [...types].sort(([a, x], [b, y]) => y - x || priority(b) - priority(a))[0]?.[0];
+        const skill = subject === 'english_reading' ? quizFocus : null;
+        return { ...strongest.choice, skill, quizFocus, dailyRotation: true, reason: '모의고사에서 틀린 내용이 많았던 단원을 복습해요.' };
+    }
+
+    app.MockLearning = { refresh, recommend, recommendUnit, adaptationFor, signature, getState, recordReview, reviewEvents, sync };
     if (typeof module !== 'undefined' && module.exports) module.exports = app.MockLearning;
 })(typeof window !== 'undefined' ? window : globalThis);
