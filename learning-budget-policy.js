@@ -19,7 +19,12 @@
         }
         if(subject==='english'){
             const type=item.qType||item.questionType;
-            return type===1?'meaning':type===2||type===8?'context':typeof type==='string'?type:null;
+            if(type===1||type==='definition')return 'meaning';
+            if(type===2||type===8)return 'context';
+            if(typeof type==='string')return type;
+            if(String(item.conceptId||'').startsWith('word-definition:')||item.sourceType==='학습한 단어 뜻 확인')return 'meaning';
+            if(['학습한 단어 · 미출제 예문 빈칸','학습한 예문 빈칸 재확인'].includes(item.sourceType))return 'context';
+            return null;
         }
         return item.skill||item.questionType||String(item.conceptId||'').replace(/^reading:|^reading-skill:/,'')||item.type||null;
     }

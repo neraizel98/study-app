@@ -7,6 +7,8 @@ vm.runInContext(fs.readFileSync('learning-budget-policy.js','utf8'),c);
 {
  const policy=c.SmartStudy.LearningBudgetPolicy;
  const original=policy.activeTask;
+ assert.equal(policy.quizType('english',{conceptId:'word-definition:sample'}),'meaning');
+ assert.equal(policy.quizType('english',{conceptId:'word:sample',sourceType:'학습한 단어 · 미출제 예문 빈칸'}),'context');
  const focus={english:'context',grammar:'lesson:1',english_reading:'reference',reading:'evidence',korean_vocab:'blank',math:'gcd',math_formula:'calculation',hanja:'reverse',science:'inference'};
  const matching={english:{qType:2},grammar:{lessonIndex:1},english_reading:{type:'reference'},reading:{skill:'evidence'},korean_vocab:{type:'blank'},math:{generator:'gcd'},math_formula:{noteType:'calculation'},hanja:{questionType:'reverse'},science:{skill:'inference'}};
  for(const subject of Object.keys(focus)){
