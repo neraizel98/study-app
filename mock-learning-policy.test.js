@@ -2,6 +2,21 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const P = require('./mock-learning-policy.js');
 const DAY = 86400000;
+test('automatic practice uses released initial grades and separates English writing', () => {
+    const now = Date.now();
+    const subjects = ['english', 'english_reading', 'english_reading', 'math', 'hanja', 'science', 'reading'];
+    const questions = subjects.map((subject, i) => ({ id: String(i), subject, context: { unitId: subject } }));
+    questions[2].answerFormat = 'english-form';
+    const payload = { assessmentId: 'released', userId: 'learner', kind: 'mock', status: 'submitted', submittedAt: now,
+        questions, initialAttempts: questions.map(({id, subject}) => ({questionId:id, subject, correct:subject==='english'})) };
+    const released = { published:true, payload };
+    const result = P.adaptive([released, { published:false, payload:{...payload, assessmentId:'hidden'} }], 'learner', now);
+    assert.equal(result.assessmentId, 'released');
+    assert.deepEqual(result.counts.english_reading, { total:1, correct:0 });
+    for (const subject of ['math','hanja','science','reading']) assert.equal(result.units[subject][0].unitId, subject);
+    assert.equal(P.adaptive([released], 'another', now), null);
+    assert.equal(P.adaptive([released], 'learner', now+29*DAY), null);
+});
 const base = Date.parse('2026-11-01T12:00:00+09:00');
 const catalogs = {
     vocabData: { level1: [{ word: 'moon', meaning: '달' }, { word: 'sun', meaning: '태양' }], level2: [{ word: 'moon' }] },
@@ -255,3 +270,4 @@ test('wrapper does not confirm a locally failed review save', async () => {
     await assert.rejects(h.api.recordReview('learner', eventInput()), /disk full/);
     assert.equal(h.remote.size, 0); assert.equal(h.api.getState('learner').targets[0].progress.reviewDone, false);
 });
+// A released graded exam can guide each subject without exposing an unpublished round.

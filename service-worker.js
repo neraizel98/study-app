@@ -3,7 +3,7 @@
  * ============================================================
  */
 
-const CACHE_NAME = 'smart-study-20261124-parent-plan';
+const CACHE_NAME = 'smart-study-20261130-adaptive-mock';
 
 try {
     importScripts('./firebase-config.js');

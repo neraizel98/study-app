@@ -6,8 +6,25 @@
         45:Object.freeze([8,6,4,4,7,10,3,3]),
         60:Object.freeze([10,8,5,5,10,14,4,4])
     });
+    function quizType(subject, item) {
+        if(subject==='math')return item.generator||(item.requiredConceptIds?.length===1?item.requiredConceptIds[0]:null);
+        if(subject==='math_formula'){
+            const type=item.noteType||item.conceptId;
+            return ['percentage-combined','formula-quantity-conditions','formula-area-inverse','formula-area-remaining'].includes(type)?'calculation':type||null;
+        }
+        if(subject==='grammar')return Number.isInteger(item.lessonIndex)?'lesson:'+item.lessonIndex:item.conceptId||null;
+        if(subject==='hanja'){
+            if(String(item.templateFamily||item.conceptId||'').startsWith('hanja-two-clues:'))return 'reverse';
+            return item.questionType||null;
+        }
+        if(subject==='english'){
+            const type=item.qType||item.questionType;
+            return type===1?'meaning':type===2||type===8?'context':typeof type==='string'?type:null;
+        }
+        return item.skill||item.questionType||String(item.conceptId||'').replace(/^reading:|^reading-skill:/,'')||item.type||null;
+    }
     const api={
-        version:2,subjects,allocations,
+        version:2,subjects,allocations,quizType,
         scienceDomains(user,date){
             const domains=['life','physics','chemistry','earth'],weekday=new Date(date+'T12:00:00+09:00').getUTCDay();
             if(weekday>=1&&weekday<=4)return [domains[weekday-1]];

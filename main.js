@@ -460,8 +460,10 @@ function vocabularyQuestionVariants(word) {
 function selectVocabularyPractice(words, count) {
     const user = window.UserSession?.getActiveUser?.() || window.SmartStudy?.LocalRepository?.getActiveUser?.() || '';
     const candidates = words.flatMap(word => Utils.shuffle(vocabularyQuestionVariants(word)));
+    const focus = diagnosticWordFocus();
+    if (!focus) return QuizExposure.select(user, 'english', candidates, count, { review: isReviewMode, key: item => item.word }).items;
     const ranked = QuizExposure.select(user, 'english', candidates, candidates.length, { review: isReviewMode }).items;
-    const focus = diagnosticWordFocus(), chosen = [], seen = new Set();
+    const chosen = [], seen = new Set();
     const add = item => { if (item && !seen.has(item.word) && chosen.length < count) { chosen.push(item); seen.add(item.word); } };
     if (focus) add(ranked.find(item => item.word.toLowerCase() === focus));
     ranked.forEach(add); return chosen;

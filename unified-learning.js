@@ -114,6 +114,8 @@
         if(todayEntry)return {...choices.find(c=>same(c.context,todayEntry.context)),reason:'오늘 과목 화면에서 제출한 기록을 연결했어요.',todayEvidence:true};
         const diagnostic=root.SmartStudy.MockLearning?.recommend(user,subject,choices,plan.contextKey.bind(plan));
         if(diagnostic)return diagnostic;
+        const automatic=app.MockLearning?.recommendUnit(user,subject,choices,plan.contextKey.bind(plan));
+        if(automatic)return automatic;
         const english=['english','grammar','english_reading'].includes(subject);
         const wrong=local.getWrongAnswers(user)?.[subject==='math_formula'?'math':subject]||[];
         for(const item of wrong){
@@ -192,10 +194,27 @@
             const context=assigned?(assignedChoice?.context||existing?.context||null):rec?.context||null;
             const linkedPassage=subject==='english_reading'&&course&&!assigned&&!rec?.todayEvidence&&!rec?.promotedFrom&&!rec?.diagnostic&&!rec?.dailyRotation&&context?.unitId===course.unit.id?`&passage=${encodeURIComponent(course.passage.id)}`:'';
             const diagnostic=assigned?null:rec?.diagnostic||null;
-            const focus=diagnostic?.kind==='word'?'&word='+encodeURIComponent(diagnostic.word):diagnostic?.kind==='lesson'?'&lesson='+encodeURIComponent(diagnostic.lessonIndex):'';
-            return {...(existing||{}),diagnostic,id:`${p.date}-${subject}`,subject,context,minutes:allocations[p.budget][index],targetUrl:target(subject,context)+linkedPassage+focus,
+            const grammarFocus=subject==='grammar'&&String(rec?.quizFocus).match(/^lesson:(\d+)$/)?.[1];
+            const focus=diagnostic?.kind==='word'?'&word='+encodeURIComponent(diagnostic.word):diagnostic?.kind==='lesson'?'&lesson='+encodeURIComponent(diagnostic.lessonIndex):!assigned&&rec?.skill?'&skill='+encodeURIComponent(rec.skill):!assigned&&grammarFocus?'&lesson='+grammarFocus:'';
+            return {...(existing||{}),diagnostic,quizFocus:assigned?null:rec?.quizFocus||null,id:`${p.date}-${subject}`,subject,context,minutes:allocations[p.budget][index],targetUrl:target(subject,context)+linkedPassage+focus,
                 reasonText:assigned?(existing?.reasonText||'보호자가 지정한 단원을 학습해요.'):rec?.reason||'현재 학년에 맞는 자료가 없습니다.',required:Boolean(assigned),assignmentMode:assigned?'assigned':'auto',status:'ready',startedAt:null,sessionId:null,completedAt:null};
-        }).concat(original.filter(t=>t.subject==='science'));
+        }).concat(original.filter(t=>t.subject==='science').map(task=>{
+            if(task.required)return task;
+            const choices=catalog('science',{...p.profile,scienceDomain:task.domainId});
+            const focus=app.MockLearning?.recommendUnit(p.userId,'science',choices,plan.contextKey.bind(plan));
+            return focus?{...task,context:focus.context,quizFocus:focus.quizFocus||null,targetUrl:target('science',focus.context),reasonText:focus.reason}:{...task,quizFocus:null};
+        }));
+        const counts=app.MockLearning?.adaptationFor(p.userId)?.counts;
+        const config=local.getTimerConfig?.()||{};
+        for(const group of [['english','grammar','english_reading'],['reading','korean_vocab'],['math','math_formula']]){
+            const candidates=p.tasks.filter(t=>group.includes(t.subject)&&!t.required&&t.context&&counts?.[t.subject]?.total>=4)
+                .map(task=>({task,rate:counts[task.subject].correct/counts[task.subject].total})).sort((a,b)=>a.rate-b.rate);
+            const weak=candidates[0],strong=candidates[candidates.length-1];
+            if(weak?.rate<0.7&&strong?.rate>=0.85&&strong.task.minutes>Math.max(2,budgetPolicy.explicitMinimum(strong.task.subject,strong.task.context,config))){
+                strong.task.minutes--;
+                weak.task.minutes++;
+            }
+        }
         if(root.SmartStudy.MockLearning)p.diagnosticSignature=root.SmartStudy.MockLearning.signature(p.userId);
         p.curriculumVersion=1;p.recommendationVersion='20261024-internal-levels';p.placementSignature=root.SmartStudy?.SubjectProgression?JSON.stringify(['reading','grammar','english_reading'].map(subject=>root.SmartStudy.SubjectProgression.resolve(subject,root.SmartStudy.SubjectProgression.profileGroup(subject,p.profile.grade),p.userId))):null;p.allocationPolicyVersion=budgetPolicy.version;p.settingsSnapshot=plan.settingsSignature(settings);
         return plan.savePlan(p);
@@ -209,7 +228,7 @@
             if(p.tasks.some(t=>t.id===id))continue;
             const rec=recommend('science',{...p.profile,userId:p.userId,scienceDomain:domainId},evidence(p.userId),p.userId);
             if(!rec)continue;
-            p.tasks.push({id,subject:'science',domainId,context:rec.context,minutes:5,targetUrl:target('science',rec.context),
+            p.tasks.push({id,subject:'science',domainId,context:rec.context,quizFocus:rec.quizFocus||null,minutes:5,targetUrl:target('science',rec.context),
                 reasonText:rec.reason,required:false,dailyRequired:true,assignmentMode:'auto',status:'ready',startedAt:null,sessionId:null,completedAt:null});
             changed=true;
         }
@@ -229,7 +248,7 @@
         if(task.subject==='science'&&choice.context.domainId!==(task.domainId||task.context?.domainId))throw Error('오늘 과학은 같은 분야 안에서 단원을 선택해 주세요.');
         if(outgrown(performance(task.subject,choice.context,evidence(user))))throw Error('충분히 익힌 범위예요. 오늘 학습에서는 다음 범위를 선택하고, 이 범위는 자유 복습에서 풀어 주세요.');
         if(this.contextKey(task.subject,task.context)===this.contextKey(task.subject,choice.context))return p;
-        task.previousContexts=[...(task.previousContexts||[]),task.context].slice(-10);task.context=choice.context;task.diagnostic=null;task.targetUrl=target(task.subject,choice.context);task.status='ready';task.startedAt=null;task.studyConfirmed=false;task.sessionId=null;task.reasonText='선택한 범위를 공통 기록으로 확인해요.';return this.savePlan(p);
+        task.previousContexts=[...(task.previousContexts||[]),task.context].slice(-10);task.context=choice.context;task.diagnostic=null;task.quizFocus=null;task.targetUrl=target(task.subject,choice.context);task.status='ready';task.startedAt=null;task.studyConfirmed=false;task.sessionId=null;task.reasonText='선택한 범위를 공통 기록으로 확인해요.';return this.savePlan(p);
     };
     plan.refreshEvidence=function(user){
         let p=this.getPlan(user);if(!p)return oldRefresh(user);

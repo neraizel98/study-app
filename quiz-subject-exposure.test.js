@@ -3,6 +3,26 @@ const now=Date.now();let reports=[],seed=1747;const random=()=>{seed=(1664525*se
 const c={console,Date,Math:Object.assign(Object.create(Math),{random}),SmartStudy:{LocalRepository:{getActiveUser:()=> 'u',listReports:()=>reports}}};c.window=c;vm.createContext(c);
 for(const f of ['quiz-exposure.js','KoreanVocabData.js','KoreanVocabLevel1a.js','KoreanVocabLevel1b.js','KoreanVocabLevel2a.js','KoreanVocabLevel2b.js','KoreanVocabQuiz.js','VocabHanja.js','hanja-quiz.js','utils.js','MathQuizData.js','math-session-questions.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f});
 const select=(subject,items,count)=>c.QuizExposure.select('u',subject,items,count,{now});
+vm.runInContext(fs.readFileSync('learning-budget-policy.js','utf8'),c);
+{
+ const policy=c.SmartStudy.LearningBudgetPolicy;
+ const original=policy.activeTask;
+ const focus={english:'context',grammar:'lesson:1',english_reading:'reference',reading:'evidence',korean_vocab:'blank',math:'gcd',math_formula:'calculation',hanja:'reverse',science:'inference'};
+ const matching={english:{qType:2},grammar:{lessonIndex:1},english_reading:{type:'reference'},reading:{skill:'evidence'},korean_vocab:{type:'blank'},math:{generator:'gcd'},math_formula:{noteType:'calculation'},hanja:{questionType:'reverse'},science:{skill:'inference'}};
+ for(const subject of Object.keys(focus)){
+  const items=[0,1,2,3,4].map(i=>({question:'ordinary '+i,answer:'answer',wordId:String(i)}));
+  items.push({question:'targeted',answer:'answer',wordId:'0',...matching[subject]});
+  policy.activeTask=()=>null;
+  assert.equal(select(subject,items,5).items.some(q=>q.question==='targeted'),false);
+  policy.activeTask=()=>({quizFocus:focus[subject]});
+  const focused=c.QuizExposure.select('u',subject,items,5,{now,key:item=>item.wordId});
+  assert.equal(focused.items.length,5,subject);
+  assert.equal(new Set(focused.items.map(q=>q.wordId)).size,5,subject);
+  assert.equal(focused.items.filter(q=>q.question==='targeted').length,1,subject);
+  assert.equal(c.QuizExposure.select('u',subject,items,5,{now,review:true}).items.some(q=>q.question==='targeted'),false,subject);
+ }
+ policy.activeTask=original;
+}
 const record=(subject,items,id,at=now-1000)=>({sessionId:id,subject,date:at,totalQuestions:items.length,metadata:{initialAttempts:items.map(q=>({...q,questionType:q.questionType||q.type,correctAnswer:q.answer,correct:true}))}});
 const rank=subject=>rows=>select(subject,rows,rows.length).items;
 const pool=c.KoreanVocabData.allWords().filter(w=>w.levelId==='level1'),words=pool.filter(w=>w.unitId==='kv1-u1');

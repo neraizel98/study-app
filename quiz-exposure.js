@@ -47,7 +47,25 @@
  function select(user,subject,candidates,count,options={}){
   const rows=inspect(user,subject,candidates,options).map((row,index)=>({...row,index}));
   rows.sort((a,b)=>(a.count===0?0:a.count<maxNormalExposures?1:2)-(b.count===0?0:b.count<maxNormalExposures?1:2)||a.count-b.count||a.lastAt-b.lastAt||a.index-b.index);
-  const picked=rows.slice(0,Math.max(0,Math.floor(Number(count)||0))),reviewRequired=!!options.review||picked.some(row=>row.kind==='review');
+  const unique=new Set();
+  const eligible=options.key?rows.filter(row=>{const key=options.key(row.item);if(unique.has(key))return false;unique.add(key);return true;}):rows;
+  const limit=Math.max(0,Math.floor(Number(count)||0));
+  const picked=eligible.slice(0,limit);
+  const policy=root.SmartStudy?.LearningBudgetPolicy;
+  const focus=!options.review&&root.SmartStudy?.LocalRepository?.getActiveUser?.()===user&&policy?.activeTask(subject)?.quizFocus;
+  if(focus){
+   const matches=row=>policy.quizType(subject,row.item)===focus;
+   if(picked.filter(matches).length<Math.ceil(limit/2)){
+    for(let index=picked.length-1;index>=0;index--){
+     const original=picked[index];
+     if(matches(original))continue;
+     const alternate=rows.find(row=>matches(row)&&row.kind===original.kind&&!picked.includes(row)
+      &&(!options.key||picked.every((item,i)=>i===index||options.key(item.item)!==options.key(row.item))));
+     if(alternate){picked[index]=alternate;break;}
+    }
+   }
+  }
+  const reviewRequired=!!options.review||picked.some(row=>row.kind==='review');
   const items=picked.map(row=>({...row.item,exposure:{fingerprint:row.fingerprint,priorCount:row.count,kind:options.review?'review':row.kind,reviewRequired:!!options.review||row.kind==='review',policyVersion}}));
   return {items,reviewRequired,reason:reviewRequired?'최근 7일에 같은 문제를 두 번 풀어, 이번에는 복습으로 연습해요.':'새 문제를 먼저 풀고, 최근 문제는 7일 동안 두 번까지 연습해요.',freshCount:picked.filter(r=>r.kind==='fresh').length,repeatCount:picked.filter(r=>r.kind==='repeat').length,reviewCount:options.review?items.length:picked.filter(r=>r.kind==='review').length,policyVersion};
  }
