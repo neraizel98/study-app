@@ -3,7 +3,7 @@
  * ============================================================
  */
 
-const CACHE_NAME = 'smart-study-arithmetic-timer-v1';
+const CACHE_NAME = 'smart-study-daily-plan-arithmetic-v1';
 
 try {
     importScripts('./firebase-config.js');
@@ -78,7 +78,7 @@ const STATIC_ASSETS = [
     './math-arithmetic.js',
     './math-arithmetic.js?v=arithmetic-steps-v1',
     './math-arithmetic.js?v=arithmetic-timer-v1',
-    './math-arithmetic-page.js',
+    './math-arithmetic-page.js', './math-arithmetic-page.js?v=daily-plan-arithmetic-v1',
     './math-arithmetic-page.js?v=arithmetic-ui-v1',
     './math-arithmetic-page.js?v=arithmetic-steps-v1',
     './math-arithmetic-page.js?v=arithmetic-timer-v1',
@@ -302,10 +302,10 @@ const STATIC_ASSETS = [
     './math-formula-visuals.css',
     './MathFormulaTime.js',
     './learning-plan.js',
-    './unified-learning.js',
+    './unified-learning.js', './unified-learning.js?v=daily-plan-arithmetic-v1',
     './unified-learning.js?v=20261110-reading-writing',
     './today-flow.js', './today-flow.js?v=20261119-ui-polish', './today-flow.js?v=daily-arithmetic-v1',
-    './today-journey.js',
+    './today-journey.js', './today-journey.js?v=daily-plan-arithmetic-v1',
     './today-flow.css', './today-flow.css?v=20261119-ui-polish',
     './study-focus.css',
     './learning-session.js',

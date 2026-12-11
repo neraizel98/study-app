@@ -2,7 +2,7 @@
     'use strict';
     const app=root.SmartStudy, api=app?.LearningPlan, repo=app?.LocalRepository;
     if(!api||!repo)return;
-    const names={reading:'국어 독해',korean_vocab:'국어 어휘',english:'영어 단어',grammar:'영어 문법',english_reading:'영어 독해',math:'수학',math_formula:'수학 공식',hanja:'한자',science:'과학'};
+    const names={reading:'국어 독해',korean_vocab:'국어 어휘',english:'영어 단어',grammar:'영어 문법',english_reading:'영어 독해',math:'수학',math_formula:'수학 공식',hanja:'한자',science:'과학',daily_arithmetic:'오늘의 연산'};
     const contentHost=()=>document.querySelector('body > .container, body > .viewer-container, body > .quiz-container, body > main');
     const courseReturn=document.querySelector('body > a[href="english_course.html"]'),courseHost=contentHost();
     if(courseReturn?.tagName==='A'&&courseHost){courseReturn.removeAttribute('style');courseReturn.className='subject-course-return';courseHost.append(courseReturn);}
@@ -79,10 +79,6 @@
         if(task.status==='completed'&&next){
             const go=element('a','today-flow-primary',`다음 활동 · ${(app.TodayJourney?.taskName(next)||names[next.subject])} →`);go.href=api.entryUrl?api.entryUrl(user,next):next.targetUrl;
             go.onclick=()=>api.startTask(user,next.id);actions.append(go);
-        }
-        if(task.status==='completed'&&task.subject==='math'){
-            const arithmetic=element('a','today-flow-secondary','오늘의 연산 20문제 →');
-            arithmetic.href='math_arithmetic.html';actions.append(arithmetic);
         }
         const back=element('a','today-flow-secondary',done?'오늘 결과 보기': '오늘 계획 보기');back.href='today.html';actions.append(back);footer.append(actions);panel.append(footer);
         if(journey&&task.status!=='completed'){

@@ -21,6 +21,7 @@
         #resultStats {margin: 14px 0 0;}
         #resultStats div {display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--card-border);}
         #resultStats dd {margin: 0; font-weight: 750; font-variant-numeric: tabular-nums;}
+        #returnToday[hidden] {display: none;}
         .arithmetic-card .ss-meter {margin: 10px 0 20px;}
         .arithmetic-card .ss-meter[hidden] {display: none;}
         .arithmetic-question {border-bottom: 1px solid var(--card-border); padding-bottom: 16px; margin-bottom: 18px;}
@@ -49,7 +50,7 @@
     <script defer src="report.js?v=20261020-korean-vocab"></script>
     <script defer src="ui-core.js?v=20261014-redesign"></script>
     <script defer src="math-arithmetic.js?v=arithmetic-timer-v1"></script>
-    <script defer src="math-arithmetic-page.js?v=arithmetic-timer-v1"></script>
+    <script defer src="math-arithmetic-page.js?v=daily-plan-arithmetic-v1"></script>
 </head>
 <body class="subject-study">
     <main class="container arithmetic-container">
@@ -78,6 +79,7 @@
                 <div><dt>초회 정답률</dt><dd id="firstAccuracy"></dd></div>
                 <div><dt id="resultTimeLabel">총 소요 시간</dt><dd id="resultTime"></dd></div>
             </dl>
+            <a class="subject-course-return" id="returnToday" href="today.html" hidden>오늘 학습으로 돌아가기 →</a>
         </section>
         <a class="subject-course-return" href="math.html">← 수학 홈</a>
     </main>

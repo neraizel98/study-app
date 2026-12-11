@@ -57,6 +57,7 @@
             get('resultTimeLabel').textContent = summary.partialTiming ? '이어서 푼 시간' : '총 소요 시간';
             get('resultTime').textContent = duration(summary.elapsedMs);
             resultStats.hidden = false;
+            get('returnToday').hidden = false;
             return;
         }
         progress.textContent = `${state.index + 1} / ${tasks.length}문제 · ${day}`;
