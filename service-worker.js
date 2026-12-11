@@ -3,7 +3,7 @@
  * ============================================================
  */
 
-const CACHE_NAME = 'smart-study-daily-arithmetic-v1';
+const CACHE_NAME = 'smart-study-arithmetic-ui-v1';
 
 try {
     importScripts('./firebase-config.js');
@@ -77,6 +77,14 @@ const STATIC_ASSETS = [
     './math_arithmetic.html',
     './math-arithmetic.js',
     './math-arithmetic-page.js',
+    './math-arithmetic-page.js?v=arithmetic-ui-v1',
+    './styles.css?v=20261014-redesign',
+    './theme.css?v=20261104-mock-integrity',
+    './today-flow.css?v=20261014-redesign',
+    './durable-store.js?v=20261021-stabilization',
+    './local-repository.js?v=20261021-stabilization',
+    './report.js?v=20261020-korean-vocab',
+    './ui-core.js?v=20261014-redesign',
     './english.html',
     './english_reading.html',
     './GrammarVisualLessons.js?v=20261102-grammar-style',

@@ -72,6 +72,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - 데이터 동기화: Firebase (`firebase-sync.js`).
 - 테스트: `tests/*.cjs` (`node tests/<name>.cjs`로 개별 실행).
 - 기능별 설계 문서는 루트의 대문자 `*.md` 파일을 먼저 확인.
+- 새 학습·퀴즈 화면은 같은 과목의 기존 화면을 기준으로 삼는다. 공통 헤더(`ui-core.js`), 테마(`theme.css`), 카드·버튼을 우선 재사용하고 화면 전용 CSS는 필요한 배치에 한정한다. 변경 후 데스크톱·모바일에서 기존 화면과 나란히 확인한다.
 
 ## Multi-agent collaboration
 

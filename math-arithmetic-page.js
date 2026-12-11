@@ -10,6 +10,10 @@
         progress.textContent = '학생을 선택한 뒤 오늘의 연산을 시작해 주세요.';
         return;
     }
+    if (typeof AppUI !== 'undefined') AppUI.init({
+        title: '오늘의 연산',
+        subtitle: '정수·소수·분수의 곱셈과 나눗셈을 20문제 풀어요. 중간 계산부터 적어 보세요.'
+    });
     const key = `SmartStudy_DailyArithmetic_${encodeURIComponent(user)}_${day}`;
     const tasks = arithmetic.makeSet(day, user);
     function readSaved() {
@@ -22,6 +26,8 @@
     const format = { integer: '정수로 입력', decimal: '소수로 입력', fraction: '예: 3/4' };
 
     function render(focusHeading = false) {
+        get('practiceMeter').hidden = false;
+        get('practiceFill').style.width = `${state.index / tasks.length * 100}%`;
         const task = tasks[state.index];
         if (!task) {
             form.hidden = true;
