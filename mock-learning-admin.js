@@ -48,7 +48,7 @@
     const tiers = {}; for (const q of chosen.payload.questions || []) if (subjects[q.subject]) { const d = q.difficulty || '미기록'; tiers[d] = (tiers[d] || 0) + 1; }
     reference.append(node('p', 'mock-learning-meta', `출제 구성 버전: ${chosen.payload.bankVersion || '미기록'} · 영어 문항 난도: ${Object.entries(tiers).map(([k, v]) => `${({ basic: '기초', standard: '표준', challenge: '도전' })[k] || k} ${v}문항`).join(' · ') || '미기록'}`));
    } else reference.append(node('p', null, selected() ? '지정된 진단 시험이 조회 기간에 없습니다. 원래 진단 설정은 유지됩니다.' : '진단 근거 미선택 · 아래 제출 회차에서 영어 진단 기준을 직접 선택해 주세요.'));
-   reference.append(node('p', 'mock-learning-note', '영어 단어·문법·독해 보충에만 사용합니다. 기존 주별 첫 시험 추이는 유지하며, 시행 방식·출제 구성·난도가 다른 점수는 직접 비교하기 어렵습니다. 문항 수가 적은 영역은 새 문제로 추가 확인이 필요합니다. 이미 시작한 학습은 바꾸지 않습니다.'));
+   reference.append(node('p', 'mock-learning-note', '영어 단어·문법·독해 보충에만 사용합니다. 시행 방식·출제 구성·난도가 다른 점수는 직접 비교하기 어렵습니다. 문항 수가 적은 영역은 새 문제로 추가 확인이 필요합니다. 이미 시작한 학습은 바꾸지 않습니다.'));
    clear.hidden = !selected(); clear.disabled = busy;
    for (const [r, ui] of cards) {
     const active = selected() === r.assessmentId;
