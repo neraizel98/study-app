@@ -6,40 +6,54 @@
     <meta name="theme-color" content="#fbf7ef">
     <title>오늘의 연산 · 스마트학습</title>
     <link rel="stylesheet" href="styles.css?v=20261014-redesign">
+    <link rel="stylesheet" href="today-flow.css?v=20261014-redesign">
+    <link rel="stylesheet" href="theme.css?v=20261104-mock-integrity">
     <style>
-        main {max-width: 38rem; margin: 0 auto; padding: 1.25rem;}
-        .practice {padding: 1.25rem; border: 1px solid #ddd2ba; border-radius: 1rem; background: #fffdf8;}
-        .practice h2 {margin: 0;}
-        #equation {font-size: 1.55rem; font-weight: 750; margin: .65rem 0 1rem;}
-        #steps {display: grid; gap: .75rem; margin-bottom: 1rem;}
-        #steps label {display: grid; gap: .25rem;}
-        #steps input {width: 100%; max-width: 14rem; border: 1px solid #82776a; border-radius: .45rem; padding: .55rem; font: inherit;}
-        #steps input[aria-invalid="true"] {border: 2px solid #ad3020;}
-        #steps small {color: #9a2a1d;}
-        #check {background: #17684b; color: white; border: 0; border-radius: .5rem; padding: .65rem 1rem; font: inherit; cursor: pointer;}
-        #feedback {min-height: 1.5em;}
+        .subject-study .arithmetic-container {width: 100%; max-width: 600px; padding: 24px clamp(14px, 4vw, 28px) 40px;}
+        .arithmetic-container .nav-row-bottom .page-sub-title {white-space: normal;}
+        .arithmetic-card {padding: clamp(18px, 5vw, 32px);}
+        .arithmetic-progress {margin: 0; color: var(--text-sub); font-size: .9rem; font-weight: 700;}
+        .arithmetic-card .ss-meter {margin: 10px 0 20px;}
+        .arithmetic-card .ss-meter[hidden] {display: none;}
+        .arithmetic-question {border-bottom: 1px solid var(--card-border); padding-bottom: 16px; margin-bottom: 18px;}
+        .arithmetic-question h2 {margin: 0; color: var(--accent); font-size: .95rem;}
+        #equation {font-size: clamp(1.55rem, 5vw, 2rem); font-weight: 750; margin: 6px 0 0; font-variant-numeric: tabular-nums;}
+        #steps {display: grid; gap: 14px; margin-bottom: 20px;}
+        #steps label {display: grid; gap: 6px; color: var(--text); font-weight: 650;}
+        #steps input {width: 100%; min-height: 48px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--bg); color: var(--text); padding: 10px 12px; font: inherit; box-sizing: border-box;}
+        #steps input::placeholder {color: var(--text-sub); font-weight: 400;}
+        #steps input[aria-invalid="true"] {border-color: var(--wrong);}
+        #steps small, #feedback {color: var(--wrong);}
+        #steps small:empty, #feedback:empty {display: none;}
+        #feedback {margin: 10px 0 0; font-size: .9rem;}
     </style>
     <script defer src="storage-keys.js"></script>
     <script defer src="storage-events.js"></script>
     <script defer src="schema-migrations.js"></script>
     <script defer src="durable-store.js?v=20261021-stabilization"></script>
     <script defer src="local-repository.js?v=20261021-stabilization"></script>
+    <script defer src="report.js?v=20261020-korean-vocab"></script>
+    <script defer src="ui-core.js?v=20261014-redesign"></script>
     <script defer src="math-arithmetic.js"></script>
-    <script defer src="math-arithmetic-page.js"></script>
+    <script defer src="math-arithmetic-page.js?v=arithmetic-ui-v1"></script>
 </head>
-<body>
-    <main>
-        <a href="math.html">← 수학 홈</a>
-        <h1>오늘의 연산</h1>
-        <p>정수·소수·분수의 곱셈과 나눗셈을 하루 20문제 풀어요. 중간 계산부터 적어 보세요.</p>
-        <p id="progress" role="status">오늘 문제를 불러오는 중이에요.</p>
-        <form class="practice" id="practice" hidden>
-            <h2 id="type" tabindex="-1"></h2>
-            <p id="equation"></p>
-            <div id="steps"></div>
-            <button id="check" type="submit">계산 확인</button>
-            <p id="feedback" role="status"></p>
-        </form>
+<body class="subject-study">
+    <main class="container arithmetic-container">
+        <header id="app-header"><h1 class="page-main-title">오늘의 연산</h1></header>
+        <section class="ss-card arithmetic-card" aria-label="연산 연습">
+            <p class="arithmetic-progress" id="progress" role="status">오늘 문제를 불러오는 중이에요.</p>
+            <div class="ss-meter" id="practiceMeter" aria-hidden="true" hidden><i id="practiceFill"></i></div>
+            <form id="practice" hidden>
+                <div class="arithmetic-question">
+                    <h2 id="type" tabindex="-1"></h2>
+                    <p id="equation"></p>
+                </div>
+                <div id="steps"></div>
+                <button class="ss-btn ss-btn-primary" id="check" type="submit">계산 확인</button>
+                <p id="feedback" role="status"></p>
+            </form>
+        </section>
+        <a class="subject-course-return" href="math.html">← 수학 홈</a>
     </main>
 </body>
 </html>
