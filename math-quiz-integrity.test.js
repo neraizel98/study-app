@@ -16,7 +16,7 @@ class FakeElement {
     appendChild(child) { this.children.push(child); return child; }
     append(...nodes) { this.children.push(...nodes); }
     prepend(child) { this.children.unshift(child); }
-    after() {}
+    after(...nodes) { this.following = nodes; }
     replaceChildren(...nodes) { this.children = nodes; }
     setAttribute() {}
     scrollIntoView() {}
@@ -128,6 +128,8 @@ async function runMathQuiz({ integrity, mode = '' } = {}) {
         quiz.answer(1); // wrong → result
         assert.equal(active(integrity.sessions).length, 0, 'session stops when the result shows');
         assert.equal(quiz.saves.length, 1);
+        assert(quiz.document.getElementById('scoreList').following[0].children.some(node =>
+            node.tagName === 'A' && node.href === 'math_arithmetic.html'), 'saved unit result links to daily arithmetic');
         const first = quiz.saves[0][8].integrity;
         assert.deepEqual({ leaves: first.leaves, awaySeconds: first.awaySeconds, longest: first.longestAwaySeconds, kind: first.kind },
             { leaves: 2, awaySeconds: 42, longest: 30, kind: 'calculator' });
