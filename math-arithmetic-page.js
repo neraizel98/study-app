@@ -126,9 +126,14 @@
         latest?.firstChecks.forEach((value, i) => { if (typeof value === 'boolean') state.firstChecks[i] = value; });
         return true;
     }
+    function editCurrent(index, edit) {
+        const run = () => { if (state.index === index && canEdit()) edit(); };
+        return navigator.locks?.request ? navigator.locks.request(key, run) : run();
+    }
     startButton.addEventListener('click', async () => {
         if (counting || !canEdit()) return;
         if (state.startedAt) { render(true); return; }
+        const index = state.index;
         counting = true;
         startButton.disabled = true;
         countdown.hidden = false;
@@ -139,24 +144,29 @@
         countdown.hidden = true;
         counting = false;
         startButton.disabled = false;
-        if (!canEdit()) return;
-        if (!state.startedAt) {
-            state.partialTiming = state.index > 0 || state.firstChecks.some(value => typeof value === 'boolean')
-                || Boolean(state.draft?.some(value => String(value).trim()));
-            state.startedAt = Date.now();
-            repo.setPreference(key, state);
-        }
-        render(true);
+        await editCurrent(index, () => {
+            if (!state.startedAt) {
+                state.partialTiming = state.index > 0 || state.firstChecks.some(value => typeof value === 'boolean')
+                    || Boolean(state.draft?.some(value => String(value).trim()));
+                state.startedAt = Date.now();
+                repo.setPreference(key, state);
+            }
+            render(true);
+        });
     });
     form.addEventListener('input', () => {
-        if (!canEdit()) return;
-        state.draft = inputs.map(input => input.value);
-        repo.setPreference(key, state);
+        const values = inputs.map(input => input.value);
+        editCurrent(state.index, () => {
+            state.draft = values;
+            repo.setPreference(key, state);
+        });
     });
     form.addEventListener('submit', event => {
         event.preventDefault();
-        if (!canEdit()) return;
         const values = inputs.map(input => input.value);
+        editCurrent(state.index, () => submit(values));
+    });
+    function submit(values) {
         const blank = values.findIndex(value => !value.trim());
         if (blank >= 0) {
             feedback.textContent = '중간 계산과 답을 모두 입력해 주세요.';
@@ -184,7 +194,7 @@
             feedback.textContent = '표시된 계산을 고친 뒤 다시 확인해 보세요.';
             inputs[wrong].focus();
         }
-    });
+    }
     window.addEventListener('storage', event => {
         if (counting || event.key !== key || repo.getActiveUser() !== user || arithmetic.today() !== day) return;
         const latest = readSaved();
