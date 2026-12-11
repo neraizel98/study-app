@@ -660,6 +660,13 @@
                             if (window.SmartStudyCelebrate) SmartStudyCelebrate(`레벨 ${result.user.level} 달성!`, '꾸준히 쌓은 경험치로 한 단계 올라갔어요.', `Lv.${result.user.level}`); else alert(`🎊 축하합니다! 레벨 ${(result.user.level)}로 레벨업하셨습니다!`);
                         }
                     }
+                    if (!isReviewMode) {
+                        const practice = document.createElement('a');
+                        practice.href = 'math_arithmetic.html';
+                        practice.className = 'subject-course-return';
+                        practice.textContent = '오늘의 연산 20문제 풀기 →';
+                        btnArea.appendChild(practice);
+                    }
                 }, 50);
             }
 
@@ -693,7 +700,7 @@
         }
     </script>
 <script src="version-check.js?v=20261116-mock25"></script>
-<script src="parent-scope-guard.js?v=20261023-korean-reading"></script><script src="weekly-schedule.js?v=20261021-stabilization"></script><script src="KoreanVocabData.js?v=20261020-korean-vocab"></script><script src="learning-budget-policy.js?v=20261021-stabilization"></script><script src="learning-plan.js?v=20261024-internal-levels"></script><script src="unified-learning.js?v=20261106-learning-games-r2"></script><script src="today-journey.js?v=20261104-mock-learning"></script><script src="today-flow.js?v=20261021-stabilization"></script><script src="celebrate.js?v=20261014-redesign"></script>
+<script src="parent-scope-guard.js?v=20261023-korean-reading"></script><script src="weekly-schedule.js?v=20261021-stabilization"></script><script src="KoreanVocabData.js?v=20261020-korean-vocab"></script><script src="learning-budget-policy.js?v=20261021-stabilization"></script><script src="learning-plan.js?v=20261024-internal-levels"></script><script src="unified-learning.js?v=20261106-learning-games-r2"></script><script src="today-journey.js?v=20261104-mock-learning"></script><script src="today-flow.js?v=daily-arithmetic-v1"></script><script src="celebrate.js?v=20261014-redesign"></script>
 <script src="icons.js?v=20261014-scratchpad"></script><script src="scratchpad.js?v=20261014-scratchpad"></script>
 </body>
 </html>
