@@ -20,6 +20,11 @@
         #equation {font-size: clamp(1.55rem, 5vw, 2rem); font-weight: 750; margin: 6px 0 0; font-variant-numeric: tabular-nums;}
         #steps {display: grid; gap: 14px; margin-bottom: 20px;}
         #steps label {display: grid; gap: 6px; color: var(--text); font-weight: 650;}
+        .arithmetic-step-label {display: flex; align-items: baseline; gap: 8px;}
+        .arithmetic-step-number {color: var(--accent); font-size: 1.15rem;}
+        .arithmetic-step-entry {display: flex; flex-wrap: wrap; align-items: center; gap: 8px;}
+        .arithmetic-step-expression {font-variant-numeric: tabular-nums; font-size: 1.05rem;}
+        #steps .arithmetic-step-entry input {flex: 1 1 9rem; min-width: 0; width: auto;}
         #steps input {width: 100%; min-height: 48px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--bg); color: var(--text); padding: 10px 12px; font: inherit; box-sizing: border-box;}
         #steps input::placeholder {color: var(--text-sub); font-weight: 400;}
         #steps input[aria-invalid="true"] {border-color: var(--wrong);}
@@ -35,8 +40,8 @@
     <script defer src="concept-mastery.js"></script>
     <script defer src="report.js?v=20261020-korean-vocab"></script>
     <script defer src="ui-core.js?v=20261014-redesign"></script>
-    <script defer src="math-arithmetic.js"></script>
-    <script defer src="math-arithmetic-page.js?v=arithmetic-ui-v1"></script>
+    <script defer src="math-arithmetic.js?v=arithmetic-steps-v1"></script>
+    <script defer src="math-arithmetic-page.js?v=arithmetic-steps-v1"></script>
 </head>
 <body class="subject-study">
     <main class="container arithmetic-container">

@@ -42,8 +42,13 @@
         get('type').textContent = task.title;
         get('equation').textContent = task.prompt;
         feedback.textContent = '';
-        const labels = task.steps.map(({ label, format: kind }, i) => {
+        const labels = task.steps.map(({ label, format: kind, expression }, i) => {
             const wrapper = document.createElement('label');
+            const heading = document.createElement('span'), number = document.createElement('span');
+            heading.className = 'arithmetic-step-label';
+            number.className = 'arithmetic-step-number';
+            number.textContent = '①②③④⑤'[i];
+            heading.append(number, label);
             const input = document.createElement('input'), note = document.createElement('small');
             input.type = 'text';
             input.inputMode = kind === 'fraction' || task.prompt.startsWith('(-') ? 'text' : kind === 'integer' ? 'numeric' : 'decimal';
@@ -53,7 +58,16 @@
             input.value = state.draft?.[i] || '';
             note.id = 'step-note-' + i;
             input.setAttribute('aria-describedby', note.id);
-            wrapper.append(label, input, note);
+            const entry = document.createElement('span');
+            entry.className = 'arithmetic-step-entry';
+            if (expression) {
+                const equation = document.createElement('span');
+                equation.className = 'arithmetic-step-expression';
+                equation.textContent = expression;
+                entry.append(equation);
+            }
+            entry.append(input);
+            wrapper.append(heading, entry, note);
             return wrapper;
         });
         get('steps').replaceChildren(...labels);
