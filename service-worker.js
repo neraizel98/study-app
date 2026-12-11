@@ -3,7 +3,7 @@
  * ============================================================
  */
 
-const CACHE_NAME = 'smart-study-arithmetic-ui-v1';
+const CACHE_NAME = 'smart-study-arithmetic-steps-v1';
 
 try {
     importScripts('./firebase-config.js');
@@ -76,8 +76,10 @@ const STATIC_ASSETS = [
     './math_quiz.html',
     './math_arithmetic.html',
     './math-arithmetic.js',
+    './math-arithmetic.js?v=arithmetic-steps-v1',
     './math-arithmetic-page.js',
     './math-arithmetic-page.js?v=arithmetic-ui-v1',
+    './math-arithmetic-page.js?v=arithmetic-steps-v1',
     './styles.css?v=20261014-redesign',
     './theme.css?v=20261104-mock-integrity',
     './today-flow.css?v=20261014-redesign',

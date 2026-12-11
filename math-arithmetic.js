@@ -1,8 +1,8 @@
 (function (root) {
     'use strict';
     const dailyCount = 20;
-    const integer = (label, value) => ({ label, value: String(value), format: 'integer' });
-    const answer = (label, value, format) => ({ label, value: String(value), format });
+    const answer = (label, value, format, expression = '') => ({ label, value: String(value), format, expression });
+    const integer = (label, value, expression) => answer(label, value, 'integer', expression);
     const decimal = (n, places) => {
         const digits = String(n).padStart(places + 1, '0');
         return digits.slice(0, -places) + '.' + digits.slice(-places);
@@ -26,27 +26,29 @@
             const f = pick(2, 5), g = f + pick(2, 5), h = pick(2, 5), j = h + pick(2, 6);
             return [
                 { title: '정수 곱셈', prompt: `${multiplicand} × ${tens + ones}`, steps: [
-                    integer(`${multiplicand} × ${tens}의 부분곱`, a * tens), integer(`${multiplicand} × ${ones}의 부분곱`, a * ones),
-                    integer('두 부분곱을 더한 답', a * (tens + ones))] },
+                    integer('십의 자리 부분곱', a * tens, `${multiplicand} × ${tens} =`),
+                    integer('일의 자리 부분곱', a * ones, `${multiplicand} × ${ones} =`),
+                    integer('두 부분곱을 더한 답', a * (tens + ones), '① + ② =')] },
                 { title: '정수 나눗셈', prompt: `${dividend} ÷ ${divisor}`, steps: [
                     integer(`몫의 십의 자리 숫자`, quotientTens / 10),
-                    integer(`나누는 수 × (몫의 십의 자리 숫자 × 10)`, divisor * quotientTens),
-                    integer(`위 곱을 ${dividend}에서 뺀 나머지`, divisor * quotientOnes),
-                    integer('몫', quotientTens + quotientOnes)] },
+                    integer('십의 자리 몫에 해당하는 양', divisor * quotientTens, `${divisor} × (① × 10) =`),
+                    integer('빼고 남은 수', divisor * quotientOnes, `${dividend} − ② =`),
+                    integer('몫', quotientTens + quotientOnes, `① × 10 + (③ ÷ ${divisor}) =`)] },
                 { title: '소수 곱셈', prompt: `${decimal(x, xPlaces)} × ${decimal(y, yPlaces)}`, steps: [
-                    integer(`소수점을 빼고 계산한 ${x} × ${y}`, x * y), integer('두 수의 소수 자릿수 합', productPlaces),
-                    answer('소수점을 찍은 답', decimal(x * y, productPlaces), 'decimal')] },
+                    integer('소수점을 빼고 계산한 곱', x * y, `${x} × ${y} =`), integer('두 수의 소수 자릿수 합', productPlaces),
+                    answer('①의 오른쪽 끝에서 왼쪽으로 ②자리 옮겨 소수점 찍기', decimal(x * y, productPlaces), 'decimal')] },
                 { title: '소수 나눗셈', prompt: `${decimal(d * q, 2)} ÷ ${decimal(d, 1)}`, steps: [
-                    answer('두 수에 10을 곱한 뒤의 나뉘는 수', decimal(d * q, 1), 'decimal'),
-                    integer('두 수에 10을 곱한 뒤의 나누는 수', d),
-                    answer('몫', decimal(q, 1), 'decimal')] },
+                    answer('10을 곱한 나뉘는 수', decimal(d * q, 1), 'decimal', `${decimal(d * q, 2)} × 10 =`),
+                    integer('10을 곱한 나누는 수', d, `${decimal(d, 1)} × 10 =`),
+                    answer('몫', decimal(q, 1), 'decimal', '① ÷ ② =')] },
                 { title: '분수 곱셈', prompt: `${f}/${g} × ${h}/${j}`, steps: [
-                    integer('약분하기 전 분자', f * h), integer('약분하기 전 분모', g * j),
-                    answer('분수로 쓴 답', `${f * h}/${g * j}`, 'fraction')] },
+                    integer('약분하기 전 분자', f * h, `${f} × ${h} =`), integer('약분하기 전 분모', g * j, `${g} × ${j} =`),
+                    answer('분수로 쓴 답', `${f * h}/${g * j}`, 'fraction', '①/② =')] },
                 { title: '분수 나눗셈', prompt: `${f}/${g} ÷ ${h}/${j}`, steps: [
                     integer('뒤집은 나누는 수의 분자', j), integer('뒤집은 나누는 수의 분모', h),
-                    integer('곱셈으로 바꾼 뒤 약분하기 전 분자', f * j), integer('곱셈으로 바꾼 뒤 약분하기 전 분모', g * h),
-                    answer('분수로 쓴 몫', `${f * j}/${g * h}`, 'fraction')] }
+                    integer('곱셈으로 바꾼 뒤 약분하기 전 분자', f * j, `${f} × ① =`),
+                    integer('곱셈으로 바꾼 뒤 약분하기 전 분모', g * h, `${g} × ② =`),
+                    answer('분수로 쓴 몫', `${f * j}/${g * h}`, 'fraction', '③/④ =')] }
             ];
         };
         const tasks = [], seen = new Set();
