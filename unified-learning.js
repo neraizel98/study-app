@@ -242,7 +242,8 @@
         let task=p.tasks.find(t=>t.subject===subject),changed=false;
         if(!task){
             task={id:`${p.date}-${subject}`,subject,context:{unitId:subject,title:'정수·소수·분수 곱셈과 나눗셈'},
-                questionCount,minutes:0,targetUrl:'math_arithmetic.html',dailyRequired:true,status:'ready',startedAt:null,completedAt:null};
+                questionCount,minutes:0,targetUrl:`math_arithmetic.html?planDay=${encodeURIComponent(p.date)}`,
+                dailyRequired:true,status:'ready',startedAt:null,completedAt:null};
             p.tasks.push(task);
             changed=true;
         }else if(p.tasks.at(-1)!==task){
@@ -253,7 +254,9 @@
         const record=local.getPreference(`SmartStudy_DailyArithmetic_${encodeURIComponent(p.userId)}_${p.date}`,null);
         if(task.status!=='completed'&&record?.version===1&&record.index===questionCount&&Array.isArray(record.firstChecks)
             &&record.firstChecks.length===questionCount&&record.firstChecks.every(v=>typeof v==='boolean')){
-            const at=Number.isFinite(record.finishedAt)&&day(record.finishedAt)===p.date?record.finishedAt:Date.now();
+            const finished=Number.isFinite(record.finishedAt)?new Date(record.finishedAt):null;
+            const finishedDay=finished&&(root.StudyPeriods?.daily?.(finished)||day(record.finishedAt));
+            const at=finishedDay===p.date?record.finishedAt:Date.now();
             Object.assign(task,{status:'completed',completedAt:at,submittedAt:at});
             changed=true;
         }
