@@ -80,6 +80,10 @@
             const go=element('a','today-flow-primary',`다음 활동 · ${(app.TodayJourney?.taskName(next)||names[next.subject])} →`);go.href=api.entryUrl?api.entryUrl(user,next):next.targetUrl;
             go.onclick=()=>api.startTask(user,next.id);actions.append(go);
         }
+        if(task.status==='completed'&&task.subject==='math'){
+            const arithmetic=element('a','today-flow-secondary','오늘의 연산 6문제 →');
+            arithmetic.href='math_arithmetic.html';actions.append(arithmetic);
+        }
         const back=element('a','today-flow-secondary',done?'오늘 결과 보기': '오늘 계획 보기');back.href='today.html';actions.append(back);footer.append(actions);panel.append(footer);
         if(journey&&task.status!=='completed'){
             const retry=element('button','journey-link','퀴즈를 풀었는데 완료가 안 됐나요?');retry.type='button';retry.onclick=()=>journey.check(user,task.id,panel.querySelector('.journey-message'),render);panel.append(retry);

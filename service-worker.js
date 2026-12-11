@@ -3,7 +3,7 @@
  * ============================================================
  */
 
-const CACHE_NAME = 'smart-study-20261211-weekly-lowest';
+const CACHE_NAME = 'smart-study-daily-arithmetic-v1';
 
 try {
     importScripts('./firebase-config.js');
@@ -74,6 +74,9 @@ const STATIC_ASSETS = [
     './math_viewer.html',
     './math-mobile.css',
     './math_quiz.html',
+    './math_arithmetic.html',
+    './math-arithmetic.js',
+    './math-arithmetic-page.js',
     './english.html',
     './english_reading.html',
     './GrammarVisualLessons.js?v=20261102-grammar-style',
@@ -289,7 +292,7 @@ const STATIC_ASSETS = [
     './learning-plan.js',
     './unified-learning.js',
     './unified-learning.js?v=20261110-reading-writing',
-    './today-flow.js', './today-flow.js?v=20261119-ui-polish',
+    './today-flow.js', './today-flow.js?v=20261119-ui-polish', './today-flow.js?v=daily-arithmetic-v1',
     './today-journey.js',
     './today-flow.css', './today-flow.css?v=20261119-ui-polish',
     './study-focus.css',
