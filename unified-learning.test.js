@@ -8,7 +8,7 @@ const p=ctx.SmartStudy.LearningPlan,progress=ctx.SmartStudy.LearningProgress;
 local.areReportsPersisted=()=>true;
 for(const budget of [30,45,60]){
  const u='budget'+budget;p.applyParentSettings(u,{budgetMinutes:budget,grade:6,semester:2});const plan=p.createPlan(u);
- assert.deepEqual(clone(plan.tasks.map(t=>t.subject)),['reading','korean_vocab','english','grammar','english_reading','math','math_formula','hanja']);
+ assert.deepEqual(clone(plan.tasks.filter(t=>t.subject!=='daily_arithmetic').map(t=>t.subject)),['reading','korean_vocab','english','grammar','english_reading','math','math_formula','hanja']);
  // 모든 과목의 배정 합계는 하루 목표 안에 포함된다.
  assert.equal(plan.tasks.reduce((n,t)=>n+t.minutes,0),budget);assert(plan.tasks.every(t=>t.context));
  assert.deepEqual(clone(p.getPlan(u)),clone(plan),'reading the plan must not reset it');
@@ -30,7 +30,7 @@ assert.equal(p.refreshEvidence('other').tasks.find(t=>t.subject==='english').sta
 users[u]={dailyStats:{date:plan.date,learningTime:{english:10,grammar:20,english_reading:30,math:40,hanja:50},quizTime:{reading:60}},formulaStudyTime:{date:plan.date,studySeconds:70,quizSeconds:80}};
 assert.equal(progress.activity(u,plan.date).total,360,'no English/formula double count');
 const saved=clone(plan);p.applyParentSettings(u,{budgetMinutes:60,grade:7,semester:1});assert.deepEqual(clone(p.getPlan(u).tasks),saved.tasks,'started/completed activities preserved');
-p.savePlan({id:'legacy',userId:'legacy',date:p.today(),budget:45,profile:{grade:6,semester:2},tasks:[{id:'kept',status:'in_progress',startedAt:1,minutes:45}]});assert.equal(p.getPlan('legacy').tasks.length,1);
+p.savePlan({id:'legacy',userId:'legacy',date:p.today(),budget:45,profile:{grade:6,semester:2},tasks:[{id:'kept',status:'in_progress',startedAt:1,minutes:45}]});assert.deepEqual(clone(p.getPlan('legacy').tasks.filter(t=>t.subject!=='daily_arithmetic').map(t=>t.id)),['kept']);
 assert(p.catalog('math_formula',{grade:7,semester:1}).some(c=>ctx.MATH_FORMULAS.find(f=>`formula-${f.number}`===c.context.unitId).level==='중1'));
 console.log('Unified daily progression: all 7 activities, budgets, direct submissions, isolation, formula separation, historical preservation verified.');
 
@@ -38,6 +38,39 @@ console.log('Unified daily progression: all 7 activities, budgets, direct submis
 const choose=progress.nextTask;
 assert.equal(choose([{id:'done',status:'completed',context:{}},{id:'missing',status:'ready',context:null},{id:'next',status:'ready',context:{}}]).id,'next');
 assert.equal(choose([{id:'first',status:'ready',context:{}},{id:'active',status:'in_progress',context:{}}]).id,'active');
+
+{
+ const originalDate=ctx.Date,originalScience=ctx.ScienceData;
+ let now=Date.parse('2026-12-07T12:00:00+09:00');
+ ctx.Date=class extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}};
+ ctx.ScienceData={units:['life','physics','chemistry','earth'].map(domainId=>({id:domainId,domainId,levelId:'level1',title:domainId}))};
+ try{
+  for(let offset=0;offset<7;offset++){
+   now=Date.parse('2026-12-07T12:00:00+09:00')+offset*86400000;
+   const user='weekday-arithmetic-'+offset, plan=p.createPlan(user);
+   const arithmetic=plan.tasks.filter(t=>t.subject==='daily_arithmetic');
+   assert.equal(arithmetic.length,offset<5?1:0);
+   if(!arithmetic.length)continue;
+   const task=arithmetic[0];
+   assert.equal(plan.tasks.at(-1),task);
+   assert.equal(plan.tasks.filter(t=>t.subject==='science').length,offset===4?2:1);
+   assert.equal(task.questionCount,20);assert.equal(task.minutes,0);
+   assert.notEqual(choose(plan.tasks).id,task.id);
+   for(const other of plan.tasks.slice(0,-1))other.status='completed';
+   p.savePlan(plan);
+   assert.equal(choose(p.refreshEvidence(user).tasks).id,task.id);
+   const key=`SmartStudy_DailyArithmetic_${encodeURIComponent(user)}_${plan.date}`;
+   const firstChecks=Array.from({length:20},(_,i)=>i!==0);
+   local.setPreference(key,{version:1,index:19,firstChecks});
+   assert.notEqual(p.refreshEvidence(user).tasks.at(-1).status,'completed');
+   local.setPreference(key,{version:1,index:20,firstChecks,finishedAt:now});
+   const saved=p.refreshEvidence(user);
+   assert.equal(saved.tasks.at(-1).status,'completed');
+   assert.equal(choose(saved.tasks),null);
+   assert.notEqual(p.createPlan(user+'-other').tasks.at(-1).status,'completed');
+  }
+ }finally{ctx.Date=originalDate;ctx.ScienceData=originalScience;}
+}
 assert.equal(choose([{id:'active',status:'in_progress',context:{}},{id:'required',required:true,status:'ready',context:{}}]).id,'required');
 assert.equal(choose([{status:'completed',context:{}}]),null);
 const weakUser='weekly-weak',weakContext={unitId:'e3',levelId:'elementary'};

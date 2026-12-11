@@ -5,7 +5,11 @@
     const get = id => document.getElementById(id);
     const progress = get('progress'), form = get('practice'), feedback = get('feedback');
     await repo.ready;
-    const user = repo.getActiveUser(), day = arithmetic.today();
+    const planDay = new URLSearchParams(window.location.search).get('planDay');
+    const currentPlanDay = () => window.StudyPeriods?.daily?.() || arithmetic.today();
+    const fromPlan = Boolean(planDay && planDay === currentPlanDay());
+    const sessionDay = () => fromPlan ? currentPlanDay() : arithmetic.today();
+    const user = repo.getActiveUser(), day = sessionDay();
     if (!user || user === 'guest') {
         progress.textContent = '학생을 선택한 뒤 오늘의 연산을 시작해 주세요.';
         return;
@@ -57,6 +61,7 @@
             get('resultTimeLabel').textContent = summary.partialTiming ? '이어서 푼 시간' : '총 소요 시간';
             get('resultTime').textContent = duration(summary.elapsedMs);
             resultStats.hidden = false;
+            get('returnToday').hidden = false;
             return;
         }
         progress.textContent = `${state.index + 1} / ${tasks.length}문제 · ${day}`;
@@ -106,7 +111,7 @@
         if (focusHeading) get('type').focus();
     }
     function canEdit() {
-        if (repo.getActiveUser() !== user || arithmetic.today() !== day) {
+        if (repo.getActiveUser() !== user || sessionDay() !== day) {
             stopClock();
             startPanel.hidden = true;
             form.hidden = true;
@@ -196,7 +201,7 @@
         }
     }
     window.addEventListener('storage', event => {
-        if (counting || event.key !== key || repo.getActiveUser() !== user || arithmetic.today() !== day) return;
+        if (counting || event.key !== key || repo.getActiveUser() !== user || sessionDay() !== day) return;
         const latest = readSaved();
         if (latest && (latest.index > state.index || (!state.startedAt && latest.startedAt))) {
             state = latest;

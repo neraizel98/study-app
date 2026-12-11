@@ -1,7 +1,7 @@
 (function(root){
  'use strict';
  const app=root.SmartStudy,api=app.LearningPlan,repo=app.LocalRepository;
- const names={reading:'국어 독해',korean_vocab:'국어 어휘',english:'영어 단어',grammar:'영어 문법',english_reading:'영어 독해',math:'수학',math_formula:'수학 공식',hanja:'한자',science:'과학'};
+ const names={reading:'국어 독해',korean_vocab:'국어 어휘',english:'영어 단어',grammar:'영어 문법',english_reading:'영어 독해',math:'수학',math_formula:'수학 공식',hanja:'한자',science:'과학',daily_arithmetic:'오늘의 연산'};
  const taskName=t=>t.subject==='science'?`과학 · ${root.ScienceData?.domains.find(d=>d.id===(t.domainId||t.context?.domainId))?.title||'탐구'}`:names[t.subject];
  const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const day=at=>new Date(at).toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
@@ -16,7 +16,7 @@
   const alternative=task.required?null:sameDay.find(e=>(task.subject!=='science'||e.context.domainId===(task.domainId||task.context?.domainId))&&api.catalog(task.subject,plan.profile).some(c=>api.contextKey(task.subject,c.context)===api.contextKey(task.subject,e.context)));
   return {plan,task,completed:plan.tasks.filter(t=>t.status==='completed').length,total:plan.tasks.length,index:plan.tasks.indexOf(task)+1,phase:task.status==='completed'?3:task.studyConfirmed?2:1,alternative};
  }
- const icons={reading:'📖',korean_vocab:'📚',english:'🔤',grammar:'🧩',english_reading:'📗',math:'🧮',math_formula:'📐',hanja:'🏮',science:'🔬'};
+ const icons={reading:'📖',korean_vocab:'📚',english:'🔤',grammar:'🧩',english_reading:'📗',math:'🧮',math_formula:'📐',hanja:'🏮',science:'🔬',daily_arithmetic:'🧮'};
  function phases(phase){return `<ol class="journey-phases" aria-label="과목 진행"><li class="${phase>1?'done':'active'}">${phase>1?'✓':'1'} 📖 학습</li><li class="${phase>2?'done':phase===2?'active':''}">${phase>2?'✓':'2'} ✏️ 퀴즈</li><li class="${phase===3?'active':''}">✓ 완료</li></ol>`;}
  function openUnit(user,taskId,changed){
   const s=state(user,taskId);if(!s||repo.getActiveUser()!==user)return;
@@ -69,11 +69,32 @@
   const plan=api.refreshEvidence(user);if(!plan||repo.getActiveUser()!==user)return;
   const next=app.LearningProgress.nextTask(plan.tasks),completed=plan.tasks.filter(t=>t.status==='completed').length;
   const nextIndex=next?plan.tasks.indexOf(next)+1:plan.tasks.length;
+  const isArithmetic=next?.subject==='daily_arithmetic';
   const hero=document.getElementById('nextActivity');
   hero.innerHTML=`<div class="journey-heading"><span>${completed===plan.tasks.length?'오늘 학습 완료':`${nextIndex} / ${plan.tasks.length}단계`}</span><span>${completed}/${plan.tasks.length} 완료</span></div><progress class="journey-progress" max="${plan.tasks.length||1}" value="${completed}" aria-label="오늘 완료 활동"></progress><nav class="journey-track" aria-label="오늘 학습 순서">${plan.tasks.map((t,i)=>`<span class="${t.status==='completed'?'done':t.id===next?.id?'active':''}" ${t.id===next?.id?'aria-current="step"':''}><b>${t.status==='completed'?'✓':icons[t.subject]||i+1}</b> ${taskName(t)}</span>`).join('')}</nav><h2>${next?`${icons[next.subject]} ${taskName(next)}`:completed===plan.tasks.length?'오늘도 수고했어요!':'단원을 선택해 주세요'}</h2><p class="journey-unit">${next?escape(next.context.title):completed===plan.tasks.length?'모든 과목의 퀴즈 제출을 확인했어요.':'아래 과목에서 단원을 골라 주세요.'}</p>${next?phases(next.studyConfirmed?2:1):''}<div class="journey-actions">${next?`<a id="continueLearning" class="journey-primary" href="${escape(api.entryUrl(user,next))}">${next.studyConfirmed?'학습·퀴즈 이어가기':'학습 시작'} →</a><button id="changeCurrent" class="journey-secondary">${next.required?'지정 단원 확인':'단원 바꾸기'}</button>`:'<a class="journey-primary" href="index.html">홈으로 →</a>'}</div>${next?'<button id="checkCurrent" class="journey-link">퀴즈를 풀었는데 완료가 안 됐나요?</button><div id="journeyRecovery" class="journey-message"></div>':''}`;
-  if(next){document.getElementById('continueLearning').onclick=e=>{if(!next.diagnostic||!app.MockLearningReview){api.startTask(user,next.id);return;}e.preventDefault();const href=e.currentTarget.href;app.MockLearningReview.open(user,next,()=>{api.startTask(user,next.id);root.location.href=href;});};document.getElementById('changeCurrent').onclick=()=>openUnit(user,next.id,()=>renderPlan(user));document.getElementById('checkCurrent').onclick=()=>check(user,next.id,document.getElementById('journeyRecovery'),()=>renderPlan(user));}
+  if(next){
+   const go=document.getElementById('continueLearning');
+   go.onclick=e=>{if(!next.diagnostic||!app.MockLearningReview){api.startTask(user,next.id);return;}e.preventDefault();const href=e.currentTarget.href;app.MockLearningReview.open(user,next,()=>{api.startTask(user,next.id);root.location.href=href;});};
+   if(isArithmetic){
+    go.textContent='오늘의 연산 20문제 풀기 →';
+    hero.querySelector('.journey-phases')?.remove();
+    document.getElementById('changeCurrent').remove();
+    document.getElementById('checkCurrent').remove();
+    document.getElementById('journeyRecovery').remove();
+   }else{
+    document.getElementById('changeCurrent').onclick=()=>openUnit(user,next.id,()=>renderPlan(user));
+    document.getElementById('checkCurrent').onclick=()=>check(user,next.id,document.getElementById('journeyRecovery'),()=>renderPlan(user));
+   }
+  }
   const container=document.getElementById('tasks');container.replaceChildren();
   for(const t of plan.tasks){const card=document.createElement('details');card.className=`task ${t.id===next?.id?'is-next':''} ${t.status==='completed'?'is-done':''}`;
+   if(t.subject==='daily_arithmetic'){
+    const done=t.status==='completed',ready=t.id===next?.id;
+    card.innerHTML=`<summary><span class="task-title">${taskName(t)}</span><span class="task-count">${done?'✓ 완료':ready?'진행할 차례':'대기'}</span><span class="tag">${t.questionCount}문제</span></summary><div class="task-body"><p>${escape(t.context.title)}</p>${done||ready?`<a class="go" href="${escape(t.targetUrl)}">${done?'결과 보기':'연산 시작'} →</a>`:'<p>앞 활동을 마치면 시작할 수 있어요.</p>'}</div>`;
+    if(ready)card.querySelector('a').onclick=()=>api.startTask(user,t.id);
+    container.append(card);
+    continue;
+   }
    card.innerHTML=`<summary><span class="task-title">${taskName(t)}</span><span class="task-count">${t.status==='completed'?'✓ 완료':t.id===next?.id?'진행할 차례':'대기'}</span><span class="tag">${t.minutes}분</span></summary><div class="task-body"><p>${escape(t.context?.title||'단원 선택 필요')}</p><div class="journey-actions">${t.context?`<a class="go" href="${escape(api.entryUrl(user,t))}">${t.status==='completed'?'다시 학습':'이 과목 시작'} →</a>`:''}<button class="journey-secondary">${t.required&&t.status!=='completed'?'지정 단원 확인':'단원 바꾸기'}</button></div></div>`;
    const link=card.querySelector('a');if(link)link.onclick=e=>{if(t.status==='completed')return;if(!t.diagnostic||!app.MockLearningReview){api.startTask(user,t.id);return;}e.preventDefault();const href=e.currentTarget.href;app.MockLearningReview.open(user,t,()=>{api.startTask(user,t.id);root.location.href=href;});};card.querySelector('button').onclick=()=>openUnit(user,t.id,()=>renderPlan(user));container.append(card);
   }

@@ -203,7 +203,7 @@
             const choices=catalog('science',{...p.profile,scienceDomain:task.domainId});
             const focus=app.MockLearning?.recommendUnit(p.userId,'science',choices,plan.contextKey.bind(plan));
             return focus?{...task,context:focus.context,quizFocus:focus.quizFocus||null,targetUrl:target('science',focus.context),reasonText:focus.reason}:{...task,quizFocus:null};
-        }));
+        })).concat(original.filter(t=>t.subject==='daily_arithmetic'));
         const counts=app.MockLearning?.adaptationFor(p.userId)?.counts;
         const config=local.getTimerConfig?.()||{};
         for(const group of [['english','grammar','english_reading'],['reading','korean_vocab'],['math','math_formula']]){
@@ -234,9 +234,37 @@
         }
         return changed?plan.savePlan(p):p;
     }
+    function ensureArithmetic(p) {
+        if(!p||p.date!==plan.today())return p;
+        const weekday=new Date(p.date+'T12:00:00+09:00').getUTCDay();
+        if(weekday<1||weekday>5)return p;
+        const subject='daily_arithmetic', questionCount=20;
+        let task=p.tasks.find(t=>t.subject===subject),changed=false;
+        if(!task){
+            task={id:`${p.date}-${subject}`,subject,context:{unitId:subject,title:'정수·소수·분수 곱셈과 나눗셈'},
+                questionCount,minutes:0,targetUrl:`math_arithmetic.html?planDay=${encodeURIComponent(p.date)}`,
+                dailyRequired:true,status:'ready',startedAt:null,completedAt:null};
+            p.tasks.push(task);
+            changed=true;
+        }else if(p.tasks.at(-1)!==task){
+            p.tasks.splice(p.tasks.indexOf(task),1);
+            p.tasks.push(task);
+            changed=true;
+        }
+        const record=local.getPreference(`SmartStudy_DailyArithmetic_${encodeURIComponent(p.userId)}_${p.date}`,null);
+        if(task.status!=='completed'&&record?.version===1&&record.index===questionCount&&Array.isArray(record.firstChecks)
+            &&record.firstChecks.length===questionCount&&record.firstChecks.every(v=>typeof v==='boolean')){
+            const finished=Number.isFinite(record.finishedAt)?new Date(record.finishedAt):null;
+            const finishedDay=finished&&(root.StudyPeriods?.daily?.(finished)||day(record.finishedAt));
+            const at=finishedDay===p.date?record.finishedAt:Date.now();
+            Object.assign(task,{status:'completed',completedAt:at,submittedAt:at});
+            changed=true;
+        }
+        return changed?plan.savePlan(p):p;
+    }
     const oldGet=plan.getPlan.bind(plan), oldCreate=plan.createPlan.bind(plan), oldRefresh=plan.refreshEvidence.bind(plan);
-    plan.getPlan=function(user,date){return ensureScience(upgrade(oldGet(user,date)));};
-    plan.createPlan=function(user){return ensureScience(upgrade(oldCreate(user)));};
+    plan.getPlan=function(user,date){return ensureArithmetic(ensureScience(upgrade(oldGet(user,date))));};
+    plan.createPlan=function(user){return ensureArithmetic(ensureScience(upgrade(oldCreate(user))));};
     plan.contextOf=contextOf;plan.catalog=catalog;plan.target=target;
     const oldSelect=plan.selectContext.bind(plan);
     plan.selectContext=function(planId,user,taskId,context){
@@ -269,8 +297,11 @@
         return {seconds,total:Object.values(seconds).reduce((a,b)=>a+b,0)};
     }
     function nextTask(tasks){
-        const pending=(tasks||[]).filter(t=>t.status!=='completed'&&t.context);
-        return pending.find(t=>t.required)||pending.find(t=>t.status==='in_progress')||pending[0]||null;
+        const pending=(tasks||[]).filter(t=>t.status!=='completed');
+        const regular=pending.filter(t=>t.subject!=='daily_arithmetic');
+        const available=regular.filter(t=>t.context);
+        return available.find(t=>t.required)||available.find(t=>t.status==='in_progress')||available[0]
+            ||(!regular.length&&pending.find(t=>t.subject==='daily_arithmetic'&&t.context))||null;
     }
     app.LearningProgress={recommendScope:(user,subject)=>recommend(subject,plan.getProfile(user),evidence(user),user),performance,outgrown,promotion:PROMOTION,mastery,nextTask,subjects:ids,baseSubjects:baseIds,evidence,dailyEvidence:user=>evidence(user,true),contextOf,subjectOf,activity,allocations};
 })(window);
