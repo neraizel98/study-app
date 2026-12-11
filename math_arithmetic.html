@@ -13,6 +13,14 @@
         .arithmetic-container .nav-row-bottom .page-sub-title {white-space: normal;}
         .arithmetic-card {padding: clamp(18px, 5vw, 32px);}
         .arithmetic-progress {margin: 0; color: var(--text-sub); font-size: .9rem; font-weight: 700;}
+        .arithmetic-status {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px;}
+        #elapsed {color: var(--text-sub); font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums;}
+        #startPanel {margin-top: 16px;}
+        #startPanel .ss-btn {margin-top: 12px;}
+        #countdown {margin: 12px 0; color: var(--accent); font-size: clamp(2.5rem, 10vw, 4rem); font-weight: 800; text-align: center;}
+        #resultStats {margin: 14px 0 0;}
+        #resultStats div {display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--card-border);}
+        #resultStats dd {margin: 0; font-weight: 750; font-variant-numeric: tabular-nums;}
         .arithmetic-card .ss-meter {margin: 10px 0 20px;}
         .arithmetic-card .ss-meter[hidden] {display: none;}
         .arithmetic-question {border-bottom: 1px solid var(--card-border); padding-bottom: 16px; margin-bottom: 18px;}
@@ -40,15 +48,23 @@
     <script defer src="concept-mastery.js"></script>
     <script defer src="report.js?v=20261020-korean-vocab"></script>
     <script defer src="ui-core.js?v=20261014-redesign"></script>
-    <script defer src="math-arithmetic.js?v=arithmetic-steps-v1"></script>
-    <script defer src="math-arithmetic-page.js?v=arithmetic-steps-v1"></script>
+    <script defer src="math-arithmetic.js?v=arithmetic-timer-v1"></script>
+    <script defer src="math-arithmetic-page.js?v=arithmetic-timer-v1"></script>
 </head>
 <body class="subject-study">
     <main class="container arithmetic-container">
         <header id="app-header"><h1 class="page-main-title">오늘의 연산</h1></header>
         <section class="ss-card arithmetic-card" aria-label="연산 연습">
-            <p class="arithmetic-progress" id="progress" role="status">오늘 문제를 불러오는 중이에요.</p>
+            <div class="arithmetic-status">
+                <p class="arithmetic-progress" id="progress" role="status">오늘 문제를 불러오는 중이에요.</p>
+                <span id="elapsed" role="timer" hidden></span>
+            </div>
             <div class="ss-meter" id="practiceMeter" aria-hidden="true" hidden><i id="practiceFill"></i></div>
+            <div id="startPanel" hidden>
+                <p class="ss-sub">마지막 문제를 맞힐 때까지 시간을 재요. 화면을 나갔다 돌아온 시간도 포함돼요.</p>
+                <button class="ss-btn ss-btn-primary" id="startPractice" type="button">연산 시작</button>
+            </div>
+            <p id="countdown" role="status" aria-atomic="true" hidden></p>
             <form id="practice" hidden>
                 <div class="arithmetic-question">
                     <h2 id="type" tabindex="-1"></h2>
@@ -58,6 +74,10 @@
                 <button class="ss-btn ss-btn-primary" id="check" type="submit">계산 확인</button>
                 <p id="feedback" role="status"></p>
             </form>
+            <dl id="resultStats" hidden>
+                <div><dt>초회 정답률</dt><dd id="firstAccuracy"></dd></div>
+                <div><dt id="resultTimeLabel">총 소요 시간</dt><dd id="resultTime"></dd></div>
+            </dl>
         </section>
         <a class="subject-course-return" href="math.html">← 수학 홈</a>
     </main>

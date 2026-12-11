@@ -23,21 +23,52 @@
     }
     let state = readSaved() || { version: 1, index: 0, firstChecks: [] };
     let inputs = [];
+    let timer = null, counting = false;
+    const startPanel = get('startPanel'), startButton = get('startPractice'), countdown = get('countdown');
+    const clock = get('elapsed'), resultStats = get('resultStats');
     const format = { integer: '정수로 입력', decimal: '소수로 입력', fraction: '예: 3/4' };
 
+    function duration(ms) {
+        if (ms === null) return '기록 없음';
+        const seconds = Math.floor(ms / 1000);
+        return seconds < 60 ? `${seconds}초` : `${Math.floor(seconds / 60)}분 ${seconds % 60}초`;
+    }
+    function updateClock() {
+        clock.textContent = '경과 ' + duration(arithmetic.elapsed(state.startedAt, Date.now()));
+    }
+    function stopClock() {
+        clearInterval(timer);
+        timer = null;
+        clock.hidden = true;
+    }
     function render(focusHeading = false) {
         get('practiceMeter').hidden = false;
         get('practiceFill').style.width = `${state.index / tasks.length * 100}%`;
         const task = tasks[state.index];
         if (!task) {
+            stopClock();
+            startPanel.hidden = true;
             form.hidden = true;
-            const first = state.firstChecks.filter(Boolean).length;
+            const summary = state.result || arithmetic.results(state, state.finishedAt);
             const corrected = tasks.filter((_, i) => state.firstChecks[i] === false).map(task => task.title);
-            progress.textContent = `오늘 연산 ${tasks.length}문제 완료 · 첫 입력에서 풀이 과정까지 맞힌 문제 ${first}/${tasks.length}` +
+            progress.textContent = `오늘 연산 ${tasks.length}문제 완료` +
                 (corrected.length ? ` · 다시 확인한 유형 ${corrected.join(', ')}` : '');
+            get('firstAccuracy').textContent = `${summary.firstAccuracy}% (${summary.firstCorrect}/${summary.total}문제)`;
+            get('resultTimeLabel').textContent = summary.partialTiming ? '이어서 푼 시간' : '총 소요 시간';
+            get('resultTime').textContent = duration(summary.elapsedMs);
+            resultStats.hidden = false;
             return;
         }
         progress.textContent = `${state.index + 1} / ${tasks.length}문제 · ${day}`;
+        if (!state.startedAt) {
+            form.hidden = true;
+            startPanel.hidden = false;
+            return;
+        }
+        startPanel.hidden = true;
+        clock.hidden = false;
+        updateClock();
+        if (timer === null) timer = setInterval(updateClock, 1000);
         form.hidden = false;
         get('type').textContent = task.title;
         get('equation').textContent = task.prompt;
@@ -76,6 +107,8 @@
     }
     function canEdit() {
         if (repo.getActiveUser() !== user || arithmetic.today() !== day) {
+            stopClock();
+            startPanel.hidden = true;
             form.hidden = true;
             progress.textContent = '학생이나 날짜가 바뀌었어요. 새로고침해 주세요.';
             return false;
@@ -86,9 +119,35 @@
             render(true);
             return false;
         }
+        if (latest?.startedAt) {
+            state.startedAt = latest.startedAt;
+            state.partialTiming = latest.partialTiming;
+        }
         latest?.firstChecks.forEach((value, i) => { if (typeof value === 'boolean') state.firstChecks[i] = value; });
         return true;
     }
+    startButton.addEventListener('click', async () => {
+        if (counting || !canEdit()) return;
+        if (state.startedAt) { render(true); return; }
+        counting = true;
+        startButton.disabled = true;
+        countdown.hidden = false;
+        for (const text of ['3', '2', '1', 'Start']) {
+            countdown.textContent = text;
+            await new Promise(resolve => setTimeout(resolve, text === 'Start' ? 500 : 1000));
+        }
+        countdown.hidden = true;
+        counting = false;
+        startButton.disabled = false;
+        if (!canEdit()) return;
+        if (!state.startedAt) {
+            state.partialTiming = state.index > 0 || state.firstChecks.some(value => typeof value === 'boolean')
+                || Boolean(state.draft?.some(value => String(value).trim()));
+            state.startedAt = Date.now();
+            repo.setPreference(key, state);
+        }
+        render(true);
+    });
     form.addEventListener('input', () => {
         if (!canEdit()) return;
         state.draft = inputs.map(input => input.value);
@@ -110,6 +169,10 @@
         if (wrong < 0) {
             state.index++;
             state.draft = [];
+            if (state.index === tasks.length) {
+                state.finishedAt = Date.now();
+                state.result = arithmetic.results(state, state.finishedAt);
+            }
             repo.setPreference(key, state);
             render(true);
         } else {
@@ -120,6 +183,14 @@
             });
             feedback.textContent = '표시된 계산을 고친 뒤 다시 확인해 보세요.';
             inputs[wrong].focus();
+        }
+    });
+    window.addEventListener('storage', event => {
+        if (counting || event.key !== key || repo.getActiveUser() !== user || arithmetic.today() !== day) return;
+        const latest = readSaved();
+        if (latest && (latest.index > state.index || (!state.startedAt && latest.startedAt))) {
+            state = latest;
+            render();
         }
     });
     render();

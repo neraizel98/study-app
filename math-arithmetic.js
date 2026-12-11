@@ -94,7 +94,20 @@
             return Boolean(typed && typed[0] * expected[1] === expected[0] * typed[1]);
         });
     }
-    const api = { dailyCount, today, makeSet, check };
+    function elapsed(startedAt, now) {
+        return Number.isFinite(startedAt) && startedAt > 0 && now >= startedAt ? now - startedAt : null;
+    }
+    function results(state, now) {
+        const firstCorrect = state.firstChecks.slice(0, dailyCount).filter(value => value === true).length;
+        return {
+            firstCorrect,
+            total: dailyCount,
+            firstAccuracy: Math.round(firstCorrect / dailyCount * 100),
+            elapsedMs: elapsed(state.startedAt, now),
+            partialTiming: state.partialTiming === true
+        };
+    }
+    const api = { dailyCount, today, makeSet, check, elapsed, results };
     root.MathArithmetic = api;
     if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
