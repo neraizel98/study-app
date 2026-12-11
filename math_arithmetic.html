@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="theme.css?v=20261104-mock-integrity">
     <style>
         .subject-study .arithmetic-container {width: 100%; max-width: 600px; padding: 24px clamp(14px, 4vw, 28px) 40px;}
+        .arithmetic-container .nav-row-bottom .page-sub-title {white-space: normal;}
         .arithmetic-card {padding: clamp(18px, 5vw, 32px);}
         .arithmetic-progress {margin: 0; color: var(--text-sub); font-size: .9rem; font-weight: 700;}
         .arithmetic-card .ss-meter {margin: 10px 0 20px;}
@@ -38,7 +39,7 @@
 </head>
 <body class="subject-study">
     <main class="container arithmetic-container">
-        <header id="app-header" class="ss-page-head"><h1>오늘의 연산</h1></header>
+        <header id="app-header"><h1 class="page-main-title">오늘의 연산</h1></header>
         <section class="ss-card arithmetic-card" aria-label="연산 연습">
             <p class="arithmetic-progress" id="progress" role="status">오늘 문제를 불러오는 중이에요.</p>
             <div class="ss-meter" id="practiceMeter" aria-hidden="true" hidden><i id="practiceFill"></i></div>
