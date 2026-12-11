@@ -135,14 +135,29 @@ test('번역 감지 API가 이미 감지한 상태면 시험 시작 시 기록 �
     plain.$('examPledge').checked = true; plain.$('examPledge').onchange(); plain.$('startExam').onclick();
     assert.equal(plain.draft().integrity.translationDetected, false);
 });
-function adminHarness(records) {
+function adminHarness(records, charts, paperScores = {}) {
     const document = { createElement: tag => new El(tag) };
     const app = { MockPublication: { list: async () => records, publish: async () => {} }, WeeklySchedule: { weekDates: (_, offset) => [offset === 0 ? '2026-10-12' : `old-${offset}`] } };
     const context = { SmartStudy: app, document, console, Date, _adminData: { userId: '우준' } }; context.window = context;
+    if(charts)context.Chart=function(_,config){charts.push(config);};
+    context.MockPaper={scores:()=>paperScores};
     vm.runInNewContext(fs.readFileSync('mock-admin.js', 'utf8'), context);
     return app.MockAdmin;
 }
 const payload = (attemptNo, extra = {}) => ({ userId: '우준', scheduledWeekId: '2026-10-12', attemptNo, submittedAt: start + attemptNo, questions: [], initialAttempts: [], ...extra });
+test('weekly chart takes each subject minimum from scored rounds, including weighted paper scores', async () => {
+    const charts=[];
+    const round=(attemptNo,status,attempts,extra={})=>({payload:payload(attemptNo,{status,initialAttempts:attempts.map(([subject,correct])=>({subject,correct})),...extra})});
+    const first=round(1,'paper',[['english',false]]);
+    const second=round(2,'submitted',[['english_reading',true],['math',false],['hanja',false]]);
+    const third=round(3,'submitted',[['grammar',false],['math',true]],{mode:'paper'});
+    const chartOf=async records=>{
+        await adminHarness(records,charts,{english:44,math:92}).render('우준',new El('div'));
+        return Object.fromEntries(charts.at(-1).data.datasets.map(row=>[row.label,row.data.at(-1)]));
+    };
+    assert.deepEqual(await chartOf([first,second]),{'과학':null,'국어':null,'영어':100,'수학':0,'한자':0});
+    assert.deepEqual(await chartOf([first,second,third]),{'과학':null,'국어':null,'영어':44,'수학':0,'한자':0});
+});
 test('보호자 화면: 이탈·번역 기록 표시와 경고색 · 이전 시험은 기록 없음', async () => {
     const admin = adminHarness([
         { assessmentId: 'a1', published: false, payload: payload(1) },
