@@ -2,6 +2,16 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const arithmetic = require('./math-arithmetic.js');
 
+test('records first-try accuracy and elapsed time independently, without inventing legacy time', () => {
+    const state = {firstChecks:[...Array(17).fill(true),false,false,false],startedAt:1000};
+    assert.deepEqual(arithmetic.results(state, 64000), {
+        firstCorrect:17,total:20,firstAccuracy:85,elapsedMs:63000,partialTiming:false
+    });
+    assert.equal(arithmetic.results({...state,startedAt:undefined},64000).elapsedMs,null);
+    assert.equal(arithmetic.results(state,999).elapsedMs,null);
+    assert.equal(arithmetic.results({...state,partialTiming:true},64000).partialTiming,true);
+});
+
 test('daily practice is stable in Korea and covers all six operations', () => {
     const day = arithmetic.today(Date.parse('2026-12-10T15:00:00Z'));
     assert.equal(day, '2026-12-11');
