@@ -27,7 +27,7 @@
             form.hidden = true;
             const first = state.firstChecks.filter(Boolean).length;
             const corrected = tasks.filter((_, i) => state.firstChecks[i] === false).map(task => task.title);
-            progress.textContent = `오늘 연산 6문제 완료 · 첫 입력에서 풀이 과정까지 맞힌 문제 ${first}/6` +
+            progress.textContent = `오늘 연산 ${tasks.length}문제 완료 · 첫 입력에서 풀이 과정까지 맞힌 문제 ${first}/${tasks.length}` +
                 (corrected.length ? ` · 다시 확인한 유형 ${corrected.join(', ')}` : '');
             return;
         }

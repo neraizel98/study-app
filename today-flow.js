@@ -81,7 +81,7 @@
             go.onclick=()=>api.startTask(user,next.id);actions.append(go);
         }
         if(task.status==='completed'&&task.subject==='math'){
-            const arithmetic=element('a','today-flow-secondary','오늘의 연산 6문제 →');
+            const arithmetic=element('a','today-flow-secondary','오늘의 연산 20문제 →');
             arithmetic.href='math_arithmetic.html';actions.append(arithmetic);
         }
         const back=element('a','today-flow-secondary',done?'오늘 결과 보기': '오늘 계획 보기');back.href='today.html';actions.append(back);footer.append(actions);panel.append(footer);

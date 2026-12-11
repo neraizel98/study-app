@@ -8,7 +8,10 @@ test('daily practice is stable in Korea and covers all six operations', () => {
     const set = arithmetic.makeSet(day, 'learner');
     assert.deepEqual(set, arithmetic.makeSet(day, 'learner'));
     assert.notDeepEqual(set, arithmetic.makeSet('2026-12-12', 'learner'));
-    assert.deepEqual(set.map(item => item.title), ['정수 곱셈', '정수 나눗셈', '소수 곱셈', '소수 나눗셈', '분수 곱셈', '분수 나눗셈']);
+    assert.equal(set.length, 20);
+    assert.deepEqual(set.slice(0,6).map(item => item.title), ['정수 곱셈', '정수 나눗셈', '소수 곱셈', '소수 나눗셈', '분수 곱셈', '분수 나눗셈']);
+    const extras = date => arithmetic.makeSet(date, 'learner').slice(-2).map(item=>item.title);
+    assert.equal(new Set(['2026-12-11','2026-12-12','2026-12-13'].flatMap(extras)).size, 6);
 });
 
 test('answers and intermediate steps agree with the displayed numbers across daily sets', () => {
@@ -17,8 +20,13 @@ test('answers and intermediate steps agree with the displayed numbers across dai
         return d === undefined ? n : n / d;
     };
     for (let i=1;i<=31;i++) {
-        const [mul, div, dm, dd, fm, fd] = arithmetic.makeSet('2026-12-'+String(i).padStart(2,'0'), 'learner');
-        for (const task of [mul,div,dm,dd,fm,fd]) {
+        const set = arithmetic.makeSet('2026-12-'+String(i).padStart(2,'0'), 'learner');
+        const [,div,,,fm,fd] = set;
+        assert.equal(set.length,20);
+        assert.equal(new Set(set.map(task=>task.prompt)).size,20);
+        const counts=new Map();
+        for (const task of set) {
+            counts.set(task.title,(counts.get(task.title)||0)+1);
             const [a,op,b] = task.prompt.split(' ');
             const expected = op === '×' ? number(a)*number(b) : number(a)/number(b);
             const values = task.steps.map(step => step.value);
@@ -26,6 +34,7 @@ test('answers and intermediate steps agree with the displayed numbers across dai
             assert(arithmetic.check(task.steps, values).every(Boolean), task.prompt);
             assert(!arithmetic.check(task.steps, ['', ...values.slice(1)])[0], task.prompt);
         }
+        assert.deepEqual([...counts.values()].sort(),[3,3,3,3,4,4]);
         const quotient = Number(div.steps.at(-1).value);
         const [dividend,,divisor] = div.prompt.split(' ').map(Number);
         assert.equal(Number(div.steps[1].value), Math.floor(quotient/10)*10*divisor);
