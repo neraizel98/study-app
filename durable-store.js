@@ -5,9 +5,11 @@
     let db, tail = Promise.resolve(), failure = null, pending = 0;
     const clone = value => JSON.parse(JSON.stringify(value));
     const kind = key => key.startsWith('SmartVocab_Reports_') ? 'reports'
-        : key.startsWith('SmartStudy_WrongAnswers_') ? 'wrong' : null;
+        : key.startsWith('SmartStudy_WrongAnswers_') ? 'wrong'
+        : key.startsWith('SmartStudy_MockExam_') && !key.startsWith('SmartStudy_MockExam_Index_') ? 'exam' : null;
     const parts = (key, raw) => {
         const value = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        if (kind(key) === 'exam') return [['snapshot', value]];
         if (kind(key) === 'reports') return (value.items || value || []).map(item => [String(item.sessionId), item]);
         return Object.entries(value.subjects || value || {}).flatMap(([subject, items]) =>
             (items || []).map(item => [JSON.stringify([subject, item.wrongNoteId ||
@@ -43,6 +45,7 @@
         read(key) {
             const rows = cache.get(key);
             if (!rows) return null;
+            if (kind(key) === 'exam') return JSON.stringify(rows.get('snapshot'));
             if (kind(key) === 'reports') return JSON.stringify({schemaVersion:4,items:[...rows.values()]});
             const subjects = Object.fromEntries((metadata.get('subjects:'+key)||[]).map(subject=>[subject,[]]));
             for (const {subject,item} of rows.values()) (subjects[subject] ||= []).push(item);
@@ -137,6 +140,15 @@
                     for(const [part,value]of parts(key,raw)){
                         const existing=rows.get(part);
                         if(!existing){rows.set(part,value);continue;}
+                        if(kind(key)==='exam'){
+                            if(JSON.stringify(existing)===JSON.stringify(value))continue;
+                            if(existing.assessmentId!==value.assessmentId)throw new Error('같은 회차에 서로 다른 시험 원본이 있습니다. 기존 답안을 보존했으니 관리자 확인이 필요합니다.');
+                            if(!existing.submittedAt&&value.submittedAt){rows.set(part,value);continue;}
+                            if(existing.submittedAt&&!value.submittedAt)continue;
+                            const evidence=snapshot=>JSON.stringify([snapshot.questions,snapshot.responses,snapshot.sections?.map(s=>s.initialAttempts),snapshot.submittedAt]);
+                            if(evidence(existing)!==evidence(value))throw new Error('기기 저장소에 서로 다른 모의고사 답안이 있습니다. 두 원본을 보존했으니 관리자 확인이 필요합니다.');
+                            continue;
+                        }
                         const old=kind(key)==='wrong'?existing.item:existing;
                         const incoming=kind(key)==='wrong'?value.item:value;
                         const newer=Number(incoming.updatedAt||incoming.date||0)>Number(old.updatedAt||old.date||0)?incoming:old;

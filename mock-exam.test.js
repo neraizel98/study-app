@@ -81,6 +81,17 @@ test('클라우드 실패는 제출을 보존하고 재시도는 동일 시험 I
     let sent; h.app.MockPublication={submit:async(user,snapshot)=>{sent=snapshot; return true;}};
     assert.equal((await h.api.sync('우준',week)).synced,true); assert.equal(sent.assessmentId,draft.assessmentId); assert.equal(h.local.listReports('우준').length,8);
 });
+test('기기 저장 재시도 후에만 같은 제출 답안을 클라우드로 보낸다',async()=>{
+    const h=harness(),draft=h.api.create('우준',h.bank,start),week=draft.scheduledWeekId;
+    h.api.answer('우준',week,'reading:0','B',start+1000);h.api.reconcile('우준',week,start+90*60000);
+    let retryFails=true,retries=0,uploads=0,sent;
+    h.local.retryPersistence=async()=>{retries++;if(retryFails)throw new Error('기기 저장 실패');};
+    h.app.MockPublication={submit:async(_,snapshot)=>{uploads++;sent=snapshot;return true;}};
+    assert.equal((await h.api.sync('우준',week)).synced,false);assert.equal(uploads,0);
+    retryFails=false;assert.equal((await h.api.sync('우준',week)).synced,true);
+    assert.equal(retries,2);assert.equal(uploads,1);assert.equal(sent.assessmentId,draft.assessmentId);assert.equal(sent.responses['reading:0'],'B');
+});
+
 test('엄격한 선택지와 시험 시작 후 시간설정 스냅샷',()=>{
     const h=harness(),draft=h.api.create('우준',h.bank,start,{sectionMinutes:{reading:25}}),week=draft.scheduledWeekId;
     assert.equal(draft.sections[0].durationSeconds,1500); assert.throws(()=>h.api.answer('우준',week,'reading:0','D',start+1000),/보기/);

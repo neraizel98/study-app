@@ -19,7 +19,7 @@
  }
  // Screen-leave/translation record from the exam screen; exams before this record show "기록 없음".
  const duration=sec=>{const t=Math.max(0,Math.round(Number(sec)||0)),m=Math.floor(t/60),r=t%60;return m?`${m}분${r?` ${r}초`:''}`:`${r}초`;};
- function integrity(payload){const x=payload?.integrity;if(!x||typeof x!=='object')return {text:'화면 이탈·번역 기록 없음 (기록 기능 이전 시험)',warning:false,recorded:false};if(x.source==='paper-omr')return {text:'종이 시험 · OMR 채점',warning:false,recorded:true};const leaves=Math.max(0,Number(x.leaves)||0),translated=x.translationDetected===true;
+ function integrity(payload){const x=payload?.integrity;if(!x&&payload?.recovery?.source==='verified-server-reports')return {text:'서버 답안으로 복구 · 화면 이탈·번역 기록은 복구되지 않음',warning:false,recorded:false};if(!x||typeof x!=='object')return {text:'화면 이탈·번역 기록 없음 (기록 기능 이전 시험)',warning:false,recorded:false};if(x.source==='paper-omr')return {text:'종이 시험 · OMR 채점',warning:false,recorded:true};const leaves=Math.max(0,Number(x.leaves)||0),translated=x.translationDetected===true;
   return {text:`${leaves?`화면 이탈 ${leaves}회 · 총 ${duration(x.awaySeconds)}${leaves>1&&x.longestAwaySeconds?` (최장 ${duration(x.longestAwaySeconds)})`:''}`:'화면 이탈 없음'} · ${translated?'번역 감지됨':'번역 감지 없음'}`,warning:leaves>0||translated,recorded:true};}
  function status(chip,published){chip.textContent=published?'공개 완료':'학생 공개 대기';chip.classList.toggle('is-published',!!published);}
  // A printed round has questions only: no score, no screen record, nothing to publish.

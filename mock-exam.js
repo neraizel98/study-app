@@ -300,7 +300,9 @@
         }
         repo().saveReports(user, [...old.map(report => draft.submittedAt && generated.some(r => r.sessionId === report.sessionId)
             ? { ...report, updatedAt: Math.max(Number(report.updatedAt || 0), draft.submittedAt), metadata: { ...report.metadata, examComplete: true } } : report), ...generated.filter(r => !ids.has(r.sessionId))]);
-        await repo().flush?.(); assertUser(user);
+        if(repo().retryPersistence)await repo().retryPersistence();
+        else await repo().flush?.();
+        assertUser(user);
         const saved = new Set(repo().listReports(user).map(r => r.sessionId));
         if (!generated.every(r => saved.has(r.sessionId))) throw new Error('일부 과목 기록 저장을 확인하지 못했습니다.');
         return generated;

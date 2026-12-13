@@ -301,7 +301,7 @@ test('learner screen: the scored paper link replaces the printed copy and shows 
  const scored=app.MockExam.paperResult(paperPayload,Object.fromEntries(paperPayload.questions.map((q,i)=>[q.id,i%5?'A':'B'])),start);rows=[{learnerId:'우준',assessmentId,published:false,payload:scored}];
  vm.runInNewContext(fs.readFileSync('mock-exam-ui.js','utf8'),context);await flush();
  assert.equal(replaced.length,0,'the link is kept');const $=id=>document.getElementById(id);
- assert.equal($('submittedPanel').hidden,false);assert.match($('submittedPanel').querySelector('h2').textContent,/1회차 · 네 과목 제출 완료/);assert.equal($('syncState').textContent,'클라우드 저장 완료');
+ assert.equal($('submittedPanel').hidden,false);assert.match($('submittedPanel').querySelector('h2').textContent,/1회차 · 4과목 제출 완료/);assert.equal($('syncState').textContent,'클라우드 저장 완료');
  assert.deepEqual(loads,[assessmentId]);assert.equal(app.MockExam.getById('우준',assessmentId).status,'submitted');
  assert.equal(reports.filter(r=>r.metadata.assessmentId===assessmentId).length,4);
 });
@@ -363,6 +363,20 @@ test('online retry accepts reordered maps but rejects altered answers, question 
  for(const mutate of [p=>{p.initialAttempts[0].selectedAnswer='altered';},p=>p.questions.reverse(),p=>{p.submittedAt++;}]){
   const changed=structuredClone(snapshot);mutate(changed);await assert.rejects(()=>app.MockPublication.submit('learner',changed),/다른 기기/);assert.deepEqual(w.cloud.docs.get(id),before);
  }
+});
+
+test('verified report recovery acknowledges original metadata without replacing any answer or grading source',async()=>{
+ const w=world(),draft=await online(w),app=w.learner.app,id='learner|'+draft.assessmentId,snapshot=app.MockExam.submissionSnapshot(draft);
+ await app.MockPublication.submit('learner',snapshot);
+ const restored=w.cloud.docs.get(id);restored.payload.recovery={source:'verified-server-reports'};
+ const original=structuredClone(snapshot);original.questions[0].bankDiagnostic='not recoverable from answer reports';
+ const before=structuredClone(w.cloud.docs.get(id));
+ await app.MockPublication.submit('learner',original);assert.deepEqual(w.cloud.docs.get(id),before,'acknowledgement must not rewrite the recovered record');
+ for(const mutate of [p=>{p.responses[p.questions[0].id]='altered';},p=>{p.questions[0].answer='altered';},p=>{p.questions[0].givens='altered';},p=>{p.questions[0].explanation='altered';},p=>{p.questions[0].context={unitId:'altered'};},p=>{p.questions[0].passageTitle='altered';},p=>{p.questions[0].choices.reverse();},p=>{p.initialAttempts[0].correct=!p.initialAttempts[0].correct;},p=>p.questions.reverse()]){
+  const changed=structuredClone(original);mutate(changed);await assert.rejects(()=>app.MockPublication.submit('learner',changed),/다른 기기/);assert.deepEqual(w.cloud.docs.get(id),before);
+ }
+ delete restored.payload.recovery;
+ await assert.rejects(()=>app.MockPublication.submit('learner',original),/다른 기기/,'ordinary saved exams retain exact source comparison');
 });
 
 test('camera capture and saved-photo upload have separate inputs and both open confirmation',async()=>{
