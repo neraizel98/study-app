@@ -145,6 +145,10 @@ function adminHarness(records, charts, paperScores = {}) {
     return app.MockAdmin;
 }
 const payload = (attemptNo, extra = {}) => ({ userId: '우준', scheduledWeekId: '2026-10-12', attemptNo, submittedAt: start + attemptNo, questions: [], initialAttempts: [], ...extra });
+test('recovered results do not invent a clean screen-integrity record',()=>{
+    const note=adminHarness([]).integrity({recovery:{source:'verified-server-reports'}});
+    assert.equal(note.recorded,false);assert.match(note.text,/복구되지 않음/);assert.doesNotMatch(note.text,/이탈 없음/);
+});
 test('weekly chart takes each subject minimum from scored rounds, including weighted paper scores', async () => {
     const charts=[];
     const round=(attemptNo,status,attempts,extra={})=>({payload:payload(attemptNo,{status,initialAttempts:attempts.map(([subject,correct])=>({subject,correct})),...extra})});
