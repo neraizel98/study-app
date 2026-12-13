@@ -92,6 +92,17 @@ test('기기 저장 재시도 후에만 같은 제출 답안을 클라우드로 
     assert.equal(retries,2);assert.equal(uploads,1);assert.equal(sent.assessmentId,draft.assessmentId);assert.equal(sent.responses['reading:0'],'B');
 });
 
+test('서버 객체 키 순서가 달라도 동일 답안은 저장하고 값 변경은 거부한다',async()=>{
+    const h=harness(),draft=h.api.create('우준',h.bank,start),week=draft.scheduledWeekId;
+    h.api.answer('우준',week,'reading:0','B',start+1000);h.api.reconcile('우준',week,start+90*60000);
+    await h.api.saveReports('우준',week);
+    const sorted=v=>Array.isArray(v)?v.map(sorted):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sorted(v[k])])):v;
+    const records=sorted(h.local.listReports('우준'));h.local.saveReports('우준',records);
+    await h.api.saveReports('우준',week);assert.equal(h.local.listReports('우준').length,8);
+    const changed=h.local.listReports('우준');changed[0].metadata.initialAttempts[0].selectedAnswer='different';h.local.saveReports('우준',changed);
+    await assert.rejects(()=>h.api.saveReports('우준',week),/다른 기기/);
+});
+
 test('엄격한 선택지와 시험 시작 후 시간설정 스냅샷',()=>{
     const h=harness(),draft=h.api.create('우준',h.bank,start,{sectionMinutes:{reading:25}}),week=draft.scheduledWeekId;
     assert.equal(draft.sections[0].durationSeconds,1500); assert.throws(()=>h.api.answer('우준',week,'reading:0','D',start+1000),/보기/);

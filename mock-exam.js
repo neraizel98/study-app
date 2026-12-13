@@ -289,13 +289,17 @@
                     questionContexts: attempts.map(a => ({ questionId: a.questionId, context: a.context, sourceReportIds: a.sourceReportIds })) } };
         }));
     }
+    function sameAttemptData(a,b) {
+        const canonical=value=>JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v);
+        return canonical(a)===canonical(b);
+    }
     async function saveReports(user, week) {
         assertUser(user); const draft = get(user, week); if (!draft) return [];
         const generated = reportsFor(draft), old = repo().listReports(user), ids = new Set(old.map(r => r.sessionId));
         for (const report of generated) {
             const existing = old.find(r => r.sessionId === report.sessionId);
             if (existing && (existing.metadata?.submittedAt !== report.metadata.submittedAt
-                || JSON.stringify(existing.metadata?.initialAttempts) !== JSON.stringify(report.metadata.initialAttempts)))
+                || !sameAttemptData(existing.metadata?.initialAttempts,report.metadata.initialAttempts)))
                 throw new Error('다른 기기의 시험 제출 기록이 있습니다. 답안을 합치지 않았습니다. 관리자 확인이 필요합니다.');
         }
         repo().saveReports(user, [...old.map(report => draft.submittedAt && generated.some(r => r.sessionId === report.sessionId)
