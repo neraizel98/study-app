@@ -3,7 +3,7 @@
  * ============================================================
  */
 
-const CACHE_NAME = 'smart-study-20261213-mock-save-recovery';
+const CACHE_NAME = 'smart-study-20261213-mock-save-recovery-r2';
 
 try {
     importScripts('./firebase-config.js');
