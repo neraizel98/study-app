@@ -3,7 +3,7 @@
  * ============================================================
  */
 
-const CACHE_NAME = 'smart-study-daily-plan-arithmetic-v1';
+const CACHE_NAME = 'smart-study-20261213-mock-save-recovery';
 
 try {
     importScripts('./firebase-config.js');

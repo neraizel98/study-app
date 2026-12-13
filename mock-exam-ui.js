@@ -94,7 +94,7 @@
                 if (section.state === 'active') label.setAttribute('aria-current', 'step'); $('sectionSteps').append(label);
             });
             if (draft.submittedAt) {
-                $('submittedPanel').hidden = false;$('submittedPanel').querySelector('h2').textContent=`${draft.attemptNo||1}회차 · 네 과목 제출 완료`; $('syncState').textContent = busy ? '클라우드 저장 확인 중…' : draft.syncStatus === 'synced' ? '클라우드 저장 완료' : '이 기기에 제출 완료 · 클라우드 저장 대기';
+                $('submittedPanel').hidden = false;$('submittedPanel').querySelector('h2').textContent=`${draft.attemptNo||1}회차 · ${draft.sections.length}과목 제출 완료`; $('syncState').textContent = busy ? '클라우드 저장 확인 중…' : draft.syncStatus === 'synced' ? '클라우드 저장 완료' : '이 기기에 제출 완료 · 클라우드 저장 대기';
                 const next=Math.max(Number(draft.attemptNo||1),...api.list(user,draft.scheduledWeekId).map(d=>Number(d.attemptNo)||1))+1;
                 $('retakeExam').disabled=busy||next>api.maxAttempts;$('checkResults').disabled=busy;
                 $('retakeExam').textContent=next>api.maxAttempts?`이번 주 ${api.maxAttempts}회차까지 모두 응시했어요`:`새 문제로 ${next}회차 보기`;
@@ -147,7 +147,7 @@
         async function persistSections() {
             if(!guard()||!draft)return;
             const assessmentId=draft.assessmentId;
-            try{await api.saveReports(user,assessmentId);}catch(e){if(draft?.assessmentId===assessmentId)error='과목 기록 저장을 확인하지 못했어요. 답안은 이 기기에 보관되어 있어요.';}
+            try{await api.saveReports(user,assessmentId);}catch(e){if(draft?.assessmentId===assessmentId)error=`과목 기록 저장을 확인하지 못했어요. ${e.message || ''} 이 화면을 닫거나 새로고침하지 말고 보호자에게 알려 주세요.`;}
             if(!guard())return;
             const saved=api.getById(user,assessmentId);
             if(saved?.submittedAt){if(draft?.assessmentId===assessmentId)await send();else await api.sync(user,assessmentId);}
@@ -158,7 +158,7 @@
             busy = true; error = ''; const assessmentId=draft.assessmentId;render();
             const result = await api.sync(user, assessmentId);
             if (!guard()) return;busy=false;if(draft?.assessmentId!==assessmentId)return;draft=api.get(user,assessmentId);
-            if (!result.synced) error = '클라우드 저장을 완료하지 못했어요. 인터넷 연결 후 다시 저장해 주세요. 제출 답안은 유지됩니다.'; render();
+            if (!result.synced) error = `클라우드 저장을 완료하지 못했어요. ${result.reason || '잠시 후 다시 저장해 주세요.'} 이 화면을 닫거나 새로고침하지 말고 다시 저장해 주세요.`; render();
         }
         async function showResults(id) {
             if (!guard() || busy) return;
@@ -254,5 +254,5 @@
             if (!guard()) return; error = event.detail?.memoryOnly ? '기기 저장 공간이 부족해 답안을 임시 보관 중입니다. 앱을 닫기 전에 제출과 클라우드 저장을 확인해 주세요.' : '기기 저장을 확인하지 못했습니다. 앱을 닫기 전에 저장 상태를 확인해 주세요.'; render();
         });
     }
-    init().catch(error => { console.error('[Mock exam]', error); const message = document.getElementById('saveError'); message.hidden = false; message.textContent = '시험을 열지 못했어요. 새로고침해서 다시 확인해 주세요.'; });
+    init().catch(error => { console.error('[Mock exam]', error); const message = document.getElementById('saveError'); message.hidden = false; message.textContent = `시험을 열지 못했어요. ${error.message || ''} 앱 데이터를 삭제하지 말고 보호자에게 알려 주세요.`; });
 })(window);

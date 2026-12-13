@@ -12,6 +12,10 @@
 const _localRepository = window.SmartStudy.LocalRepository;
 const _remoteRepository = window.SmartStudy.FirestoreRepository;
 const _storageEvents = window.SmartStudy.StorageEvents;
+async function _persistLocal() {
+    if (_localRepository.retryPersistence) await _localRepository.retryPersistence();
+    else await _localRepository.flush?.();
+}
 
 // ─────────────────────────────────────────────
 //  내부 상태
@@ -226,7 +230,7 @@ async function _uploadUserData(userId, run = null) {
     if (!_syncReady) throw Object.assign(new Error('클라우드 연결이 아직 준비되지 않았습니다.'), { code: 'sync/not-ready' });
     try {
         if (run) _recordSyncStep(userId, run.runId, 'upload', 'flush', 'waiting');
-        await _localRepository.flush?.();
+        await _persistLocal();
         if (run) _recordSyncStep(userId, run.runId, 'upload', 'flush', 'completed', { completed: 1, total: 1, source: 'local' });
         const data = _localRepository.getUser(userId);
         if (!data) return;
@@ -242,7 +246,7 @@ async function _uploadUserData(userId, run = null) {
 async function _uploadReports(userId, run = null) {
     if (!_syncReady) throw Object.assign(new Error('클라우드 연결이 아직 준비되지 않았습니다.'), { code: 'sync/not-ready' });
     try {
-        await _localRepository.flush?.();
+        await _persistLocal();
         const reports = _localRepository.listReports(userId);
         if (run) _recordSyncStep(userId, run.runId, 'upload', 'reports', 'waiting', { completed: 0, total: reports.length });
         await _remoteRepository.putReports(userId, reports, run ? { runId: run.runId } : {});
@@ -270,7 +274,7 @@ async function _downloadStudyConfig() {
 async function _uploadWrong(userId, run = null) {
     if (!_syncReady) throw Object.assign(new Error('클라우드 연결이 아직 준비되지 않았습니다.'), { code: 'sync/not-ready' });
     try {
-        await _localRepository.flush?.();
+        await _persistLocal();
         const raw = window.SmartStudy.DurableStore?.read(`SmartStudy_WrongAnswers_${userId}`);
         const wrongAnswers = raw ? JSON.parse(raw).subjects : _localRepository.getWrongAnswers(userId);
         const trimmed = wrongAnswers; // V2 preserves every historical attempt.
@@ -367,7 +371,7 @@ async function _downloadAndMerge(userId, run) {
         _showSyncBadge('☁️ 최종 저장 확인 중', '#23845c', true, userId);
         await _remoteRepository.confirmBundle?.(userId, bundle, { uploaded: true, runId: run.runId });
         _recordSyncStep(userId, run.runId, 'final', 'flush', 'waiting');
-        await _localRepository.flush?.();
+        await _persistLocal();
         _recordSyncStep(userId, run.runId, 'final', 'flush', 'completed', { completed: 1, total: 1, source: 'local' });
         console.log('[FireSync] 동기화 완료');
         window.dispatchEvent(new CustomEvent('firemerged', { detail: { userId } }));
@@ -822,7 +826,7 @@ window.FireSync = {
      */
     forceUpload: async function({ userId: expectedUserId } = {}) {
         await _localRepository.ready;
-        await _localRepository.flush?.();
+        await _persistLocal();
         const uid = UserSession.getActiveUser();
         if (!uid) throw Object.assign(new Error('학습자를 먼저 선택해 주세요.'), { code: 'sync/no-user' });
         if (expectedUserId && uid !== expectedUserId) throw Object.assign(new Error('학습자가 바뀌어 저장을 중단했습니다.'), { code: 'sync/user-changed' });

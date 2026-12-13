@@ -301,7 +301,7 @@ test('learner screen: the scored paper link replaces the printed copy and shows 
  const scored=app.MockExam.paperResult(paperPayload,Object.fromEntries(paperPayload.questions.map((q,i)=>[q.id,i%5?'A':'B'])),start);rows=[{learnerId:'우준',assessmentId,published:false,payload:scored}];
  vm.runInNewContext(fs.readFileSync('mock-exam-ui.js','utf8'),context);await flush();
  assert.equal(replaced.length,0,'the link is kept');const $=id=>document.getElementById(id);
- assert.equal($('submittedPanel').hidden,false);assert.match($('submittedPanel').querySelector('h2').textContent,/1회차 · 네 과목 제출 완료/);assert.equal($('syncState').textContent,'클라우드 저장 완료');
+ assert.equal($('submittedPanel').hidden,false);assert.match($('submittedPanel').querySelector('h2').textContent,/1회차 · 4과목 제출 완료/);assert.equal($('syncState').textContent,'클라우드 저장 완료');
  assert.deepEqual(loads,[assessmentId]);assert.equal(app.MockExam.getById('우준',assessmentId).status,'submitted');
  assert.equal(reports.filter(r=>r.metadata.assessmentId===assessmentId).length,4);
 });
