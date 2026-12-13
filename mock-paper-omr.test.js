@@ -365,6 +365,20 @@ test('online retry accepts reordered maps but rejects altered answers, question 
  }
 });
 
+test('verified report recovery acknowledges original metadata without replacing any answer or grading source',async()=>{
+ const w=world(),draft=await online(w),app=w.learner.app,id='learner|'+draft.assessmentId,snapshot=app.MockExam.submissionSnapshot(draft);
+ await app.MockPublication.submit('learner',snapshot);
+ const restored=w.cloud.docs.get(id);restored.payload.recovery={source:'verified-server-reports'};
+ const original=structuredClone(snapshot);original.questions[0].bankDiagnostic='not recoverable from answer reports';
+ const before=structuredClone(w.cloud.docs.get(id));
+ await app.MockPublication.submit('learner',original);assert.deepEqual(w.cloud.docs.get(id),before,'acknowledgement must not rewrite the recovered record');
+ for(const mutate of [p=>{p.responses[p.questions[0].id]='altered';},p=>{p.questions[0].answer='altered';},p=>{p.questions[0].givens='altered';},p=>{p.questions[0].explanation='altered';},p=>{p.questions[0].context={unitId:'altered'};},p=>{p.questions[0].passageTitle='altered';},p=>{p.questions[0].choices.reverse();},p=>{p.initialAttempts[0].correct=!p.initialAttempts[0].correct;},p=>p.questions.reverse()]){
+  const changed=structuredClone(original);mutate(changed);await assert.rejects(()=>app.MockPublication.submit('learner',changed),/다른 기기/);assert.deepEqual(w.cloud.docs.get(id),before);
+ }
+ delete restored.payload.recovery;
+ await assert.rejects(()=>app.MockPublication.submit('learner',original),/다른 기기/,'ordinary saved exams retain exact source comparison');
+});
+
 test('camera capture and saved-photo upload have separate inputs and both open confirmation',async()=>{
  const w=world(),paper=await printed(w),host=new El('div'),o=await openOmr(w,host),app=w.parent.app;
  const camera=all(host).find(n=>n.className==='omr-camera-file');
