@@ -3,7 +3,7 @@
  * ============================================================
  */
 
-const CACHE_NAME = 'smart-study-20261214-science-practice30';
+const CACHE_NAME = 'smart-study-20261214-science-quiz-theme';
 
 try {
     importScripts('./firebase-config.js');
@@ -56,7 +56,7 @@ const STATIC_ASSETS = [
     './science-extension-models.js?v=20261118-textbook-art', './science-cosmos-model.js?v=20261114-science-level1-complete', './ScienceLifeEarthExpansion.js?v=20261114-science-level1-complete', './SciencePhysicalExpansion.js?v=20261114-science-level1-complete', './ScienceMockLifeEarthExpansion.js?v=20261114-science-level1-complete', './ScienceMockPhysicalExpansion.js?v=20261114-science-level1-complete', './ScienceMock25Expansion.js?v=20261116-mock25',
     './SciencePractice30A.js?v=20261214-science-practice30', './SciencePractice30B.js?v=20261214-science-practice30',
     './science-orbit-three.js?v=20261114-science-level1-complete', './science-moon-three.js?v=20261116-visual-stage2', './vendor/three/three.module.js', './vendor/three/three.core.js',
-    './science.html', './science.css?v=20261117-layout-refresh', './science-app.js?v=20261117-layout-refresh', './science-models.js?v=20261118-core-models', './ScienceData.js?v=20261114-science-level1-complete', './ScienceMockPhysical.js?v=20261114-science-level1-complete', './ScienceMockData.js?v=20261114-science-level1-complete', './science-policy.js',
+    './science.html', './science.css?v=20261214-quiz-theme', './science-app.js?v=20261117-layout-refresh', './science-models.js?v=20261118-core-models', './ScienceData.js?v=20261114-science-level1-complete', './ScienceMockPhysical.js?v=20261114-science-level1-complete', './ScienceMockData.js?v=20261114-science-level1-complete', './science-policy.js',
     './assets/science/camel-desert.webp', './assets/science/duck-pond.webp', './assets/science/penguin-polar.webp',
     './assets/science/bean-germination.webp', './assets/science/butterfly-lifecycle.webp', './assets/science/flower-cross-section.webp', './assets/science/frog-lifecycle.webp', './assets/science/fruit-seed-cross-section.webp', './assets/science/human-circulatory-system.webp', './assets/science/human-digestive-system.webp', './assets/science/human-respiratory-system.webp', './assets/science/strata-index-fossils.webp', './assets/science/volcano-cross-section.webp',
     './',

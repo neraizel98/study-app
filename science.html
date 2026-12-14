@@ -7,7 +7,7 @@
     <title>과학 · Smart Study</title>
     <link rel="stylesheet" href="styles.css?v=20261014-redesign">
     <link rel="stylesheet" href="theme.css?v=20261104-mock-integrity">
-    <link rel="stylesheet" href="science.css?v=20261117-layout-refresh">
+    <link rel="stylesheet" href="science.css?v=20261214-quiz-theme">
     <link rel="stylesheet" href="today-flow.css?v=20261119-ui-polish">
 </head>
 <body class="science-page" data-app-tabs data-subject="science">
@@ -51,23 +51,23 @@
         <p class="science-note" id="studyStatus" aria-live="polite"></p>
     </section>
 
-    <section id="scienceQuiz" class="science-quiz" hidden>
-        <div class="science-quiz-head"><span id="scienceQuizProgress"></span><span id="scienceQuizType"></span></div>
+    <section id="scienceQuiz" class="science-quiz ss-card" hidden>
+        <div class="science-quiz-head"><span id="scienceQuizProgress" class="ss-pill"></span><span id="scienceQuizType" class="ss-pill"></span></div>
         <div id="scienceQuizMedia" class="science-quiz-media" hidden></div>
         <h2 id="scienceQuizQuestion"></h2>
         <div id="scienceQuizChoices" class="science-quiz-choices"></div>
         <div id="scienceQuizFeedback" class="science-quiz-feedback" aria-live="polite" hidden></div>
-        <div class="science-quiz-actions"><button id="scienceNextQuestion" class="science-primary" type="button" hidden>다음 문제</button><button id="scienceLeaveQuiz" type="button">학습으로 돌아가기</button></div>
+        <div class="science-quiz-actions"><button id="scienceNextQuestion" class="ss-btn ss-btn-primary" type="button" hidden>다음 문제</button><button id="scienceLeaveQuiz" class="ss-btn ss-btn-soft" type="button">학습으로 돌아가기</button></div>
         <p class="science-note">답안을 고르면 이 기기에 저장돼요. 새로고침해도 이어서 풀 수 있어요.</p>
     </section>
 
-    <section id="scienceResults" class="science-results" aria-labelledby="scienceResultTitle" hidden>
+    <section id="scienceResults" class="science-results ss-card" aria-labelledby="scienceResultTitle" hidden>
         <p class="science-eyebrow">학습 결과</p>
         <h2 id="scienceResultTitle"></h2>
         <p id="scienceFirstScore"></p>
         <p id="scienceResultMessage"></p>
-        <div class="science-result-actions"><button id="scienceRetryWrong" class="science-primary" type="button">틀린 문제 다시 풀기</button><button id="scienceReturnStudy" type="button">학습으로 돌아가기</button><a href="report.html">통합 성적표</a></div>
-        <button id="scienceRetrySave" type="button" hidden>저장 다시 시도</button><p id="scienceSaveStatus" class="science-note" aria-live="polite"></p>
+        <div class="science-result-actions"><button id="scienceRetryWrong" class="ss-btn ss-btn-primary" type="button">틀린 문제 다시 풀기</button><button id="scienceReturnStudy" class="ss-btn ss-btn-soft" type="button">학습으로 돌아가기</button><a href="report.html" class="ss-btn ss-btn-soft">통합 성적표</a></div>
+        <button id="scienceRetrySave" class="ss-btn ss-btn-soft" type="button" hidden>저장 다시 시도</button><p id="scienceSaveStatus" class="science-note" aria-live="polite"></p>
     </section>
     <footer class="science-footer"><p>그림과 움직임은 원리를 설명하는 모형이에요. 장면마다 모형의 조건과 한계를 확인해요.</p><a href="science_lab.html">열과 온도 실험실 열기</a></footer>
 </main>
