@@ -7,7 +7,7 @@
     <title>과학 · Smart Study</title>
     <link rel="stylesheet" href="styles.css?v=20261014-redesign">
     <link rel="stylesheet" href="theme.css?v=20261104-mock-integrity">
-    <link rel="stylesheet" href="science.css?v=20261117-layout-refresh">
+    <link rel="stylesheet" href="science.css?v=20261215-science-copy">
     <link rel="stylesheet" href="today-flow.css?v=20261119-ui-polish">
 </head>
 <body class="science-page" data-app-tabs data-subject="science">
@@ -34,16 +34,28 @@
         <div id="unitGoal" class="science-unit-goal"></div>
         <div id="scienceLessons" class="science-lessons" role="group" aria-label="학습 장면"></div>
         <article class="science-lesson">
-            <div class="science-visual-panel">
+            <div class="science-visual-panel ss-card">
                 <div class="science-visual-head"><strong id="sceneTitle"></strong><label><input id="scienceStill" type="checkbox"> 동작 줄이기</label></div>
                 <div id="scienceScene" class="science-scene"></div>
                 <ul id="sceneLegend" class="science-scene-legend" aria-label="모형 레이블"></ul><div id="sceneControls" class="science-scene-controls"></div>
                 <p id="sceneCaption" class="science-scene-caption"></p>
                 <p id="sceneModelNote" class="science-model-note"></p>
             </div>
-            <div class="science-lesson-copy">
+            <div class="science-lesson-copy ss-card">
+                <div class="science-explanation-head">
+                    <h3>개념 설명</h3>
+                    <label for="scienceExplanationGrade">설명 수준
+                        <select id="scienceExplanationGrade">
+                            <option value="6">초6</option><option value="7">중1</option><option value="8">중2</option>
+                            <option value="9">중3</option><option value="10">고1</option><option value="11">고2</option>
+                            <option value="12">고3</option>
+                        </select>
+                    </label>
+                </div>
                 <p id="lessonQuestion" class="science-lesson-question"></p>
                 <div id="lessonBody"></div>
+                <dl id="scienceGlossary" class="science-glossary" hidden></dl>
+                <p id="scienceExplanationNote" class="science-note" hidden></p>
                 <details id="lessonReason"><summary>원리를 한 번 더 살펴보기</summary><div id="lessonReasonBody"></div></details>
             </div>
         </article>
@@ -51,8 +63,8 @@
         <p class="science-note" id="studyStatus" aria-live="polite"></p>
     </section>
 
-    <section id="scienceQuiz" class="science-quiz" hidden>
-        <div class="science-quiz-head"><span id="scienceQuizProgress"></span><span id="scienceQuizType"></span></div>
+    <section id="scienceQuiz" class="science-quiz ss-card" hidden>
+        <div class="science-quiz-head"><span id="scienceQuizProgress" class="ss-pill"></span><span id="scienceQuizType" class="ss-pill"></span></div>
         <div id="scienceQuizMedia" class="science-quiz-media" hidden></div>
         <h2 id="scienceQuizQuestion"></h2>
         <div id="scienceQuizChoices" class="science-quiz-choices"></div>
@@ -61,7 +73,7 @@
         <p class="science-note">답안을 고르면 이 기기에 저장돼요. 새로고침해도 이어서 풀 수 있어요.</p>
     </section>
 
-    <section id="scienceResults" class="science-results" aria-labelledby="scienceResultTitle" hidden>
+    <section id="scienceResults" class="science-results ss-card" aria-labelledby="scienceResultTitle" hidden>
         <p class="science-eyebrow">학습 결과</p>
         <h2 id="scienceResultTitle"></h2>
         <p id="scienceFirstScore"></p>
@@ -88,9 +100,9 @@
 <script src="firebase-sync.js?v=20261116-mock25"></script>
 <script src="quiz-exposure.js?v=20261110-reading-writing"></script>
 <script src="ScienceData.js?v=20261114-science-level1-complete"></script>
-<script src="ScienceLifeEarthExpansion.js?v=20261114-science-level1-complete"></script><script src="SciencePhysicalExpansion.js?v=20261114-science-level1-complete"></script><script src="SciencePractice30A.js?v=20261214-science-practice30"></script><script src="SciencePractice30B.js?v=20261214-science-practice30"></script><script src="science-extension-models.js?v=20261118-textbook-art"></script><script src="science-models.js?v=20261118-core-models"></script>
+<script src="ScienceLifeEarthExpansion.js?v=20261114-science-level1-complete"></script><script src="SciencePhysicalExpansion.js?v=20261114-science-level1-complete"></script><script src="SciencePractice30A.js?v=20261214-science-practice30"></script><script src="SciencePractice30B.js?v=20261214-science-practice30"></script><script src="science-extension-models.js?v=20261215-science-copy"></script><script src="science-models.js?v=20261215-science-copy"></script>
 <script src="subject-progression.js?v=20261024-internal-levels"></script><script src="in-app-study-request.js?v=20261014-redesign"></script><script src="MathData.js?v=20261019-content-fix"></script><script src="MathDataMiddle1.js?v=20261019-content-fix"></script><script src="MathDataMiddle1Semester2.js?v=20261019-content-fix"></script><script src="ReadingData.js"></script><script src="KoreanReadingMiddle.js?v=20261023-korean-reading"></script><script src="KoreanReadingHigh.js?v=20261023-korean-reading"></script><script src="KoreanReadingCurriculum.js?v=20261023-korean-reading"></script><script src="VocabEng.js?v=20261019-content-fix"></script><script src="VocabEngM1.js?v=20261021-vocab-grades"></script><script src="VocabEngM2.js?v=20261021-vocab-grades"></script><script src="VocabEngM3.js?v=20261021-vocab-grades"></script><script src="VocabEngH1a.js?v=20261021-vocab-grades"></script><script src="VocabEngH1b.js?v=20261021-vocab-grades"></script><script src="VocabEngH2a.js?v=20261021-vocab-grades"></script><script src="VocabEngH2b.js?v=20261021-vocab-grades"></script><script src="VocabEngH3a.js?v=20261021-vocab-grades"></script><script src="VocabEngH3b.js?v=20261021-vocab-grades"></script><script src="english-curriculum.js?v=20261021-english-three-levels"></script><script src="EnglishReadingData.js?v=20261019-content-fix"></script><script src="EnglishReadingMore1.js?v=20261020-reading-more"></script><script src="EnglishReadingMore2.js?v=20261020-reading-more"></script><script src="EnglishReadingSecondary.js?v=20261021-english-three-levels"></script><script src="EnglishReadingExpansion.js?v=20261102-reading-expanded"></script><script src="EnglishReadingMiddleExpansion.js?v=20261102-reading-expanded"></script><script src="EnglishReadingHighExpansion.js?v=20261102-reading-expanded"></script><script src="EnglishGrammarData.js?v=20261019-content-fix"></script><script src="EnglishGrammarExpanded.js?v=20261021-english-three-levels"></script><script src="VocabHanja.js?v=20261019-content-fix"></script><script src="MathFormulaData.js?v=20261019-content-fix"></script><script src="MathFormulaDataExtra.js?v=20261019-content-fix"></script><script src="MathFormulaDataVolume2.js"></script><script src="MathFormulaDataVolume3.js?v=20261019-content-fix"></script><script src="MathFormulaDataVolume4.js"></script><script src="EnglishCourse.js?v=20261024-internal-levels"></script><script src="weekly-schedule.js?v=20261021-stabilization"></script><script src="KoreanVocabData.js?v=20261020-korean-vocab"></script><script src="learning-budget-policy.js?v=20261021-stabilization"></script><script src="learning-plan.js?v=20261024-internal-levels"></script><script src="mock-wrong-note.js?v=20261024-mock-retakes"></script><script src="mock-learning-policy.js?v=20261104-mock-learning"></script><script src="mock-learning.js?v=20261104-mock-learning"></script><script src="unified-learning.js?v=20261110-reading-writing"></script><script src="today-journey.js?v=20261104-mock-learning"></script><script src="mock-publication.js"></script><script src="weekly-dashboard.js?v=20261027-mock-paper"></script><script src="today-flow.js?v=20261119-ui-polish"></script>
-<script src="science-cosmos-model.js?v=20261114-science-level1-complete"></script><script src="science-orbit-three.js?v=20261114-science-level1-complete"></script><script src="science-moon-three.js?v=20261116-visual-stage2"></script><script src="science-policy.js"></script><script src="science-app.js?v=20261117-layout-refresh"></script>
+<script src="science-cosmos-model.js?v=20261114-science-level1-complete"></script><script src="science-orbit-three.js?v=20261114-science-level1-complete"></script><script src="science-moon-three.js?v=20261116-visual-stage2"></script><script src="science-policy.js"></script><script src="science-explanations.js?v=20261215-science-copy"></script><script src="science-explanations-extended.js?v=20261215-science-copy"></script><script src="science-app.js?v=20261215-science-copy"></script>
 <script src="app-shell.js?v=20261014-redesign"></script>
 </body>
 </html>

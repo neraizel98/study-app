@@ -357,7 +357,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
 
 <!-- Telemetry Pill at right (Vibrant Solar Amber/Crimson) -->
 <rect x="390" y="24" width="225" height="34" rx="8" fill="#ffffffea" stroke="#dc2626" stroke-width="1.5"/>
-<text x="502" y="46" style="font-size:11px;font-weight:800;fill:#dc2626;text-anchor:middle">외기 -30℃ ~ -1.8℃ ──> 심부 +38.5℃ (88% 보존)</text>
+<text x="502" y="46" style="font-size:11px;font-weight:800;fill:#dc2626;text-anchor:middle">깃털 사이 공기층이 열 손실을 줄여요</text>
 
 <!-- Bottom Principle Ribbon -->
 <rect x="75" y="388" width="490" height="28" rx="7" fill="#fffffffa" stroke="#f59e0b" stroke-width="1.5"/>
@@ -600,7 +600,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
         <text x="400" y="205" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">• 곤충을 낚아채는 긴 혀</text>
       </g>
       <rect x="40" y="355" width="560" height="40" rx="6" fill="#ffffffea" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="320" y="380" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">개구리는 자라면서 아가미가 폐로 바뀌고 꼬리가 사라지며 뒷다리와 앞다리가 나오는 변태(Metamorphosis)를 겪어요</text>
+      <text x="320" y="380" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">올챙이는 자라며 다리가 나오고, 꼬리가 줄고, 폐로 숨을 쉬게 돼요</text>
       </g>`;
     }
     caption = c === 0 ? '배추흰나비는 알에서 깨어난 애벌레가 번데기 단계를 거쳐 날개 달린 성충이 되는 완전 탈바꿈을 해요.' : c === 1 ? '메뚜기는 번데기 단계를 거치지 않고 허물만 벗으며 어른벌레로 자라는 불완전 탈바꿈 곤충이에요.' : '개구리는 물속에서 아가미로 숨쉬는 올챙이 시절을 거쳐 다리가 자라고 폐와 피부로 호흡하는 개구리로 변해요.';
@@ -657,7 +657,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
         </g>
       </g>
       <rect x="40" y="355" width="560" height="40" rx="6" fill="#ffffffea" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="320" y="380" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">강낭콩은 두 장의 두꺼운 떡잎에 영양분을 저장하고 있어 싹이 트고 본잎이 광합성을 할 때까지 양분을 공급해요</text>
+      <text x="320" y="380" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">강낭콩의 떡잎은 본잎이 광합성을 하기 전까지 저장한 양분을 공급해요</text>
       </g>`;
     } else if (c === 1) {
       // 물이 부족한 조건
@@ -891,7 +891,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <!-- Left Callouts -->
       <g transform="translate(35, 95)">
         <rect x="0" y="0" width="180" height="32" rx="6" fill="#ffffffea" stroke="#16a34a" stroke-width="1.5"/>
-        <text x="15" y="21" style="font-size:12px;font-weight:800;fill:#16a34a">1. 입 (치아 저작·침 아밀레이스)</text>
+        <text x="15" y="21" style="font-size:12px;font-weight:800;fill:#16a34a">1. 입 · 씹기와 침</text>
       </g>
       <g transform="translate(35, 175)">
         <rect x="0" y="0" width="180" height="32" rx="6" fill="#ffffffea" stroke="#0284c7" stroke-width="1.5"/>
@@ -909,7 +909,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       </g>
       <g transform="translate(425, 210)">
         <rect x="0" y="0" width="180" height="32" rx="6" fill="#ffffffea" stroke="#16a34a" stroke-width="1.5"/>
-        <text x="15" y="21" style="font-size:12px;font-weight:800;fill:#16a34a">4. 작은창자 (영양소 90% 흡수)</text>
+        <text x="15" y="21" style="font-size:12px;font-weight:800;fill:#16a34a">4. 작은창자 · 영양소 흡수</text>
       </g>
       <g transform="translate(425, 280)">
         <rect x="0" y="0" width="180" height="32" rx="6" fill="#ffffffea" stroke="#78350f" stroke-width="1.5"/>
@@ -942,7 +942,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
         <text x="120" y="260" style="font-size:12px;font-weight:800;fill:#854d0e;text-anchor:middle">중앙 암죽관(지방 흡수) & 모세혈관망(수용성 영양소)</text>
       </g>
       <rect x="40" y="355" width="560" height="40" rx="6" fill="#ffffffea" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="320" y="380" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">작은창자 안쪽 벽의 주름진 수억 개의 융털은 표면적을 수백 배 넓혀 영양소를 매우 빠르고 완벽하게 흡수해요</text>
+      <text x="320" y="380" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">작은창자의 융털은 표면을 넓혀 소화된 영양소의 흡수를 도와요</text>
       </g>`;
     } else if (c === 1) {
       // 호흡계 (코-기관-기관지-폐-횡격막) - High Quality Medical Textbook Art
@@ -1058,7 +1058,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
         <text x="140" y="121" style="font-size:10px;font-weight:800;fill:#0f172a;text-anchor:middle">판막 (역류 방지)</text>
       </g>
       <rect x="40" y="355" width="560" height="40" rx="6" fill="#ffffffea" stroke="#dc2626" stroke-width="1.5"/>
-      <text x="320" y="380" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">좌심실은 강한 압력으로 온몸에 피를 뿜어내므로 벽이 가장 두껍고, 판막이 피가 거꾸로 흐르는 것을 막아줘요</text>
+      <text x="320" y="380" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">벽이 두꺼운 좌심실은 온몸으로 피를 내보내고, 판막은 역류를 막아요</text>
       </g>`;
     }
     caption = c === 0 ? '입으로 들어온 음식물은 식도와 위, 작은창자를 거치며 소화되고 영양소가 흡수돼요.' : c === 1 ? '코를 통해 들어온 공기는 기관과 기관지를 거쳐 폐로 전달되며 산소와 이산화탄소를 교환해요.' : '심장은 펌프 작용으로 혈액을 동맥을 통해 온몸으로 보내고, 노폐물을 실은 혈액은 정맥을 통해 되돌아와요.';
@@ -1231,7 +1231,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <text x="517" y="46" style="font-size:12px;font-weight:800;fill:#dc2626;text-anchor:middle">자기력: 척력 (-24.5 N)</text>
 
       <rect x="40" y="388" width="560" height="28" rx="7" fill="#fffffffa" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="320" y="406" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">자석의 같은 극(N극과 N극, S극과 S극)끼리는 서로 강하게 밀어내어 가운데에 자기력이 0인 지점이 생겨요</text>
+      <text x="320" y="406" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">두 자석의 같은 극끼리 가까이 대면 서로 밀어내요</text>
       </g>`;
       detail = body;
     } else if (c === 2) {
@@ -1387,7 +1387,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <line x1="132" y1="220" x2="276" y2="220" stroke="#38bdf8" stroke-width="3" marker-end="url(#ex-arrow-cyan)"/>
       <text x="204" y="240" style="font-size:12px;font-weight:800;fill:#38bdf8;text-anchor:middle">1주기 (진동수 f = 1/T)</text>
       <rect x="40" y="370" width="560" height="34" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
-      <text x="320" y="392" style="font-size:12px;font-weight:700;fill:#f8fafc;text-anchor:middle">파형의 높낮이(진폭)는 소리의 세기를 결정하고, 마루와 마루 사이 간격(진동수)은 음의 높낮이를 결정해요</text>
+      <text x="320" y="392" style="font-size:12px;font-weight:700;fill:#f8fafc;text-anchor:middle">진폭은 소리의 세기와, 진동수는 음의 높낮이와 관련 있어요</text>
     </g>`;
 
     caption = c === 0 ? '진폭이 작으면 조용한 소리가 나요. 공기 입자의 압축 폭이 좁아요.' : c === 1 ? '진폭이 크면 큰 소리가 나요. 진동 에너지가 커져 공기 밀도 차이가 극대화돼요.' : '진동수가 크면 높은 소리가 나요. 1초 동안 진동하는 횟수가 많아 파장이 촘촘해져요.';
@@ -1409,7 +1409,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <!-- Opaque Obstacle Cylinder -->
       <g transform="translate(310, 160)">
         <rect x="0" y="0" width="30" height="100" rx="6" fill="#334155" stroke="#0f172a" stroke-width="2"/>
-        <text x="15" y="55" style="font-size:11px;font-weight:800;fill:#ffffff;text-anchor:middle">불투명체</text>
+        <text x="15" y="-9" style="font-size:12px;font-weight:800;fill:#334155;text-anchor:middle">불투명체</text>
       </g>
       <!-- Screen with Umbra -->
       <g transform="translate(540, 80)">
@@ -1811,7 +1811,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <text x="517" y="46" style="font-size:12px;font-weight:800;fill:#0284c7;text-anchor:middle">모터 회전: 1,800 RPM</text>
 
       <rect x="40" y="388" width="560" height="28" rx="7" fill="#fffffffa" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="320" y="406" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">전지 속 물질의 화학 에너지가 도선을 따라 전기 에너지로 전달된 후 모터를 회전시키는 운동 에너지로 바뀌어요</text>
+      <text x="320" y="406" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">전지의 화학 에너지는 전기 에너지로 전달되어 모터를 돌려요</text>
       </g>`;
       detail = body;
     } else if (c === 2) {
@@ -1851,7 +1851,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <text x="517" y="46" style="font-size:12px;font-weight:800;fill:#0284c7;text-anchor:middle">광전 변환 가동 중</text>
 
       <rect x="40" y="388" width="560" height="28" rx="7" fill="#fffffffa" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="320" y="406" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">햇빛의 빛 에너지를 태양 전지판이 흡수하여 전기를 만들고, 이 전기가 모터를 돌려 바람개비를 회전시켜요</text>
+      <text x="320" y="406" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">태양 전지판이 빛 에너지를 전기 에너지로 바꾸어 모터를 돌려요</text>
       </g>`;
       detail = body;
     }
@@ -1938,7 +1938,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
         <text x="180" y="215" style="font-size:11px;font-weight:800;fill:#b45309;text-anchor:middle">탄성 한계선</text>
       </g>
       <rect x="40" y="355" width="560" height="40" rx="8" fill="#ffffffea" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="320" y="380" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">탄성 한계 내에서는 무게에 비례하여 늘어나지만, 한계를 넘는 무거운 추를 달면 원래대로 돌아오지 않아요</text>
+      <text x="320" y="380" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">용수철은 탄성 한계를 넘으면 원래 길이로 돌아오지 않을 수 있어요</text>
       </g>`;
     caption = c === 0 ? '추 1개를 달면 용수철이 일정한 길이만큼 늘어나요.' : c === 1 ? '추 2개를 달면 무게가 2배가 되어 늘어난 길이도 정확히 2배가 돼요.' : '추 3개를 달면 늘어난 길이도 3배가 돼요. 탄성 한계 안에서는 힘과 길이가 비례해요.';
   } else if (kind === 'materials') {
@@ -2704,13 +2704,13 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       }).join('')}
 
       <rect x="65" y="305" width="55" height="24" rx="5" fill="#fffffffa" stroke="#dc2626" stroke-width="1.5"/>
-      <text x="92" y="321" style="font-size:11px;font-weight:800;fill:#dc2626;text-anchor:middle">침식 (깎임)</text>
+      <text x="92" y="321" style="font-size:11px;font-weight:800;fill:#dc2626;text-anchor:middle">침식</text>
 
       <rect x="330" y="165" width="55" height="24" rx="5" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="357" y="181" style="font-size:11px;font-weight:800;fill:#0284c7;text-anchor:middle">운반 (이동)</text>
+      <text x="357" y="181" style="font-size:11px;font-weight:800;fill:#0284c7;text-anchor:middle">운반</text>
 
       <rect x="525" y="345" width="55" height="24" rx="5" fill="#fffffffa" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="552" y="361" style="font-size:11px;font-weight:800;fill:#16a34a;text-anchor:middle">퇴적 (쌓임)</text>
+      <text x="552" y="361" style="font-size:11px;font-weight:800;fill:#16a34a;text-anchor:middle">퇴적</text>
 
       <rect x="25" y="24" width="370" height="34" rx="8" fill="#ffffffea" stroke="${isFast ? '#dc2626' : '#0284c7'}" stroke-width="1.5"/>
       <circle cx="42" cy="41" r="5" fill="${isFast ? '#dc2626' : '#0284c7'}"/>
@@ -2734,7 +2734,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <path d="M220 230V210" stroke="#16a34a" stroke-width="3"/>
       <text x="220" y="185" style="font-size:11px;font-weight:800;fill:#16a34a;text-anchor:middle">안쪽: 느린 유속 → 퇴적</text>
       <rect x="80" y="348" width="480" height="42" rx="8" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">하천이 굽이쳐 흐를 때 원심력으로 바깥쪽은 물살이 빨라 깎이고, 안쪽은 느려져 모래가 쌓여요</text>
+      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">굽이진 하천의 바깥쪽은 주로 깎이고 안쪽은 모래가 쌓여요</text>
       </g>`;
     } else {
       const waveShift = Math.sin(phase * Math.PI * 2) * 15;
@@ -2752,7 +2752,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <text x="322" y="291" style="font-size:11px;font-weight:800;fill:#dc2626;text-anchor:middle">해식동</text>
 
       <rect x="520" y="225" width="65" height="24" rx="5" fill="#fffffffa" stroke="#ca8a04" stroke-width="1.5"/>
-      <text x="552" y="241" style="font-size:11px;font-weight:800;fill:#ca8a04;text-anchor:middle">시스택 (바위)</text>
+      <text x="552" y="241" style="font-size:11px;font-weight:800;fill:#ca8a04;text-anchor:middle">시스택</text>
 
       <rect x="25" y="24" width="370" height="34" rx="8" fill="#ffffffea" stroke="#0284c7" stroke-width="1.5"/>
       <circle cx="42" cy="41" r="5" fill="#0284c7"/>
@@ -2776,7 +2776,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
         <text x="280" y="100" style="font-size:11px;font-weight:800;fill:#78350f;text-anchor:middle">해식애 (후퇴하는 절벽)</text>
       </g>
       <rect x="80" y="348" width="480" height="42" rx="8" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">파도가 절벽 아래를 계속 깎아내면 상부가 붕괴하고 절벽이 후퇴하면서 평탄한 파식대가 생겨요</text>
+      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">파도가 절벽 아래를 깎아 절벽이 물러나면 평탄한 파식대가 생겨요</text>
       </g>`;
     }
     caption = c === 2 ? '파도는 해안 바위를 끊임없이 깎아 절벽(해식애)과 동굴, 시스택 등 독특한 해안 지형을 만들어요.' : '물의 흐름이 빠를수록 강한 침식 작용이 일어나며, 느려지는 곳에서는 퇴적 작용이 활발해요.';
@@ -2798,7 +2798,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <!-- Stratum Layer 3: Shale -->
       <g transform="translate(35, 160)">
         <rect x="0" y="0" width="180" height="32" rx="6" fill="#ffffffea" stroke="#0284c7" stroke-width="1.5"/>
-        <text x="15" y="21" style="font-size:12px;font-weight:800;fill:#0284c7">3. 셰일 (진흙 퇴적·암모나이트)</text>
+        <text x="15" y="21" style="font-size:12px;font-weight:800;fill:#0284c7">3. 셰일 · 진흙이 쌓여 생성</text>
       </g>
       <!-- Stratum Layer 2: Sandstone -->
       <g transform="translate(35, 225)">
@@ -2932,7 +2932,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
         <text x="115" y="225" style="font-size:11px;font-weight:700;fill:#0369a1;text-anchor:middle">경사 완만 · 조용한 용암 분출</text>
       </g>
       <rect x="80" y="348" width="480" height="42" rx="8" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">마그마 속 규산(SiO2) 함량과 점성에 따라 폭발적인 산 모양이나 완만한 방패 모양 화산이 돼요</text>
+      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">마그마의 점성은 분화 방식과 화산 모양에 영향을 줘요</text>
       </g>`;
     } else {
       const isPlate = c === 2;
@@ -3088,7 +3088,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <text x="300" y="165" style="font-size:12px;fill:#334155;text-anchor:middle">1991년 ~ 2020년 30년 평균치 산정</text>
       <text x="300" y="205" style="font-size:12px;font-weight:700;fill:#dc2626;text-anchor:middle">최근 10년간 기온 상승 편차 +0.8℃ 관측</text>
       <rect x="80" y="348" width="480" height="42" rx="8" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">충분히 긴 30년 자료를 누적해야 계절적 특성과 기후 변화 추세를 과학적으로 증명할 수 있어요</text>
+      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">여러 해의 기록을 비교해 지역의 기후 특징과 변화 추세를 살펴봐요</text>
       </g>`;
     }
     caption = c === 0 ? '낮에는 육지가 빨리 데워져 상승 기류가 생기므로 바다에서 육지로 해풍이 불어요.' : c === 1 ? '밤에는 육지가 빨리 식어 바다 쪽이 따뜻하므로 육지에서 바다로 육풍이 불어요.' : c === 2 ? '날씨는 날마다 변하는 단기 상태예요.' : '기후는 최소 30년 이상의 오랜 기간 관측한 종합적인 평균 상태를 말해요.';
@@ -3155,7 +3155,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <text x="445" y="210" style="font-size:11px;font-weight:800;fill:#0f172a">보름달 (180°)</text>
       <text x="195" y="210" style="font-size:11px;font-weight:800;fill:#0f172a">삭 (0°)</text>
       <rect x="80" y="348" width="480" height="42" rx="8" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">달이 지구 그림자에 가려지는 월식이 아닌, 햇빛을 받는 면을 보는 각도 차이로 위상이 변해요</text>
+      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">햇빛이 닿은 달의 면이 얼마나 보이는지에 따라 달의 모양이 달라져요</text>
       </g>`;
     } else if (c === 1) {
       const ex = 320 + 190 * Math.cos(phase * Math.PI * 2);
@@ -3201,7 +3201,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
         <path d="M170 100H230M170 130H230" stroke="#f59e0b" stroke-width="3"/>
       </g>
       <rect x="80" y="348" width="480" height="42" rx="8" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">태양과의 거리 차이가 아니라, 자전축 기울기에 의한 일사각과 낮 길이 차이가 계절을 만들어요</text>
+      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">자전축의 기울기 때문에 계절마다 태양 높이와 낮 길이가 달라져요</text>
       </g>`;
     } else {
       const isHigh = c === 2;
@@ -3464,7 +3464,7 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       <ellipse cx="320" cy="210" rx="120" ry="35" fill="none" stroke="#64748b" stroke-width="1.5"/>
       <text x="320" y="215" style="font-size:11px;font-weight:700;fill:#94a3b8;text-anchor:middle">천구 적도면</text>
       <rect x="80" y="348" width="480" height="42" rx="8" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">지구 자전축을 북쪽으로 연장한 곳에 북극성이 있어, 북극성은 밤새 위치가 변하지 않아요</text>
+      <text x="320" y="373" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">북극성은 지구 자전축의 북쪽 연장선 가까이에 있어 거의 움직이지 않아 보여요</text>
       </g>`;
     } else if (c === 1) {
       body = `<g filter="url(#ex-shadow)">

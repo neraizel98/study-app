@@ -140,12 +140,12 @@ if(kind==='heat'){
   <circle cx="${px}" cy="205" r="9" fill="${front?'#dc2626':'#38bdf8'}" stroke="#ffffff" stroke-width="2.5"/>
   <!-- Day / Night Frosted Status Pills -->
   <rect x="270" y="250" width="70" height="26" rx="6" fill="#ffffffea" stroke="#0284c7" stroke-width="1.4"/>
-  <text x="305" y="268" style="font-size:12px;font-weight:800;fill:#0369a1;text-anchor:middle">낮 (태양 대면)</text>
+  <text x="305" y="268" style="font-size:12px;font-weight:800;fill:#0369a1;text-anchor:middle">낮</text>
   <rect x="395" y="250" width="70" height="26" rx="6" fill="#0f172aea" stroke="#64748b" stroke-width="1.4"/>
   <text x="430" y="268" style="font-size:12px;font-weight:800;fill:#ffffff;text-anchor:middle">밤 (그늘면)</text>
   <!-- Top Principle Badge -->
   <rect x="180" y="20" width="340" height="30" rx="8" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-  <text x="350" y="40" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">지구 자전 (서$	o$동, 24시간): 관찰점(${front?'낮':'밤'})의 주기적 낮·밤 교대</text>
+  <text x="350" y="40" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">지구가 서쪽에서 동쪽으로 자전하면 낮과 밤이 바뀌어요</text>
   </g>`;
   caption='태양을 향하는 반구는 낮이에요. 지구가 자전하며 관찰점이 낮과 밤을 번갈아 지나가요. 공전은 이 장면에서 생략했어요.';
  }else if(c===1){
@@ -170,11 +170,11 @@ if(kind==='heat'){
   <text x="320" y="335" style="font-size:11px;font-weight:700;fill:#0284c7;text-anchor:middle">동지 (북반구 겨울)</text>
   <!-- Top Principle Badge -->
   <rect x="140" y="20" width="360" height="30" rx="8" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-  <text x="320" y="40" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">태양 공전 (약 365.25일): 자전축 방향 불변 $\to$ 계절별 태양 남중고도 변화</text>
+  <text x="320" y="40" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">지구의 공전 · 계절에 따라 태양의 높이가 달라져요</text>
   </g>`;
   caption='약 1년의 공전만 따로 살펴봐요. 이 장면에서는 자전 애니메이션을 생략했어요. 천체 크기·거리·속도는 비례하지 않으며 자전 장면과 시간 압축률이 달라요.';
  }else{
-  body=`<ellipse cx="320" cy="215" rx="255" ry="145" fill="#091424"/><ellipse cx="320" cy="215" rx="90" ry="50" fill="url(#galaxyGlow)"/>`+Array.from({length:4},(_,arm)=>{let d='';for(let j=0;j<75;j++){const r=12+j*3.1,a=j*.058+arm*Math.PI/2;d+=(j?'L':'M')+(320+Math.cos(a)*r).toFixed(1)+' '+(215+Math.sin(a)*r*.53).toFixed(1)+' ';}return `<path d="${d}" fill="none" stroke="#38bdf8" stroke-width="14" opacity=".22"/>`;}).join('')+Array.from({length:190},(_,i)=>{const a=i*.44,r=15+(i%45)*5;return circle(320+Math.cos(a+r*.018)*r,215+Math.sin(a+r*.018)*r*.53,1.2+(i%3)*.4,'#ffffff');}).join('')+`<ellipse cx="320" cy="215" rx="180" ry="98" fill="none" stroke="#f59e0b" stroke-dasharray="5 6" stroke-width="2"/>${circle(320+180*Math.cos(t*6.28),215+98*Math.sin(t*6.28),10,'#fde047')}<rect x="260" y="195" width="120" height="26" rx="6" fill="#0f172aea" stroke="#fde047" stroke-width="1.2"/>${text(320,212,'은하 중심 (궁수자리 A*)','center white essential')}<rect x="180" y="20" width="320" height="28" rx="7" fill="#0f172aea" stroke="#38bdf8" stroke-width="1.2"/>${text(340,38,'확장 탐구 · 우리 은하 속 태양계 공전 (v ≈ 220 km/s)','center white')}`;
+  body=`<ellipse cx="320" cy="215" rx="255" ry="145" fill="#091424"/><ellipse cx="320" cy="215" rx="90" ry="50" fill="url(#galaxyGlow)"/>`+Array.from({length:4},(_,arm)=>{let d='';for(let j=0;j<75;j++){const r=12+j*3.1,a=j*.058+arm*Math.PI/2;d+=(j?'L':'M')+(320+Math.cos(a)*r).toFixed(1)+' '+(215+Math.sin(a)*r*.53).toFixed(1)+' ';}return `<path d="${d}" fill="none" stroke="#38bdf8" stroke-width="14" opacity=".22"/>`;}).join('')+Array.from({length:190},(_,i)=>{const a=i*.44,r=15+(i%45)*5;return circle(320+Math.cos(a+r*.018)*r,215+Math.sin(a+r*.018)*r*.53,1.2+(i%3)*.4,'#ffffff');}).join('')+`<ellipse cx="320" cy="215" rx="180" ry="98" fill="none" stroke="#f59e0b" stroke-dasharray="5 6" stroke-width="2"/>${circle(320+180*Math.cos(t*6.28),215+98*Math.sin(t*6.28),10,'#fde047')}<rect x="260" y="195" width="120" height="26" rx="6" fill="#0f172aea" stroke="#fde047" stroke-width="1.2"/>${text(320,212,'은하 중심','center white essential')}<rect x="180" y="20" width="320" height="28" rx="7" fill="#0f172aea" stroke="#38bdf8" stroke-width="1.2"/>${text(340,38,'확장 탐구 · 우리 은하 속 태양계 공전 (v ≈ 220 km/s)','center white')}`;
   caption='태양계는 은하 전체에 퍼진 물질의 중력 영향을 받으며 은하 중심 주위를 돌아요. 이 장면만의 별도 시간·거리 축척이에요.';
  }
 }else if(kind==='plant'){
@@ -227,21 +227,21 @@ if(kind==='heat'){
    <circle cx="85" cy="72" r="22" fill="#fde047" stroke="#eab308" stroke-width="2"/>
    <path d="M85 32V20M85 112V124M45 72H33M125 72H137M56 43L46 33M114 43L124 33" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
  </g>
- <!-- Real-Time Botanical Telemetry Badges -->
+ <!-- Labels for the plant structures and processes. -->
  <rect x="52" y="112" width="66" height="25" rx="6" fill="#ffffffea" stroke="#d97706" stroke-width="1.2"/>
- ${text(85,129,'햇빛 (광합성)','center essential')}
+ ${text(85,129,'햇빛','center essential')}
  <rect x="425" y="125" width="75" height="25" rx="6" fill="#ffffffea" stroke="#15803d" stroke-width="1.2"/>
- ${text(462,142,'잎 (증산작용)','center essential')}
- <rect x="355" y="255" width="75" height="25" rx="6" fill="#ffffffea" stroke="#166534" stroke-width="1.2"/>
- ${text(392,272,'줄기 (물관 도관)','center essential')}
- <rect x="180" y="375" width="75" height="25" rx="6" fill="#ffffffea" stroke="#78350f" stroke-width="1.2"/>
- ${text(217,392,'뿌리 (수분 흡수)','center essential')}
- <!-- Top Telemetry Bar -->
+ ${text(462,142,'잎 · 증산','center essential')}
+ <rect x="347" y="255" width="90" height="25" rx="6" fill="#ffffffea" stroke="#166534" stroke-width="1.2"/>
+ ${text(392,272,'줄기 · 물관','center essential')}
+ <rect x="165" y="375" width="105" height="25" rx="6" fill="#ffffffea" stroke="#78350f" stroke-width="1.2"/>
+ ${text(217,392,'뿌리 · 물 흡수','center essential')}
+ <!-- Model summary. -->
  <rect x="150" y="16" width="340" height="28" rx="7" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
- <text x="320" y="35" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">${c===0?'증산 속도: +14.2 mL/h (뿌리 흡수 $\\to$ 줄기 도관 $\\to$ 잎 방출)':(c===1?'광합성 대조 실험: 빛 조건에 따른 기공 개폐 비교':'수분 공급 중단: 도관 수분 결손 · 잎 시듦 현상')}</text>`;
+ <text x="320" y="35" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">${c===0?'물의 이동 · 뿌리 → 물관 → 잎 → 공기':(c===1?'광합성에 필요한 빛 비교':'물 공급 부족 · 잎이 시드는 모습')}</text>`;
  if(c===1){
   const plantCopy=body;
-  body=`<g transform="translate(-10 45) scale(.51)">${plantCopy}</g><g transform="translate(320 45) scale(.51)">${plantCopy}</g><rect x="333" y="45" width="284" height="172" rx="18" fill="#0f172a" opacity=".45"/><rect x="90" y="330" width="130" height="26" rx="6" fill="#fffffffa" stroke="#15803d" stroke-width="1.5"/>${text(155,348,'물 같음 · 빛 충분 (정상)','center essential')}<rect x="405" y="330" width="130" height="26" rx="6" fill="#fffffffa" stroke="#64748b" stroke-width="1.5"/>${text(470,348,'물 같음 · 암실 (광합성 중단)','center essential')}${text(320,402,'물 흡수와 빛을 이용한 양분 생성은 다른 과정','center')}`;
+  body=`<g transform="translate(-10 45) scale(.51)">${plantCopy}</g><g transform="translate(320 45) scale(.51)">${plantCopy}</g><rect x="333" y="45" width="284" height="172" rx="18" fill="#0f172a" opacity=".45"/><rect x="90" y="330" width="130" height="26" rx="6" fill="#fffffffa" stroke="#15803d" stroke-width="1.5"/>${text(155,348,'물 같음 · 빛 충분','center essential')}<rect x="405" y="330" width="130" height="26" rx="6" fill="#fffffffa" stroke="#64748b" stroke-width="1.5"/>${text(470,348,'물 같음 · 빛 차단','center essential')}${text(320,402,'물 흡수와 빛을 이용한 양분 생성은 다른 과정','center')}`;
  }
  caption=c===1?'물은 같게 공급하고 빛 조건을 다르게 비교해요. 뿌리의 물 흡수만으로 빛을 이용한 양분 생성을 대신할 수는 없어요.':c===2?'토양의 물 공급을 중단하면 잎에서 잃는 물을 보충하기 어려워요. 잎맥과 줄기의 물 통로를 연결해 살펴봐요.':'잔뿌리가 있는 뿌리에서 물을 흡수해 줄기의 물 통로와 잎맥으로 전달해요. 잎이 빛을 이용해 양분을 만드는 과정과 구분해요.';
 }else if(kind==='ecosystem'){
@@ -274,7 +274,7 @@ if(kind==='heat'){
  <circle cx="${350+140*phase}" cy="${140+80*phase}" r="5" fill="#f59e0b"/>
  <!-- Principle Header Badge -->
  <rect x="140" y="20" width="360" height="30" rx="8" fill="#fffffffa" stroke="#15803d" stroke-width="1.5"/>
- <text x="320" y="40" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">${c===0?'에너지 이동: 생산자(100%) $\\to$ 초식(10%) $\\to$ 육식(1%) 전달':(c===1?'생태계 불균형: 메뚜기 급감 시 벼 번성 및 포식자 먹이난 발생':'물질 순환: 분해자(균류·세균)가 유기물을 무기물로 환원')}</text>`;
+ <text x="320" y="40" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">${c===0?'에너지 이동 · 생산자 → 초식 동물 → 육식 동물':(c===1?'메뚜기가 줄면 먹이망에도 변화가 생겨요':'분해자가 죽은 생물의 물질을 분해해요')}</text>`;
  if(c===2){
   body=`<g filter="url(#softShadow)">
   <!-- Closed Cyclic Nutrient Web -->
@@ -326,7 +326,7 @@ if(kind==='heat'){
  </g>
  <!-- Real-Time Physics Telemetry HUD -->
  <rect x="140" y="20" width="360" height="32" rx="8" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
- <text x="320" y="41" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">속도: ${speedVal} m/s · 마찰 계수 $\\mu$: ${c===1?'0.52 (고마찰)':'0.08 (저마찰)'} · 알짜힘: ${c===2?'F_net = 0':'F_net = F - f'}</text>
+ <text x="320" y="41" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">속도: ${speedVal} m/s · μ: ${c===1?'0.52':'0.08'} · 알짜힘: ${c===2?'0':'미는 힘 − 마찰력'}</text>
  ${text(320,380,c===2?'마찰 없는 이상 조건: 외력이 없으면 등속 직선 운동을 계속해요 (관성 법칙)':(c===1?'거친 바닥: 접촉면의 미세 요철이 운동을 강하게 방해해요':'매끈한 바닥: 마찰력이 작아 더 멀리 빠르게 이동해요'),'center')}`;
  caption='힘은 빠르기나 운동 방향을 바꿀 수 있어요. 바닥만 바꾸어 비교하며, 화면 이동은 정성적인 반복 모형이에요.';
 }else if(kind==='states'){
@@ -434,7 +434,7 @@ if(kind==='heat'){
   <path d="M250 220Q230 160 260 100M320 220Q310 150 330 95M390 220Q370 160 400 100" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6 4" stroke-dashoffset="${Math.round(-phase*22)}" marker-end="url(#arrow-cyan)"/>
   <!-- Top Principle Badge -->
   <rect x="140" y="20" width="360" height="30" rx="8" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-  <text x="320" y="40" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">증발 분리: 끓는점 차이 (물 증발 비산 $\\to$ 소금 결정 석출)</text>
+  <text x="320" y="40" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">물은 증발하고 소금 결정은 남아요</text>
   ${text(320,80,'증발 접시 · 가열 없이도 증발해요','center')}
   ${text(320,375,'물은 공기로 이동 / 소금은 접시에 남음','center')}
   </g>`;
@@ -496,7 +496,7 @@ if(kind==='heat'){
  ${Array.from({length:5},(_,i)=>circle(370+i*9,155+((phase+i*.23)%1)*90,4.5,'#0284c7')).join('')}
  <!-- Top Principles Ribbon -->
  <rect x="140" y="16" width="360" height="28" rx="7" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
- <text x="320" y="35" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">${c===0?'따뜻한 조건: 활발한 증발(+45mm/d)과 상승기류에 의한 적운 형성':'차가운 조건: 증발 감소, 기온 하강에 따른 응결 촉진 및 강설'}</text>
+ <text x="320" y="35" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">${c===0?'따뜻한 조건 · 증발이 활발하고 구름이 생겨요':'차가운 조건 · 증발이 줄고 눈이 내릴 수 있어요'}</text>
  </g>`;
  caption=c?'차가운 조건에서는 수증기가 물방울로 응결하기 쉬워요. 구름은 작은 물방울이나 얼음 알갱이예요.':'증발·응결·강수·흐름이 연결돼요. 물은 다양한 경로로 이동하므로 이것이 유일한 순서는 아니에요.';
 }
@@ -509,7 +509,7 @@ const inspection={
    <circle cx="320" cy="205" r="62" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
    `+Array.from({length:12},(_,i)=>`<circle cx="${320+95*Math.cos(i*.524)}" cy="${205+95*Math.sin(i*.524)}" r="14" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>`).join('')+`
    <rect x="150" y="20" width="340" height="28" rx="7" fill="#fffffffa" stroke="#16a34a" stroke-width="1.5"/>
-   <text x="320" y="38" style="font-size:12px;font-weight:800;fill:#15803d;text-anchor:middle">관다발 단면: 물관부(청색 원)와 체관부(외곽)의 뚜렷한 기능 분리</text>
+   <text x="320" y="38" style="font-size:12px;font-weight:800;fill:#15803d;text-anchor:middle">관다발 단면 · 파란색은 물관, 바깥쪽은 체관</text>
    ${text(320,390,'파란 원: 물이 지나가는 통로의 위치 모형','center')}
  </g>`],
  ecosystem:['먹이를 통한 에너지 이동을 확대','몸 안에서 먹이를 이용하지만 에너지가 다시 먹이로 돌아가지는 않아요.',()=>`
@@ -522,7 +522,7 @@ const inspection={
    ${text(320,205,'체내 대사·성장','center essential')}
    ${text(490,165,'호흡·열 방출 (90% 손실)')}
    <rect x="140" y="20" width="360" height="28" rx="7" fill="#fffffffa" stroke="#15803d" stroke-width="1.5"/>
-   <text x="320" y="38" style="font-size:12px;font-weight:800;fill:#15803d;text-anchor:middle">생태 피라미드 10% 법칙: 에너지는 순환하지 않고 한 방향으로 흐릅니다</text>
+   <text x="320" y="38" style="font-size:12px;font-weight:800;fill:#15803d;text-anchor:middle">생태 피라미드 · 에너지는 한 방향으로 이동해요</text>
    ${text(320,375,'화살표는 먹이·에너지 전달 방향','center')}
  </g>`],
  force:['바퀴와 바닥의 접촉 부분 확대','바닥과 접촉한 곳의 마찰이 운동을 방해하는 방향으로 작용해요.',()=>`
@@ -617,7 +617,7 @@ if(step===1&&!(kind==='heat'&&c===3)&&!(kind==='plant'&&c===1)&&!(kind==='states
   `+Array.from({length:7},(_,i)=>`<rect x="${200+i*33}" y="${260+i%2*20}" width="12" height="12" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>`).join('')+`
   <path d="M320 150V55" stroke="#0284c7" stroke-width="3" marker-end="url(#arrow-cyan)"/>
   <rect x="140" y="20" width="360" height="28" rx="7" fill="#fffffffa" stroke="#0284c7" stroke-width="1.5"/>
-  <text x="320" y="38" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">물 분자 증발 이탈 $\\to$ 용질(NaCl) 결정 침전 석출</text>
+  <text x="320" y="38" style="font-size:12px;font-weight:800;fill:#0f172a;text-anchor:middle">물이 증발하면 소금 결정이 생겨요</text>
   ${text(320,380,'기체로 나가는 물 / 남는 소금','center')}
   </g>`;
  }
