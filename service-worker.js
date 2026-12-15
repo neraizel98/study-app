@@ -3,7 +3,7 @@
  * ============================================================
  */
 
-const CACHE_NAME = 'smart-study-20261214-science-practice30';
+const CACHE_NAME = 'smart-study-20261215-arithmetic-inline';
 
 try {
     importScripts('./firebase-config.js');
@@ -76,6 +76,7 @@ const STATIC_ASSETS = [
     './math-mobile.css',
     './math_quiz.html',
     './math_arithmetic.html',
+    './math-arithmetic.js?v=arithmetic-inline-blanks-v1', './math-arithmetic-page.js?v=arithmetic-inline-blanks-v1',
     './math-arithmetic.js',
     './math-arithmetic.js?v=arithmetic-steps-v1',
     './math-arithmetic.js?v=arithmetic-timer-v1',

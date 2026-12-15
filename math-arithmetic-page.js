@@ -16,16 +16,20 @@
     }
     if (typeof AppUI !== 'undefined') AppUI.init({
         title: '오늘의 연산',
-        subtitle: '정수·소수·분수의 곱셈과 나눗셈을 20문제 풀어요. 중간 계산부터 적어 보세요.'
+        subtitle: '정수·소수·분수의 곱셈과 나눗셈을 20문제씩 풀어요. 계산식의 빈칸을 채워 보세요.'
     });
-    const key = `SmartStudy_DailyArithmetic_${encodeURIComponent(user)}_${day}`;
-    const tasks = arithmetic.makeSet(day, user);
+    const dailyKey = `SmartStudy_DailyArithmetic_${encodeURIComponent(user)}_${day}`;
+    const repeatKey = dailyKey + '_practice';
+    let key = repo.getPreference(repeatKey, null) ? repeatKey : dailyKey;
     function readSaved() {
         const saved = repo.getPreference(key, null);
         return saved?.version === 1 && Array.isArray(saved.firstChecks)
-            && Number.isInteger(saved.index) && saved.index >= 0 && saved.index <= tasks.length ? saved : null;
+            && Number.isInteger(saved.index) && saved.index >= 0 && saved.index <= arithmetic.dailyCount ? saved : null;
     }
-    let state = readSaved() || { version: 1, index: 0, firstChecks: [] };
+    const newState = (round, exclude = []) => ({ version: 1, index: 0, firstChecks: [], round, exclude });
+    const makeTasks = saved => arithmetic.makeSet(day, user, saved.round ? { round: saved.round, exclude: saved.exclude } : undefined);
+    let state = readSaved() || newState(1);
+    let tasks = makeTasks(state);
     let inputs = [];
     let timer = null, counting = false;
     const startPanel = get('startPanel'), startButton = get('startPractice'), countdown = get('countdown');
@@ -55,17 +59,22 @@
             form.hidden = true;
             const summary = state.result || arithmetic.results(state, state.finishedAt);
             const corrected = tasks.filter((_, i) => state.firstChecks[i] === false).map(task => task.title);
-            progress.textContent = `오늘 연산 ${tasks.length}문제 완료` +
+            progress.textContent = `${key === dailyKey ? '오늘 연산' : '추가 연산'} ${tasks.length}문제 완료` +
                 (corrected.length ? ` · 다시 확인한 유형 ${corrected.join(', ')}` : '');
             get('firstAccuracy').textContent = `${summary.firstAccuracy}% (${summary.firstCorrect}/${summary.total}문제)`;
             get('resultTimeLabel').textContent = summary.partialTiming ? '이어서 푼 시간' : '총 소요 시간';
             get('resultTime').textContent = duration(summary.elapsedMs);
             resultStats.hidden = false;
+            get('newPractice').hidden = false;
             get('returnToday').hidden = false;
             return;
         }
+        resultStats.hidden = true;
+        get('returnToday').hidden = true;
+        get('newPractice').hidden = true;
         progress.textContent = `${state.index + 1} / ${tasks.length}문제 · ${day}`;
         if (!state.startedAt) {
+            stopClock();
             form.hidden = true;
             startPanel.hidden = false;
             return;
@@ -78,6 +87,34 @@
         get('type').textContent = task.title;
         get('equation').textContent = task.prompt;
         feedback.textContent = '';
+        if (task.lines) {
+            inputs = [];
+            get('steps').replaceChildren(...task.lines.map(parts => {
+                const row = document.createElement('div');
+                row.className = 'arithmetic-equation-line';
+                for (const part of parts) {
+                    if (typeof part === 'string') {
+                        const text = document.createElement('span');
+                        text.textContent = part;
+                        row.append(text);
+                        continue;
+                    }
+                    const i = inputs.length;
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.inputMode = part.format === 'fraction' || task.prompt.startsWith('(-') ? 'text' : part.format === 'integer' ? 'numeric' : 'decimal';
+                    input.autocomplete = 'off';
+                    input.maxLength = 32;
+                    input.setAttribute('aria-label', part.label);
+                    input.value = state.draft?.[i] || '';
+                    inputs.push(input);
+                    row.append(input);
+                }
+                return row;
+            }));
+            if (focusHeading) get('type').focus();
+            return;
+        }
         const labels = task.steps.map(({ label, format: kind, expression }, i) => {
             const wrapper = document.createElement('label');
             const heading = document.createElement('span'), number = document.createElement('span');
@@ -119,8 +156,9 @@
             return false;
         }
         const latest = readSaved();
-        if (latest?.index > state.index) {
+        if (latest && (latest.round !== state.round || latest.index > state.index)) {
             state = latest;
+            tasks = makeTasks(state);
             render(true);
             return false;
         }
@@ -159,6 +197,26 @@
             render(true);
         });
     });
+    get('newPractice').addEventListener('click', () => {
+        const begin = () => {
+            if (!canEdit() || state.index !== tasks.length) return;
+            const latest = repo.getPreference(repeatKey, null);
+            if (latest && latest.index < arithmetic.dailyCount) {
+                state = latest;
+            } else {
+                const previous = latest || state;
+                const exclude = [...(previous.exclude || []), ...makeTasks(previous).map(task => task.prompt)].slice(-600);
+                state = newState((previous.round || 1) + 1, exclude);
+                repo.setPreference(repeatKey, state);
+            }
+            key = repeatKey;
+            tasks = makeTasks(state);
+            render();
+            startButton.focus();
+        };
+        if (navigator.locks?.request) navigator.locks.request(repeatKey, begin);
+        else begin();
+    });
     form.addEventListener('input', () => {
         const values = inputs.map(input => input.value);
         editCurrent(state.index, () => {
@@ -194,7 +252,8 @@
             repo.setPreference(key, state);
             inputs.forEach((input, i) => {
                 input.setAttribute('aria-invalid', String(!checks[i]));
-                get('step-note-' + i).textContent = checks[i] ? '' : '이 단계의 계산을 다시 확인해 보세요.';
+                const note = get('step-note-' + i);
+                if (note) note.textContent = checks[i] ? '' : '이 단계의 계산을 다시 확인해 보세요.';
             });
             feedback.textContent = '표시된 계산을 고친 뒤 다시 확인해 보세요.';
             inputs[wrong].focus();
@@ -203,8 +262,9 @@
     window.addEventListener('storage', event => {
         if (counting || event.key !== key || repo.getActiveUser() !== user || sessionDay() !== day) return;
         const latest = readSaved();
-        if (latest && (latest.index > state.index || (!state.startedAt && latest.startedAt))) {
+        if (latest && (latest.round !== state.round || latest.index > state.index || (!state.startedAt && latest.startedAt))) {
             state = latest;
+            tasks = makeTasks(state);
             render();
         }
     });

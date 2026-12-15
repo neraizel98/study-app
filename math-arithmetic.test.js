@@ -2,6 +2,35 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const arithmetic = require('./math-arithmetic.js');
 
+test('new rounds fill inline blanks with correct values and exclude previous prompts', () => {
+    const day = '2026-12-15', user = 'learner';
+    const exclude = arithmetic.makeSet(day, user).map(task => task.prompt);
+    const number = text => {
+        const [n, d] = text.replace(/[()]/g, '').split('/').map(Number);
+        return d === undefined ? n : n / d;
+    };
+    for (let round = 2; round <= 31; round++) {
+        const options = { round, exclude };
+        const tasks = arithmetic.makeSet(day, user, options);
+        assert.deepEqual(tasks, arithmetic.makeSet(day, user, options), 'resume uses the same questions');
+        assert.equal(tasks.length, 20);
+        assert.equal(new Set(tasks.map(task => task.title)).size, 6);
+        for (const task of tasks) {
+            assert(!exclude.includes(task.prompt), task.prompt);
+            exclude.push(task.prompt);
+            assert(task.lines.every(line => {
+                const blanks = line.filter(part => typeof part !== 'string').length;
+                return blanks >= 1 && blanks <= 2;
+            }));
+            assert.deepEqual(task.lines.flat().filter(part => typeof part !== 'string'), task.steps);
+            const [a, op, b] = task.prompt.split(' ');
+            const expected = op === '×' ? number(a) * number(b) : number(a) / number(b);
+            assert(Math.abs(number(task.steps.at(-1).value) - expected) < 1e-10);
+            assert(arithmetic.check(task.steps, task.steps.map(step => step.value)).every(Boolean));
+        }
+    }
+});
+
 test('records first-try accuracy and elapsed time independently, without inventing legacy time', () => {
     const state = {firstChecks:[...Array(17).fill(true),false,false,false],startedAt:1000};
     assert.deepEqual(arithmetic.results(state, 64000), {

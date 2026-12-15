@@ -9,21 +9,55 @@
     };
     const today = (now = Date.now()) => new Date(now + 9 * 3600000).toISOString().slice(0, 10);
 
-    function makeSet(day, user) {
+    function makeSet(day, user, options) {
         let seed = 2166136261;
-        for (const char of day + ':' + user) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619) >>> 0;
+        const seedKey = day + ':' + user + (options ? ':' + options.round : '');
+        for (const char of seedKey) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619) >>> 0;
         const pick = (min, max) => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
             return min + Math.floor(seed / 4294967296 * (max - min + 1));
         };
         const makeRound = () => {
-            const a = pick(12, 89) * (pick(0, 1) ? -1 : 1), tens = pick(2, 8) * 10, ones = pick(2, 9);
+            const a = pick(12, options ? 199 : 89) * (pick(0, 1) ? -1 : 1), tens = pick(2, 8) * 10, ones = pick(2, 9);
             const multiplicand = a < 0 ? `(${a})` : String(a);
             const divisor = pick(3, 9), quotientTens = pick(2, 8) * 10, quotientOnes = pick(2, 9);
             const dividend = divisor * (quotientTens + quotientOnes);
-            const x = pick(13, 48), y = pick(12, 37), d = pick(3, 9), q = pick(12, 43);
+            const x = pick(13, options ? 95 : 48), y = pick(12, options ? 88 : 37), d = pick(3, options ? 29 : 9), q = pick(12, options ? 99 : 43);
             const xPlaces = pick(1, 2), yPlaces = pick(1, 2), productPlaces = xPlaces + yPlaces;
-            const f = pick(2, 5), g = f + pick(2, 5), h = pick(2, 5), j = h + pick(2, 6);
+            const f = pick(2, options ? 12 : 5), g = f + pick(2, options ? 13 : 5), h = pick(2, options ? 12 : 5), j = h + pick(2, options ? 13 : 6);
+            if (options) {
+                const line = (...parts) => parts;
+                const task = (title, prompt, lines) => ({
+                    title, prompt, lines, steps: lines.flat().filter(part => typeof part !== 'string')
+                });
+                return [
+                    task('정수 곱셈', `${multiplicand} × ${tens + ones}`, [
+                        line(`${multiplicand} × ${tens} = `, integer('십의 자리 부분곱', a * tens)),
+                        line(`${multiplicand} × ${ones} = `, integer('일의 자리 부분곱', a * ones)),
+                        line(`(${multiplicand} × ${tens}) + (${multiplicand} × ${ones}) = `, integer('곱', a * (tens + ones)))
+                    ]),
+                    task('정수 나눗셈', `${dividend} ÷ ${divisor}`, [
+                        line(`${dividend} − (${divisor} × ${quotientTens}) = `, integer('빼고 남은 수', divisor * quotientOnes)),
+                        line(`${quotientTens} + (${dividend} − ${divisor * quotientTens}) ÷ ${divisor} = `, integer('몫', quotientTens + quotientOnes))
+                    ]),
+                    task('소수 곱셈', `${decimal(x, xPlaces)} × ${decimal(y, yPlaces)}`, [
+                        line(`${x} × ${y} = `, integer('정수로 계산한 곱', x * y)),
+                        line(`(${x} × ${y}) ÷ ${10 ** productPlaces} = `, answer('소수로 쓴 곱', decimal(x * y, productPlaces), 'decimal'))
+                    ]),
+                    task('소수 나눗셈', `${decimal(d * q, 2)} ÷ ${decimal(d, 1)}`, [
+                        line('= ', answer('10배 한 나뉘는 수', decimal(d * q, 1), 'decimal'), ' ÷ ', integer('10배 한 나누는 수', d)),
+                        line('= ', answer('몫', decimal(q, 1), 'decimal'))
+                    ]),
+                    task('분수 곱셈', `${f}/${g} × ${h}/${j}`, [
+                        line(`${f} × ${h} = `, integer('분자', f * h), `, ${g} × ${j} = `, integer('분모', g * j)),
+                        line(`(${f} × ${h})/(${g} × ${j}) = `, answer('분수로 쓴 곱', `${f * h}/${g * j}`, 'fraction'))
+                    ]),
+                    task('분수 나눗셈', `${f}/${g} ÷ ${h}/${j}`, [
+                        line(`= ${f}/${g} × `, answer('나누는 수의 역수', `${j}/${h}`, 'fraction')),
+                        line('= ', answer('분수로 쓴 몫', `${f * j}/${g * h}`, 'fraction'))
+                    ])
+                ];
+            }
             return [
                 { title: '정수 곱셈', prompt: `${multiplicand} × ${tens + ones}`, steps: [
                     integer('십의 자리 부분곱', a * tens, `${multiplicand} × ${tens} =`),
@@ -51,7 +85,7 @@
                     answer('분수로 쓴 몫', `${f * j}/${g * h}`, 'fraction', '③/④ =')] }
             ];
         };
-        const tasks = [], seen = new Set();
+        const tasks = [], seen = new Set(options?.exclude);
         const add = task => {
             if (seen.has(task.prompt)) return false;
             seen.add(task.prompt);
@@ -59,7 +93,10 @@
             return true;
         };
         const first = makeRound();
-        first.forEach(add);
+        first.forEach((initial, type) => {
+            let candidate = initial;
+            while (!add(candidate)) candidate = makeRound()[type];
+        });
         const typeCount = first.length;
         const extraStart = Math.floor(Date.parse(day + 'T00:00:00Z') / 86400000) % typeCount;
         for (let offset = typeCount; offset < dailyCount; offset += typeCount) {
