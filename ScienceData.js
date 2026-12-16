@@ -287,7 +287,7 @@
         { id: 'earth', title: '지구과학', icon: '🌍' }
     ];
     function createUnit(definition, questionRows) {
-        const unit = { ...definition, levelId: 'level1', internalBand: definition.internalBand || 'elementary', curriculumMapping: null };
+        const unit = { ...definition, levelId: definition.levelId || 'level1', internalBand: definition.internalBand || 'elementary', curriculumMapping: definition.curriculumMapping || null };
         unit.sourceRefs = definition.sourceRefs || [sources[unit.sourceKey]];
         unit.lessons = unit.lessons.map((lesson, index) => ({ ...lesson, id: lesson.id || unit.id + '-lesson-' + (index + 1), sceneId: lesson.sceneId || unit.sceneId, modelCondition: lesson.modelCondition ?? 0 }));
         unit.questions = (questionRows || banks[unit.id]).map(([skill, question, correctAnswer, distractors, explanation, lessonReference], index) => {
@@ -300,8 +300,8 @@
                 answerIndex: (4 - shift) % 4, answer: correctAnswer, correctAnswer, explanation,
                 conceptId: unit.id + ':' + skill, lessonId: typeof lessonReference === 'string'
                     ? lessonReference : unit.lessons[Number.isInteger(lessonReference) ? lessonReference : index < 10 ? 0 : 1]?.id,
-                levelId: 'level1', unitId: unit.id, domainId: unit.domainId,
-                givens: question, context: { levelId: 'level1', unitId: unit.id, title: unit.title },
+                levelId: unit.levelId, unitId: unit.id, domainId: unit.domainId,
+                givens: question, context: { levelId: unit.levelId, unitId: unit.id, title: unit.title },
                 sourceRefs: unit.sourceRefs
             };
         });
@@ -311,20 +311,21 @@
         return unit;
     }
     const units = definitions.map(definition => createUnit(definition));
+    const middle1Units = [];
     function registerUnits(additions) {
         if (!Array.isArray(additions)) throw new Error('과학 확장 단원 목록이 필요합니다.');
-        const seen = new Set(units.map(unit => unit.id));
+        const seen = new Set([...units, ...middle1Units].map(unit => unit.id));
         const pending = [];
         for (const unit of additions) {
             if (seen.has(unit?.id)) {
-                const existing = units.find(item => item.id === unit.id) || pending.find(item => item.id === unit.id);
+                const existing = [...units, ...middle1Units].find(item => item.id === unit.id) || pending.find(item => item.id === unit.id);
                 if (JSON.stringify(existing) !== JSON.stringify(unit)) throw new Error('다른 과학 단원 ID가 중복되었습니다: ' + unit.id);
                 continue;
             }
-            if (!unit?.id || unit.levelId !== 'level1' || !domains.some(domain => domain.id === unit.domainId)
+            if (!unit?.id || (unit.levelId !== 'level1' && !(unit.levelId === 'level2' && unit.internalBand === 'middle1')) || !domains.some(domain => domain.id === unit.domainId)
                 || !Array.isArray(unit.lessons) || !unit.lessons.length || !(unit.questions?.length >= 20)
                 || unit.lessons.some(lesson => !lesson.sceneId || !Number.isInteger(lesson.modelCondition))
-                || unit.questions.some(question => question.unitId !== unit.id || question.levelId !== 'level1'
+                || unit.questions.some(question => question.unitId !== unit.id || question.levelId !== unit.levelId
                     || question.choices?.length !== 4 || new Set(question.choices).size !== 4
                     || question.choices[question.answerIndex] !== question.correctAnswer)) {
                 throw new Error('과학 확장 단원 구성을 확인해 주세요: ' + (unit?.id || 'ID 없음'));
@@ -332,11 +333,12 @@
             seen.add(unit.id);
             pending.push(unit);
         }
-        units.push(...pending);
+        units.push(...pending.filter(unit => unit.levelId === 'level1'));
+        middle1Units.push(...pending.filter(unit => unit.levelId === 'level2'));
         return pending.length;
     }
     function appendQuestions(unitId, questionRows) {
-        const unit = units.find(item => item.id === unitId);
+        const unit = [...units, ...middle1Units].find(item => item.id === unitId);
         if (!unit || !Array.isArray(questionRows)) throw new Error('추가 문항의 단원을 확인해 주세요.');
         const existingRows = unit.questions.map(question => [question.skill, question.question, question.correctAnswer,
             question.choices.filter(choice => choice !== question.correctAnswer).join('|'), question.explanation, question.lessonId]);
@@ -354,10 +356,10 @@
         version: '20261112-science-l1-v1',
         levels: [
             { id: 'level1', title: 'Level 1', subtitle: '초등 과학 핵심', available: true },
-            { id: 'level2', title: 'Level 2', subtitle: '중학 과학 · 준비 중', available: false },
+            { id: 'level2', title: 'Level 2', subtitle: '중학 과학 · 중1', get available() { return middle1Units.length > 0; } },
             { id: 'level3', title: 'Level 3', subtitle: '고등 과학 · 준비 중', available: false }
         ],
-        domains, units, createUnit, registerUnits, appendQuestions
+        domains, units, middle1Units, createUnit, registerUnits, appendQuestions
     };
     root.ScienceData = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;

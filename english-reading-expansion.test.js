@@ -41,3 +41,13 @@ test('every reading consumer loads the expansion before using the curriculum, wi
 });
 
 test('reviewed advanced conditionals and inference scopes retain their corrected meaning',()=>{const c=load([...base,...additions]),notes=c.EnglishReadingSentenceNotes;const inverted=notes['hr3-unit1-p4'][4];assert(inverted.chunks[0].label.includes('조건'));assert(inverted.chunks[0].text.startsWith('Had '));const imperative=notes['hr3-unit1-p5'][0];assert.equal(imperative.chunks[0].role,'verb');assert(imperative.chunks[0].text.startsWith('Imagine'));const p=c.EnglishReadingData.units.flatMap(u=>u.passages).find(p=>p.id==='hr2-unit1-p6');const inference=p.questions.find(q=>q.type==='inference');assert(inference.prompt.toLowerCase().includes('as a whole'));assert(inference.promptKo.includes('글 전체'));});
+
+test('middle1 direction passage teaches and checks a useful reply without replacing the original reading questions',()=>{
+ const data=load().EnglishReadingData;
+ const passage=data.units.find(unit=>unit.id==='mr1-unit2').passages.find(item=>item.id==='mr1-unit2-p3');
+ assert.deepEqual(Array.from(passage.questions,question=>question.id),Array.from({length:7},(_,i)=>'mr1-unit2-p3-q'+(i+1)));
+ const question=passage.questions.at(-1);
+ assert.equal(question.choices[question.answerIndex],'Turn left after the second crossing.');
+ assert(passage.grammarNotes.some(note=>note.text.includes('Could you tell me where to turn?')));
+ assert(passage.source.note.includes('2022-33'));
+});

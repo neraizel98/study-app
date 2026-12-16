@@ -123,3 +123,6 @@ body.science-page{display:block;min-width:0;width:100%}.science-page .science-sh
 #lessonBody p + p {
     margin-top: .8em;
 }
+
+.science-lesson-sources:not([hidden]) { display: flex; gap: .5rem 1rem; flex-wrap: wrap; margin-block: .8rem; font-size: .875rem; }
+.science-explanation-head label[hidden] { display: none; }

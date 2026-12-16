@@ -238,6 +238,36 @@
     });
 
     // 5. 자료의 정리와 해석
+    Utils.registerMathQuizGenerator('m1s2_stats_center', () => {
+        const center = r(8, 40);
+        const kind = r(0, 2);
+        if (kind === 2) {
+            const values = Utils.shuffle([center - 2, center, center, center + 1, center + 4]);
+            return number(`자료 ${values.join(', ')}의 최빈값은?`, center,
+                `${center}만 두 번 나오므로 최빈값은 ${center}입니다.`);
+        }
+        const gap = r(1, 5);
+        const upper = center + gap;
+        const sorted = kind === 0 ? [center - 2, center, upper] : [center - 2, center, upper, upper + 3];
+        const values = Utils.shuffle([...sorted]);
+        const answer = kind === 0 ? center : (center + upper) / 2;
+        const reason = kind === 0 ? `가운데 값은 ${answer}입니다.`
+            : `가운데 두 값 ${center}와 ${upper}의 평균은 ${answer}입니다.`;
+        return number(`자료 ${values.join(', ')}의 중앙값은?`, answer,
+            `작은 값부터 놓으면 ${sorted.join(', ')}입니다. ${reason}`);
+    });
+
+    Utils.registerMathQuizGenerator('m1s2_stats_center_word', () => {
+        const situations = [
+            ['한 학생만 이용 시간이 매우 길었습니다. 그 영향이 적은 가운데 수준을 나타내려면?', '중앙값', '값을 순서대로 놓은 가운데를 보므로 한 값이 아주 커도 중앙값은 그 영향을 덜 받습니다.'],
+            ['학생들이 가장 많이 선택한 동아리를 알아내려면?', '최빈값', '동아리별 선택 횟수를 세고 가장 자주 나온 항목을 고릅니다.'],
+            ['모둠이 모은 재활용품 전체를 구성원에게 똑같이 나눌 때 한 사람당 개수를 구하려면?', '평균', '전체 개수를 구성원 수로 나누는 것이 평균입니다.']
+        ];
+        const [question, answer, explanation] = pick(situations);
+        const wrong = ['평균', '중앙값', '최빈값', '최댓값'].filter(value => value !== answer);
+        return choice(question, answer, wrong, explanation);
+    });
+
     Utils.registerMathQuizGenerator('m1s2_stats_basic', () => {
         const kind = r(0, 2);
         if (kind === 0) {
@@ -310,5 +340,8 @@
             word: templates(`${prefix}_word`, 5, 'medium')
         };
     });
+    const statistics = MathQuizData['m1-2-u5'];
+    statistics.basic.push(...templates('m1s2_stats_center', 8, 'easy'));
+    statistics.word.push(...templates('m1s2_stats_center_word', 3, 'medium'));
 
 })();

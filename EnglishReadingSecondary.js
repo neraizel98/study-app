@@ -206,6 +206,20 @@
         ['Recording clear directions meant understanding how different listeners would use them, rather than simply reading a map aloud.','분명한 길 안내를 녹음하려면 단순히 지도를 소리 내어 읽기보다 다양한 청자가 어떻게 이용할지 이해해야 했습니다.']
     ],[['textured','표면에 무늬나 요철이 있는','having a surface pattern that can be felt','painted in several bright colors','heard through a loud speaker','hidden behind a shop sign',3],['audio','소리의'],['crossing','횡단보도'],['driveway','차량 진입로'],['listener','듣는 사람']],['m4','ask + 목적어 + to','asked visitors to test는 방문객에게 시험해 달라고 요청했다는 뜻입니다.'],['What warning did Sumi add?','a warning about a driveway','a warning about a closed shop','a warning about a broken bus','a warning about heavy snow',4],['Testing with intended users improves an audio guide.','Reading color names is enough for every listener.','The youth center stops accepting visitors.','Sumi decides not to change her first recording.'],['them',3,'the color-based landmarks','the volunteers','the audio files','the visitors’ comments',1],['Useful directions depend on the information listeners can access.','Every listener can recognize a blue building.','The bus stop moves after the recording.','A map cannot contain any crossing.',[2,3,5],'청자가 인식할 수 있는 촉각 경로와 횡단보도 수로 안내를 바꾸었습니다.'],['visitors’ comments helped shorten a confusing section',4]);
 
+    // 교육부 고시 제2022-33호 별책 14, 중학교 영어 표현 영역의 상황에 맞는 요청·설명 연습.
+    // https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=040401&opType=N&s=moe
+    const directions = data.units.find(unit => unit.id === 'mr1-unit2').passages.find(passage => passage.id === 'mr1-unit2-p3');
+    directions.grammarNotes.push({
+        title: '상대에게 필요한 정보를 공손하게 확인하기',
+        text: '요청: Could you tell me where to turn? / 응답: Turn left after the second crossing. 색을 이용하기 어렵다고 한 상대에게는 같은 색 안내를 반복하기보다 상대가 확인할 수 있는 위치 단서를 골라 말해요.'
+    });
+    directions.questions.push(q('mr1-unit2-p3-q7','inference',
+        'A visitor says, “I cannot see the color of the building. Could you tell me where to turn?” Which reply gives the visitor useful directions?',
+        '건물 색을 볼 수 없다고 말한 방문객에게 도움이 되는 대답을 고르세요.',
+        ['Turn left after the second crossing.', 'Turn left at the blue building.', 'Look for the shop with the red sign.', 'I am glad you like the blue building.'],
+        [2,3], '방문객이 사용할 수 있는 단서로 답해야 해요. 여기서는 색 대신 횡단보도를 지난 횟수와 방향을 알려 줍니다. 이 대화는 지문의 원리를 적용한 가상 상황입니다.'));
+    directions.source.note += ' · 교육부 고시 제2022-33호 별책 14 참고';
+
     add('middle2','mr2-unit1','The Window Test','변인을 통제하는 실험',0,[
         ['A science club wanted to know whether a darker paper curtain would keep a model room cooler than a light one during a sunny afternoon.','과학 동아리는 맑은 오후에 어두운 종이 커튼이 밝은 커튼보다 모형 방을 더 시원하게 할지 알아보려 했습니다.'],
         ['At first, members placed one box near a window and another on a shelf, then found a large difference between the temperatures inside.','처음에 회원들은 한 상자를 창가에, 다른 상자를 선반에 놓고 내부 온도에 큰 차이가 있음을 발견했습니다.'],

@@ -31,7 +31,12 @@ for(const passage of passages){
  assert(!ids.has(passage.id));ids.add(passage.id);
  assert.equal(passage.levelId,api.levelForGrade(passage.grade));
  assert(passage.lines.length>=5&&passage.lines.every(line=>typeof line==='string'&&line.trim()));
- assert.equal(passage.questions.length,6);
+ assert.equal(passage.questions.length,passage.id==='kr-m1-r5-v1'?7:6);
+ if(passage.id==='kr-m1-r5-v1'){
+  assert.equal(passage.questions.at(-1).id,'kr-m1-r5-v1-q7');
+  assert.equal(passage.questions.at(-1).subskill,'홍보 자료 검증');
+  assert(c.KoreanReadingMiddleLessons.r5.some(lesson=>lesson.examples.some(example=>example.label.includes('매체 읽기'))));
+ }
  assert(passage.questions.some(q=>q.question.includes('보기')),`${passage.id}: apply to a new case`);
  for(const q of passage.questions){
   assert(q.id&&!questions.has(q.id));questions.add(q.id);
@@ -46,7 +51,7 @@ for(const original of legacy){
  assert.equal(JSON.stringify({lines:p.lines,questions:p.questions}),original.body,'retired texts stay intact for historical review');
 }
 assert.equal(plan.catalog('reading',{grade:6,semester:1})[0].context.unitId,'r1','primary learner starts at middle1');
-console.log(`Korean reading: six grades,48units/96lessons,48original passages/288questions, exact grade catalogs, historical text preservation passed.`);
+console.log(`Korean reading: six grades,48units/96lessons,48original passages/${questions.size}questions, exact grade catalogs, historical text preservation passed.`);
 
 const learner='new-korean-course',yesterday=Date.now()-86400000;
 plan.applyParentSettings(learner,{budgetMinutes:45,grade:7,semester:1});

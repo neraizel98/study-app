@@ -3,7 +3,7 @@
  * ============================================================
  */
 
-const CACHE_NAME = 'smart-study-20261215-science-copy';
+const CACHE_NAME = 'smart-study-20261216-middle1';
 
 try {
     importScripts('./firebase-config.js');
@@ -54,9 +54,10 @@ self.addEventListener('activate', event => {
 const STATIC_ASSETS = [
     './mock-exam-bank.js?v=20261116-mock25', './mock-exam.js?v=20261116-mock25', './mock-exam-ui.js?v=20261116-mock25', './mock-paper.js?v=20261116-mock25', './mock-paper-admin.js?v=20261116-mock25', './mock-paper-omr.js?v=20261116-mock25', './mock-admin.js?v=20261211-weekly-lowest', './firestore-repository.js?v=20261116-mock25',
     './science-extension-models.js?v=20261215-science-copy', './science-cosmos-model.js?v=20261114-science-level1-complete', './ScienceLifeEarthExpansion.js?v=20261114-science-level1-complete', './SciencePhysicalExpansion.js?v=20261114-science-level1-complete', './ScienceMockLifeEarthExpansion.js?v=20261114-science-level1-complete', './ScienceMockPhysicalExpansion.js?v=20261114-science-level1-complete', './ScienceMock25Expansion.js?v=20261116-mock25',
+    './MathDataMiddle1Semester2.js?v=20261216-middle1', './MathQuizMiddle1Semester2.js?v=20261216-middle1', './KoreanReadingMiddle.js?v=20261216-middle1', './EnglishReadingSecondary.js?v=20261216-middle1',
     './SciencePractice30A.js?v=20261214-science-practice30', './SciencePractice30B.js?v=20261214-science-practice30',
     './science-orbit-three.js?v=20261114-science-level1-complete', './science-moon-three.js?v=20261116-visual-stage2', './vendor/three/three.module.js', './vendor/three/three.core.js',
-    './science.html', './science-explanations.js?v=20261215-science-copy', './science-explanations-extended.js?v=20261215-science-copy', './science.css?v=20261215-science-copy', './science-app.js?v=20261215-science-copy', './science-models.js?v=20261215-science-copy', './ScienceData.js?v=20261114-science-level1-complete', './ScienceMockPhysical.js?v=20261114-science-level1-complete', './ScienceMockData.js?v=20261114-science-level1-complete', './science-policy.js',
+    './science.html', './science-explanations.js?v=20261215-science-copy', './science-explanations-extended.js?v=20261215-science-copy', './science.css?v=20261216-middle1', './ScienceMiddle1.js?v=20261216-middle1', './science-app.js?v=20261216-middle1', './science-models.js?v=20261215-science-copy', './ScienceData.js?v=20261216-middle1', './ScienceData.js?v=20261114-science-level1-complete', './ScienceMockPhysical.js?v=20261114-science-level1-complete', './ScienceMockData.js?v=20261114-science-level1-complete', './science-policy.js?v=20261216-middle1', './science-policy.js',
     './assets/science/camel-desert.webp', './assets/science/duck-pond.webp', './assets/science/penguin-polar.webp',
     './assets/science/bean-germination.webp', './assets/science/butterfly-lifecycle.webp', './assets/science/flower-cross-section.webp', './assets/science/frog-lifecycle.webp', './assets/science/fruit-seed-cross-section.webp', './assets/science/human-circulatory-system.webp', './assets/science/human-digestive-system.webp', './assets/science/human-respiratory-system.webp', './assets/science/strata-index-fossils.webp', './assets/science/volcano-cross-section.webp',
     './',
