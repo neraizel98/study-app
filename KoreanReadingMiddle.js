@@ -124,6 +124,19 @@
         ['사실과 의견', '다음 중 가치 판단이나 제안에 해당하는 문장은?', ['환경을 만드는 일도 공동체의 책임이다.', '학생회는 개인 컵을 가져오자고 제안했다.', '한 학생은 씻을 곳이 멀다고 말했다.', '바닥 위험에 대한 반대 의견이 나왔다.'], [6], '공동체가 무엇을 책임져야 하는지는 가치 판단이다. 나머지는 제안·발언이 있었다는 사건 자체를 확인할 수 있는 서술이다.']
     ]);
 
+    // 교육부 고시 제2022-33호 별책 5, 중학교 국어 [9국06-05].
+    // https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=040401&opType=N&s=moe
+    const cupPassage = passages.find(passage => passage.id === 'kr-m1-r5-v1');
+    const mediaPrompt = '〈홍보 카드〉 “쓰레기 25% 감소!”라는 제목 아래, 사후 사진에는 종이컵이 보이지 않는다. 촬영 장소와 행사 참가자 수는 표시하지 않았다. 홍보 효과를 판단하기 전에 무엇을 확인해야 할까?';
+    const mediaAnswer = '두 사진의 촬영 장소·시점과 행사별 참가자 한 사람당 종이컵 배출량을 확인한다.';
+    const mediaExplanation = '홍보물은 보이는 장면을 골라 독자의 판단을 유도할 수 있어요. 사진의 조건이 같았는지 확인하고, 전체 배출량을 참가자 수로 나누어 비교해야 참가자 수의 영향을 구별할 수 있어요.';
+    cupPassage.questions.push({
+        id: 'kr-m1-r5-v1-q7', skill: '근거 판단', subskill: '홍보 자료 검증', question: mediaPrompt,
+        choices: ['제목 글자가 큰지만 비교한다.', mediaAnswer, '컵이 보이지 않는 사진의 개수만 센다.', '감소율이 적혀 있으므로 출처는 생략해도 된다.'],
+        answer: mediaAnswer, evidence: '6행: ' + cupPassage.lines[5], evidenceLines: [5], explanation: mediaExplanation, difficulty: 'standard'
+    });
+    cupPassage.sourceNote = '자체 창작 · EBS 국어 독해 학습 요소 및 교육부 고시 제2022-33호 별책 5 참고';
+
     add(7, 6, '발표의 빈칸', '현대 소설·창작', [
         '① 발표 전날, 나는 우리 모둠의 실험 사진을 차례로 붙였다. 마지막 사진만 흐렸다. 그 사진을 찍은 도윤은 아픈 동생을 데리러 가느라 설명 시간에 남지 못했다. 나는 빈자리에 깨끗한 사진 한 장을 넣고 싶었다.',
         '다른 모둠이 같은 실험을 했다는 것이 떠올랐다. 그 사진을 쓰면 발표 화면은 훨씬 보기 좋을 것 같았다. 도윤에게 물을 시간도 아깝다고 생각하며 손가락을 파일 위에 올렸다.',
@@ -594,6 +607,11 @@
                 label: `새 상황 적용 · 중${passage.grade - 6} · ${lessonIndex === 0 ? '원리 옮기기' : '오답과 대조하기'}`,
                 text: `${applied.question}\n비교할 해석 A: ${applied.answer}\n비교할 해석 B: ${distractor}`,
                 analysis: `A가 지문의 원리를 보존한 판단입니다. ${applied.explanation} B는 지문이 제시한 조건·관계·판단 범위를 그대로 유지하는지 대조해 제외합니다. 적용할 근거는 ${applied.evidenceLines.map(index => `${index + 1}행`).join('·')}에서 확인합니다.`
+            });
+            if (passage === cupPassage && lessonIndex === 1) examples.push({
+                label: '매체 읽기 · 행사 홍보 카드',
+                text: mediaPrompt,
+                analysis: mediaAnswer + ' ' + mediaExplanation
             });
             return {
                 title: `중${passage.grade - 6} · ${plan.title}`,

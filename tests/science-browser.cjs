@@ -23,4 +23,42 @@ assert.doesNotMatch(await page.locator('#scienceScene').innerText(),/\\to|\\text
 await page.goto(base+'/science.html?unit=l1-life-plants');await page.click('#scienceStartQuiz');await page.evaluate(()=>{window.originalScienceFlush=SmartStudy.LocalRepository.flush;SmartStudy.LocalRepository.flush=async()=>{throw new Error('test storage full');};});for(let i=0;i<10;i++){const a=await page.evaluate(()=>{const s=ScienceApp.getState().session;return s.questions[s.index].answerIndex;});await page.locator('#scienceQuizChoices button').nth(a).click();await page.click('#scienceNextQuestion');}await page.waitForFunction(()=>ScienceApp.getState().session.saveError.includes('test storage full'));assert.match(await page.locator('#scienceSaveStatus').textContent(),/저장하지 못했어요/);assert.equal(await page.locator('#scienceRetrySave').isVisible(),true);assert.equal(await page.evaluate(()=>ScienceApp.getState().session.timerRecorded),undefined);await page.evaluate(()=>SmartStudy.LocalRepository.flush=window.originalScienceFlush);await page.click('#scienceRetrySave');await page.waitForFunction(()=>ScienceApp.getState().session.persisted===true);
 // Changing students while the page is open cannot save the prior student's draft or answers.
 await page.goto(base+'/science.html?unit=l1-physics-force');await page.click('#scienceStartQuiz');await page.evaluate(()=>SmartStudy.LocalRepository.setActiveUser('science-browser-other'));await page.locator('#scienceQuizChoices button').first().click();assert.match(await page.locator('#scienceCatalog').textContent(),/학생이 바뀌었어요/);assert.equal(await page.evaluate(()=>SmartStudy.LocalRepository.listReports('science-browser-other').length),0);await page.reload();await page.waitForSelector('#scienceStudy:not([hidden])');assert.equal(await page.evaluate(()=>ScienceApp.getState().session),null);await page.click('#scienceStartQuiz');await page.evaluate(()=>{SmartStudy.LocalRepository.flush=()=>new Promise(resolve=>window.releaseScienceFlush=resolve);});for(let i=0;i<10;i++){const a=await page.evaluate(()=>{const s=ScienceApp.getState().session;return s.questions[s.index].answerIndex;});await page.locator('#scienceQuizChoices button').nth(a).click();await page.click('#scienceNextQuestion');}await page.waitForFunction(()=>typeof window.releaseScienceFlush==='function');await page.evaluate(()=>{SmartStudy.LocalRepository.setActiveUser('science-during-flush');window.releaseScienceFlush();});await page.waitForFunction(()=>document.getElementById('scienceCatalog').textContent.includes('학생이 바뀌었어요'));assert.equal(await page.evaluate(()=>SmartStudy.LocalRepository.listReports('science-during-flush').length),0);assert.equal(await page.evaluate(()=>Object.keys(SmartStudy.LocalRepository.getTimerScores('science-during-flush')||{}).length),0);
+// Check both modeled and text-only middle 1 lessons through the same navigation.
+await page.goto(base+'/science.html');
+await page.waitForFunction(()=>ScienceData.middle1Units.length===7);
+const middleUnits=await page.evaluate(()=>ScienceData.middle1Units.map(unit=>({
+    id:unit.id, scenes:unit.lessons.map(lesson=>lesson.sceneId)
+})));
+for(const {id,scenes} of middleUnits){
+    await page.goto(base+'/science.html?level=level2&unit='+id);
+    await page.waitForSelector('#lessonBody p');
+    for(const [index,scene] of scenes.entries()){
+        await page.locator('#scienceLessons button').nth(index).click();
+        assert.equal(await page.locator('#scienceVisualPanel').isVisible(),scene!=='middle1-reading',id);
+        if(scene!=='middle1-reading')await page.waitForSelector('#scienceScene svg, #scienceScene canvas');
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,id);
+    }
+}
+// Grade 7 uses the regular science catalog, lesson, and durable quiz path.
+await page.goto(base+'/science.html');
+await page.click('[data-level="level2"]');
+await page.click('[data-domain="physics"]');
+await page.locator('.science-unit-card[href$="m1-physics-heat"]').click();
+await page.waitForSelector('#lessonBody p');
+assert.equal(await page.locator('#scienceExplanationGrade').isVisible(),false);
+assert.match(await page.locator('#unitContext').innerText(),/Level 2/);
+assert.equal(await page.locator('#scienceLessonSources a').count()>0,true);
+await page.click('#scienceStartQuiz');
+await page.waitForSelector('#scienceQuiz:not([hidden])');
+const middleItems=await page.evaluate(()=>ScienceApp.getState().session.questions);
+assert.equal(new Set(middleItems.map(item=>item.id)).size,10);
+assert.ok(middleItems.every(item=>item.levelId==='level2'&&item.unitId==='m1-physics-heat'));
+for(const item of middleItems){
+    await page.locator('#scienceQuizChoices button').nth(item.answerIndex).click();
+    await page.click('#scienceNextQuestion');
+}
+await page.waitForFunction(()=>ScienceApp.getState().session.persisted===true);
+await page.reload();
+await page.waitForSelector('#scienceResults:not([hidden])');
+assert.match(await page.locator('#scienceFirstScore').textContent(),/10 \/ 10/);
 await page.goto(base+'/science.html?level=level9&unit=bad');assert.match(await page.locator('#scienceCatalog').textContent(),/요청한 레벨/);assert.deepEqual(errors,[]);console.log('science browser: eight models x 3 widths, available meaningful stages, independent orbit conditions, reduced-motion, actual play/pause/reset, condition/draft restore, save failure/retry, user isolation, 10 answers, retry, first score, single report, invalid scope passed');}finally{await browser?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

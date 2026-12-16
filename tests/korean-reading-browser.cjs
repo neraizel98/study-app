@@ -25,7 +25,8 @@ const {chromium}=require('playwright'),fs=require('node:fs'),http=require('node:
    assert.equal(new URL(page.url()).searchParams.get('unit'),unit);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${grade}: mobile overflow`);
    assert((await page.locator('#studyExamples').innerText()).length>100,`${grade}: worked study examples`);
-   for(let trial=0;trial<3;trial++){
+   let reviewSeen=false;
+   for(let trial=0;trial<3||(grade===7&&!reviewSeen&&trial<12);trial++){
     if(trial)await page.locator('#resultStudy').click();
     await page.locator('#startQuiz').click();await page.locator('#passageSummary').fill('수업 지문의 상황과 표현, 핵심 근거를 연결해 읽었습니다.');await page.locator('#summaryDone').click();
     let count=0;
@@ -43,7 +44,10 @@ const {chromium}=require('playwright'),fs=require('node:fs'),http=require('node:
     assert.equal(count,5);await page.evaluate(()=>SmartStudy.LocalRepository.flush());
     const saved=await page.evaluate(({user,grade})=>SmartStudy.LocalRepository.listReports(user).filter(r=>r.subject==='reading'&&r.metadata.grade===grade).sort((a,b)=>b.date-a.date)[0],{user,grade});
     assert(saved&&saved.metadata.unitId===unit&&saved.metadata.levelId===level);assert.equal(saved.initialScore,5);
-    assert.equal(Boolean(saved.metadata.review),trial>0,'exhausted pool stays playable as explicit review');
+    const repeated=saved.metadata.initialAttempts.some(attempt=>attempt.exposure?.reviewRequired);
+    assert.equal(Boolean(saved.metadata.review),repeated,'only questions over the normal reuse limit count as review');
+    if(trial===0)assert.equal(repeated,false,'first attempt is fresh');
+    reviewSeen ||= repeated;
    }
   }
   await page.goto(base+'/reading.html?level=level1&unit=r7&lesson=1&mode=study');await page.waitForSelector('#lessonTitle');
@@ -52,7 +56,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),http=require('node:
   assert.equal(new URL(page.url()).searchParams.get('grade'),'10');
   assert.equal(errors.length,0,errors.join('\n'));
   await page.screenshot({path:'scratch/korean-reading-grade12-mobile.png',fullPage:true});
-  console.log('390px: six grades, worked study examples,18 five-question quiz submissions, exact grade metadata, repeated practice fallback, legacy r7 link and level navigation with hidden grades passed.');
+  console.log('390px: six grades, worked study examples,five-question quiz submissions, exact grade metadata, repeated practice fallback, legacy r7 link and level navigation with hidden grades passed.');
  }catch(error){await page.screenshot({path:'scratch/korean-reading-browser-failure.png',fullPage:true});console.log(await page.locator('body').innerText());console.log(errors);throw error;}
  finally{await browser.close();server.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

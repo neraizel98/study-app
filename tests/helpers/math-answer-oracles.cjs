@@ -34,4 +34,33 @@ default:throw Error('unsupported oracle '+meta.kind);
 }}
 const equal=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 function verify(q){if(!q.verification)return {supported:false};if(q.verification.renderedQuestion!==q.question)throw Error('rendered conditions changed');const answer=expected(q.verification);const matches=q.choices.map((c,i)=>{try{return equal(value(c),answer)?i:-1;}catch{return -1;}}).filter(i=>i>=0);if(matches.length!==1||matches[0]!==q.answer)throw Error(JSON.stringify({expected:answer.map(String),matches,question:q.question,choices:q.choices,answer:q.answer,inputs:q.verification}));return {supported:true};}
-module.exports={fraction,decimal,value,equal,expected,verify};
+function verifyCenter(q, generator) {
+    let answer;
+    if (generator === 'm1s2_stats_center') {
+        const match = q.question.match(/^자료 (\d+(?:, \d+)*)의 (중앙값|최빈값)은\?$/);
+        if (!match) throw Error('unrecognized center value question');
+        const values = match[1].split(', ').map(Number).sort((a,b)=>a-b);
+        if (match[2] === '중앙값') {
+            answer = (values[Math.floor((values.length - 1) / 2)] + values[Math.floor(values.length / 2)]) / 2;
+        } else {
+            const frequencies = [...new Set(values)].map(v=>[v, values.filter(x=>x===v).length]);
+            const highest = Math.max(...frequencies.map(([,count])=>count));
+            const modes = frequencies.filter(([,count])=>count===highest);
+            if (modes.length !== 1) throw Error('expected exactly one mode');
+            answer = modes[0][0];
+        }
+    } else {
+        const contexts = [
+            [/영향이 적은 가운데 수준/, '중앙값'],
+            [/가장 많이 선택한 동아리/, '최빈값'],
+            [/똑같이 나눌 때 한 사람당/, '평균']
+        ];
+        answer = contexts.find(([pattern])=>pattern.test(q.question))?.[1];
+        if (!answer) throw Error('unrecognized center choice question');
+    }
+    if (q.choices.filter(choice=>choice===String(answer)).length !== 1 || q.choices[q.answer] !== String(answer)) {
+        throw Error(JSON.stringify({expected:answer, question:q.question, choices:q.choices, answer:q.answer}));
+    }
+    return {supported:true};
+}
+module.exports={fraction,decimal,value,equal,expected,verify,verifyCenter};

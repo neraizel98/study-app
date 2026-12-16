@@ -8676,6 +8676,102 @@
     "failureSeed": null
   },
   {
+    "templateId": "m1-2-u5/basic/20",
+    "generatorId": "m1s2_stats_center",
+    "unit": "m1-2-u5",
+    "type": "basic",
+    "answerForm": "choice index",
+    "oracleSupported": true,
+    "oracleKind": "centerValue",
+    "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
+    "reviewStatus": "oracle-verified",
+    "failureSeed": null
+  },
+  {
+    "templateId": "m1-2-u5/basic/21",
+    "generatorId": "m1s2_stats_center",
+    "unit": "m1-2-u5",
+    "type": "basic",
+    "answerForm": "choice index",
+    "oracleSupported": true,
+    "oracleKind": "centerValue",
+    "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
+    "reviewStatus": "oracle-verified",
+    "failureSeed": null
+  },
+  {
+    "templateId": "m1-2-u5/basic/22",
+    "generatorId": "m1s2_stats_center",
+    "unit": "m1-2-u5",
+    "type": "basic",
+    "answerForm": "choice index",
+    "oracleSupported": true,
+    "oracleKind": "centerValue",
+    "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
+    "reviewStatus": "oracle-verified",
+    "failureSeed": null
+  },
+  {
+    "templateId": "m1-2-u5/basic/23",
+    "generatorId": "m1s2_stats_center",
+    "unit": "m1-2-u5",
+    "type": "basic",
+    "answerForm": "choice index",
+    "oracleSupported": true,
+    "oracleKind": "centerValue",
+    "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
+    "reviewStatus": "oracle-verified",
+    "failureSeed": null
+  },
+  {
+    "templateId": "m1-2-u5/basic/24",
+    "generatorId": "m1s2_stats_center",
+    "unit": "m1-2-u5",
+    "type": "basic",
+    "answerForm": "choice index",
+    "oracleSupported": true,
+    "oracleKind": "centerValue",
+    "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
+    "reviewStatus": "oracle-verified",
+    "failureSeed": null
+  },
+  {
+    "templateId": "m1-2-u5/basic/25",
+    "generatorId": "m1s2_stats_center",
+    "unit": "m1-2-u5",
+    "type": "basic",
+    "answerForm": "choice index",
+    "oracleSupported": true,
+    "oracleKind": "centerValue",
+    "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
+    "reviewStatus": "oracle-verified",
+    "failureSeed": null
+  },
+  {
+    "templateId": "m1-2-u5/basic/26",
+    "generatorId": "m1s2_stats_center",
+    "unit": "m1-2-u5",
+    "type": "basic",
+    "answerForm": "choice index",
+    "oracleSupported": true,
+    "oracleKind": "centerValue",
+    "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
+    "reviewStatus": "oracle-verified",
+    "failureSeed": null
+  },
+  {
+    "templateId": "m1-2-u5/basic/27",
+    "generatorId": "m1s2_stats_center",
+    "unit": "m1-2-u5",
+    "type": "basic",
+    "answerForm": "choice index",
+    "oracleSupported": true,
+    "oracleKind": "centerValue",
+    "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
+    "reviewStatus": "oracle-verified",
+    "failureSeed": null
+  },
+  {
     "templateId": "m1-2-u5/advanced/0",
     "generatorId": "m1s2_stats_advanced",
     "unit": "m1-2-u5",
@@ -8853,6 +8949,42 @@
     "oracleKind": null,
     "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
     "reviewStatus": "unreviewed",
+    "failureSeed": null
+  },
+  {
+    "templateId": "m1-2-u5/word/5",
+    "generatorId": "m1s2_stats_center_word",
+    "unit": "m1-2-u5",
+    "type": "word",
+    "answerForm": "choice index",
+    "oracleSupported": true,
+    "oracleKind": "centerChoice",
+    "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
+    "reviewStatus": "oracle-verified",
+    "failureSeed": null
+  },
+  {
+    "templateId": "m1-2-u5/word/6",
+    "generatorId": "m1s2_stats_center_word",
+    "unit": "m1-2-u5",
+    "type": "word",
+    "answerForm": "choice index",
+    "oracleSupported": true,
+    "oracleKind": "centerChoice",
+    "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
+    "reviewStatus": "oracle-verified",
+    "failureSeed": null
+  },
+  {
+    "templateId": "m1-2-u5/word/7",
+    "generatorId": "m1s2_stats_center_word",
+    "unit": "m1-2-u5",
+    "type": "word",
+    "answerForm": "choice index",
+    "oracleSupported": true,
+    "oracleKind": "centerChoice",
+    "inputRange": "See generator source; fixed seeds 1,2,7,42,255,1024,65535,2147483647",
+    "reviewStatus": "oracle-verified",
     "failureSeed": null
   }
 ]
