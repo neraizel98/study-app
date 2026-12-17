@@ -1318,6 +1318,16 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
     const amp = c === 1 ? 14 : 6;
     const freq = c === 2 ? 2.5 : 1.2;
     const vibOffset = Math.sin(phase * Math.PI * 4 * freq) * amp;
+    const graphAmplitude = c === 1 ? 82 : 40;
+    const graphCycles = c === 2 ? 6 : 3;
+    const graphPeriod = 504 / graphCycles;
+    const peakX = 60 + graphPeriod / 4;
+    const waveform = Array.from({ length: 127 }, (_, i) => {
+      const x = 60 + i * 4;
+      const y = 220 - graphAmplitude * Math.sin((x - 60) * Math.PI * 2 / graphPeriod);
+      return (i ? 'L' : 'M') + x + ' ' + y.toFixed(1);
+    }).join(' ');
+
 
     body = `<g filter="url(#ex-shadow)">
       <!-- Acoustic Resonance Box & Tuning Fork -->
@@ -1360,11 +1370,11 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
 
       <!-- Top Telemetry Badge -->
       <rect x="420" y="24" width="195" height="34" rx="8" fill="#ffffffea" stroke="#0284c7" stroke-width="1.5"/>
-      <text x="517" y="46" style="font-size:12px;font-weight:800;fill:#0284c7;text-anchor:middle">${c === 0 ? '진폭: 1.2 mm · 42 dB (작은 소리)' : c === 1 ? '진폭: 4.8 mm · 78 dB (큰 소리)' : '진동수: 512 Hz · 높은 소리(고음)'}</text>
+      <text x="517" y="46" style="font-size:12px;font-weight:800;fill:#0284c7;text-anchor:middle">${c === 0 ? '작은 진폭 · 같은 진동수' : c === 1 ? '큰 진폭 · 같은 진동수' : '같은 진폭 · 큰 진동수'}</text>
 
       <!-- Bottom Principle Ribbon -->
       <rect x="40" y="388" width="560" height="28" rx="7" fill="#fffffffa" stroke="#16a34a" stroke-width="1.5"/>
-      <text x="320" y="406" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">${c === 0 ? '소리의 세기는 진폭에 비례해요. 진폭이 작으면 전달되는 공기 압력 변화가 작아 조용한 소리가 나요.' : c === 1 ? '진폭이 크면 공기를 강하게 밀어내어 밀도 차이가 커지고 큰 소리로 멀리까지 전달돼요.' : '진동수가 많아지면 파장이 짧아지고 1초당 고막을 두드리는 횟수가 늘어나 높은 소리로 인지돼요.'}</text>
+      <text x="320" y="406" style="font-size:12px;font-weight:700;fill:#0f172a;text-anchor:middle">${c === 0 ? '같은 조건에서 진폭이 작을수록 공기 압력 변화가 작고 소리가 작게 들려요.' : c === 1 ? '같은 조건에서 진폭이 클수록 공기 압력 변화가 크고 소리가 크게 들려요.' : '같은 공기에서 진동수가 클수록 파장이 짧고 더 높은 소리로 들려요.'}</text>
     </g>`;
 
     detail = `<g filter="url(#ex-shadow)">
@@ -1377,20 +1387,18 @@ ${footGraphic(463, 350, padW, toeGap, padH)}
       </g>
       <!-- Center Zero Line -->
       <line x1="50" y1="220" x2="590" y2="220" stroke="#475569" stroke-width="1.5"/>
-      <!-- Sine Wave Form (Green Phosphor) -->
-      <path d="M60 220 Q96 120 132 220 Q168 320 204 220 Q240 120 276 220 Q312 320 348 220 Q384 120 420 220 Q456 320 492 220 Q528 120 564 220" fill="none" stroke="#22c55e" stroke-width="3.5" filter="url(#ex-glow-cyan)"/>
-      <!-- Dimension Markers -->
-      <!-- Amplitude A -->
-      <line x1="276" y1="220" x2="276" y2="120" stroke="#facc15" stroke-width="2.5" marker-end="url(#ex-arrow-amber)"/>
-      <text x="290" y="170" style="font-size:12px;font-weight:800;fill:#facc15">진폭 (소리 크기 A)</text>
-      <!-- Wavelength Lambda -->
-      <line x1="132" y1="220" x2="276" y2="220" stroke="#38bdf8" stroke-width="3" marker-end="url(#ex-arrow-cyan)"/>
-      <text x="204" y="240" style="font-size:12px;font-weight:800;fill:#38bdf8;text-anchor:middle">1주기 (진동수 f = 1/T)</text>
+      <path data-waveform="sound" d="${waveform}" fill="none" stroke="#22c55e" stroke-width="3.5" filter="url(#ex-glow-cyan)"/>
+      <line x1="${peakX}" y1="220" x2="${peakX}" y2="${220 - graphAmplitude}" stroke="#facc15" stroke-width="2.5"/>
+      <text x="${peakX + 8}" y="${211 - graphAmplitude}" style="font-size:12px;font-weight:800;fill:#facc15">진폭</text>
+      <line x1="60" y1="321" x2="${60 + graphPeriod}" y2="321" stroke="#38bdf8" stroke-width="2.5"/>
+      <path d="M60 316v10m${graphPeriod} -10v10" stroke="#38bdf8" stroke-width="2"/>
+      <text x="${60 + graphPeriod / 2}" y="342" style="font-size:12px;font-weight:800;fill:#38bdf8;text-anchor:middle">1주기</text>
+      <text x="568" y="342" style="font-size:12px;font-weight:800;fill:#cbd5e1;text-anchor:end">시간 →</text>
       <rect x="40" y="370" width="560" height="34" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
       <text x="320" y="392" style="font-size:12px;font-weight:700;fill:#f8fafc;text-anchor:middle">진폭은 소리의 세기와, 진동수는 음의 높낮이와 관련 있어요</text>
     </g>`;
 
-    caption = c === 0 ? '진폭이 작으면 조용한 소리가 나요. 공기 입자의 압축 폭이 좁아요.' : c === 1 ? '진폭이 크면 큰 소리가 나요. 진동 에너지가 커져 공기 밀도 차이가 극대화돼요.' : '진동수가 크면 높은 소리가 나요. 1초 동안 진동하는 횟수가 많아 파장이 촘촘해져요.';
+    caption = c === 0 ? '진폭이 작으면 조용한 소리가 나요. 공기의 압력 변화가 작아요.' : c === 1 ? '진폭이 크면 큰 소리가 나요. 공기의 압력 변화가 더 커져요.' : '진동수가 크면 높은 소리가 나요. 1초 동안 진동하는 횟수가 많아 파장이 촘촘해져요.';
   } else if (kind === 'optics') {
     controls = ['빛과 그림자', '거울에서 빛의 반사', '볼록렌즈에서 빛의 굴절'];
     customSteps = ['광선 추적 실험', '렌즈 상의 굴절 메커니즘'];

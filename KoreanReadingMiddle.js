@@ -292,6 +292,21 @@
         ['추가 근거', '제안의 효과를 확인하는 데 가장 관련 있는 자료는?', ['비슷한 과제를 찾는 학생들의 설정 이용 여부·소요 시간·경험 설명', '영상 제작자의 출생 지역만 모은 자료', '게시판 로고를 좋아하는 교사의 수', '과학실의 책상 수와 의자 색'], [5, 8], '추천을 이해·조정하면서 과제를 편리하게 찾는다는 주장과 직접 연결된 자료가 필요하다.']
     ]);
 
+    // 교육부 고시 제2022-33호 별책 5, 중학교 국어 [9국06-06].
+    const recommendationPassage = passages.find(passage => passage.id === 'kr-m2-r5-v1');
+    const reportComparison = '〈보도 A〉 “점심시간 운동장 절반 개방… 경기 공간 넓어져.” 축구 모임 학생의 말을 인용했다. 〈보도 B〉 “점심시간 운동장 절반 개방… 걷던 학생은 어디로?” 산책 학생의 말을 인용했다.';
+    const reportQuestion = '두 보도는 같은 학교의 같은 결정을 다뤘다. 보도의 공정성을 판단할 때 가장 적절한 확인 방법은?';
+    const reportAnswer = '각 보도가 어떤 이용자의 말과 경험을 담거나 빠뜨렸는지 비교하고, 다른 이용자의 경험도 확인한다.';
+    const reportExplanation = '제목과 인터뷰는 같은 결정을 다른 관점에서 보여 줘요. 제목의 말투만으로 공정성을 판단하기보다 어떤 목소리가 선택됐고 누구의 경험이 빠졌는지 살펴보세요. 지문에서도 소수의 경험을 전체 학생의 경험으로 일반화할 수 없다고 했어요.';
+    recommendationPassage.questions.push({
+        id: 'kr-m2-r5-v1-q7', skill: '근거 판단', subskill: '매체 보도의 공정성',
+        question: reportComparison + ' ' + reportQuestion,
+        choices: ['긍정적인 제목을 쓴 보도를 더 공정하다고 판단한다.', '인용된 학생 수만 같으면 관점도 같다고 판단한다.', reportAnswer, '먼저 올라온 보도가 뒤에 나온 보도보다 공정하다고 본다.'],
+        answer: reportAnswer, evidence: '2행: ' + recommendationPassage.lines[1], evidenceLines: [1],
+        explanation: reportExplanation, difficulty: 'standard'
+    });
+    recommendationPassage.sourceNote = '자체 창작 · EBS 국어 독해 학습 요소 및 교육부 고시 제2022-33호 별책 5 참고';
+
     add(8, 6, '두 번째 목소리', '현대 소설·창작', [
         '① 방송반에서 나는 늘 원고를 썼고 은서는 늘 읽었다. 선생님은 목소리가 또렷하다고 은서를 칭찬했다. 나는 고개를 끄덕였지만 방송실 책상에 남은 내 원고를 가방 깊이 넣었다. 둘이 만든 방송이라는 말은 어쩐지 잘 들리지 않았다.',
         '축제 특별 방송을 준비하던 날, 은서가 며칠간 목을 쉬어야 한다며 내게 마이크를 맡겼다. 나는 괜찮다고 대답했지만 속으로는 이번에는 내 이름이 먼저 불릴 거라고 생각했다. 원고 첫 줄에 진행자 이름을 크게 적었다.',
@@ -607,6 +622,11 @@
                 label: `새 상황 적용 · 중${passage.grade - 6} · ${lessonIndex === 0 ? '원리 옮기기' : '오답과 대조하기'}`,
                 text: `${applied.question}\n비교할 해석 A: ${applied.answer}\n비교할 해석 B: ${distractor}`,
                 analysis: `A가 지문의 원리를 보존한 판단입니다. ${applied.explanation} B는 지문이 제시한 조건·관계·판단 범위를 그대로 유지하는지 대조해 제외합니다. 적용할 근거는 ${applied.evidenceLines.map(index => `${index + 1}행`).join('·')}에서 확인합니다.`
+            });
+            if (passage === recommendationPassage && lessonIndex === 1) examples.push({
+                label: '매체 읽기 · 같은 결정, 다른 보도',
+                text: reportComparison + ' ' + reportQuestion,
+                analysis: reportAnswer + ' ' + reportExplanation
             });
             if (passage === cupPassage && lessonIndex === 1) examples.push({
                 label: '매체 읽기 · 행사 홍보 카드',

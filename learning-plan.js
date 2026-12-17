@@ -38,11 +38,12 @@
         return null;
     };
     const contextKey=(subject,context)=>`${subject}:${context?.levelId||''}:${context?.semesterId||''}:${context?.unitId||''}`;
+    const mathLevelForGrade=grade=>({6:'elementary-6',7:'middle-1',8:'middle-2'})[grade];
     function allowed(profile,subject,context){
         if(!context)return false;
         if(subject==='math'){
             if(context.levelId==='formula')return false;
-            const expectedLevel=profile.grade===6?'elementary-6':profile.grade===7?'middle-1':null;
+            const expectedLevel=mathLevelForGrade(profile.grade);
             if(!expectedLevel||context.levelId!==expectedLevel)return false;
             if(String(context.semesterId)!==String(profile.semester))return false;
         }
@@ -66,7 +67,7 @@
             if(!level)return [];
             return (root.EnglishReadingData?.units||[]).filter(unit=>profile.allGrades||(unit.gradeId||'grade6')===id).map(unit=>({label:`${(root.EnglishReadingData.levels||[]).find(l=>l.id===(unit.gradeId||'grade6'))?.title||level.title} · ${unit.title}`,context:{levelId:unit.gradeId||'grade6',unitId:unit.id,title:unit.title}}));
         }
-        const levelId=profile.grade===6?'elementary-6':profile.grade===7?'middle-1':null,data=levelId&&root.MathData?.[levelId];
+        const levelId=mathLevelForGrade(profile.grade),data=levelId&&root.MathData?.[levelId];
         if(!data)return [];
         return (data.semesters?.[profile.semester]?.units||data.units||[]).map(unit=>({label:unit.title,context:{levelId,semesterId:String(profile.semester),unitId:unit.id,title:unit.title}}));
     }

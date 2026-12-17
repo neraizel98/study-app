@@ -30,6 +30,31 @@ case 'percentage':return mul(div(decimal(p[0]),decimal(p[1])),decimal(100));
 case 'circleArea':if(p[0]<=0)throw Error('radius');return mul(mul(decimal(p[0]),decimal(p[0])),decimal(p[1]));
 case 'cylinderVolume':if(p[0]<=0||p[1]<=0)throw Error('dimensions');return p.reduce((a,x)=>mul(a,decimal(x)),decimal(p[0]));
 case 'polyCount':{const [shape,property,n]=p;if(n<3)throw Error('polygon');const vertices=shape==='각기둥'?2*n:n+1;const edges=shape==='각기둥'?3*n:2*n;return decimal(property==='꼭짓점'?vertices:property==='모서리'?edges:2-vertices+edges);}
+case 'finiteDecimalPlaces': {
+    let remainder=1%p[0];
+    for(let places=0;places<=12;places++){
+        if(remainder===0)return decimal(places);
+        remainder=remainder*10%p[0];
+    }
+    throw Error('did not terminate');
+}
+case 'purchaseLimit':return fraction((BigInt(p[0])-BigInt(p[1]))/BigInt(p[2]));
+case 'daysNeeded':return fraction((BigInt(p[0])-BigInt(p[1])+BigInt(p[2])-1n)/BigInt(p[2]));
+case 'systemSumDifference':return fraction(p[3]+p[2]*p[0],p[1]+p[2]);
+case 'systemSubstitution':return fraction(p[3]-p[1]*p[2],1+p[0]*p[2]);
+case 'systemCost':return fraction(p[3]-p[0]*p[2],p[1]-p[0]);
+case 'lineSlope':return fraction(p[3]-p[1],p[2]-p[0]);
+case 'isoscelesBaseAngle':return fraction(180-p[0],2);
+case 'rhombusArea':return fraction(p[0]*p[1],2);
+case 'scaledLength':return fraction(p[1]*p[2],p[0]);
+case 'hypotenuse': {
+    const square=p[0]*p[0]+p[1]*p[1];
+    let length=Math.max(...p);
+    while(length*length<square)length++;
+    if(length*length!==square)throw Error('noninteger hypotenuse');
+    return decimal(length);
+}
+case 'multiplyChoices':return p.reduce((product,n)=>mul(product,decimal(n)),decimal(1));
 default:throw Error('unsupported oracle '+meta.kind);
 }}
 const equal=(a,b)=>a[0]===b[0]&&a[1]===b[1];
