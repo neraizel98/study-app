@@ -449,6 +449,20 @@
         ['증거 강도', '장치 점검표에 정상 작동이라고 적혀 있으면 무엇을 더 확인해야 하는가?', ['입장자가 모두 장치를 통과하는 구조인지 등 기록 누락 가능성', '기록은 이제 완전하므로 더 확인할 것이 없다.', '사진을 모두 거짓으로 처리할 것인지', '모든 기기의 시각을 임의로 같게 바꿀 것인지'], [2, 3], '정상 작동은 신뢰를 높이지만 관측 대상이 전부 포착됐다는 보장은 아니다. 장치 정확성과 관측 범위는 별도 조건이다.']
     ]);
 
+    // 교육부 고시 제2022-33호 별책 5, 중학교 국어 [9국06-04].
+    const archivePassage = passages.find(passage => passage.id === 'kr-m3-r4-v1');
+    const archivePrompt = '〈보기〉 동아리는 전시실 사진을 공개 게시물에 싣기로 했다. 사진의 배경에는 업무 일지에 적힌 개인 연락처가 읽히고, 원본 촬영자는 동아리의 내부 검토에만 동의했다. 게시 전 적절한 조치는?';
+    const archiveAnswer = '촬영자에게 공개 사용 동의를 구하고, 연락처를 가리거나 해당 정보가 보이지 않는 다른 근거를 제시한다.';
+    const archiveExplanation = '동아리 내부 검토에 대한 동의는 공개 게시 동의와 범위가 달라요. 독자에게 필요한 사실은 근거와 함께 알려 주되, 판단에 필요하지 않은 개인정보는 공개하지 않도록 자료를 다듬을 수 있어요.';
+    archivePassage.questions.push({
+        id: 'kr-m3-r4-v1-q7', skill: '근거 판단', subskill: '매체 제작의 권리와 책임',
+        question: archivePrompt,
+        choices: [archiveAnswer, '사진이 사실에 근거하므로 연락처와 함께 원본을 그대로 올린다.', '출처만 표시한 뒤 촬영자의 동의 범위는 확인하지 않는다.', '이미 동아리에서 본 사진이므로 게시해도 공개 범위가 달라지지 않는다고 판단한다.'],
+        answer: archiveAnswer, evidence: '〈보기〉에서 촬영자는 내부 검토에만 동의했고, 사진에는 개인 연락처가 보여요.', evidenceLines: [],
+        explanation: archiveExplanation, difficulty: 'standard'
+    });
+    archivePassage.sourceNote = '자체 창작 · EBS 국어 독해 학습 요소 및 교육부 고시 제2022-33호 별책 5 참고';
+
     add(9, 5, '토론 시간의 값을 정하기 전에', '사회·논증 평가', [
         '① 학생회는 학교 운영 의견을 받는 온라인 창구에 더해 월 한 번 대면 토론 시간을 마련하자고 제안했다. 나는 토론 시간을 시험할 필요는 있지만 발언 횟수만을 성과로 삼아 정례화해서는 안 된다고 생각한다. 많은 말이 오갔다는 사실과 다양한 학생의 의견이 의사 결정에 반영되었다는 판단은 다르기 때문이다.',
         '온라인 창구는 시간 제약 없이 의견을 남길 수 있다는 장점이 있다. 반면 글로 설명하기 어려운 사정을 묻고 답하거나 서로 다른 요구의 이유를 확인하는 데에는 대면 대화가 도움을 줄 수 있다. 두 방식은 같은 일을 완전히 대신하기보다 서로의 빈틈을 보완할 가능성이 있다.',
@@ -622,6 +636,11 @@
                 label: `새 상황 적용 · 중${passage.grade - 6} · ${lessonIndex === 0 ? '원리 옮기기' : '오답과 대조하기'}`,
                 text: `${applied.question}\n비교할 해석 A: ${applied.answer}\n비교할 해석 B: ${distractor}`,
                 analysis: `A가 지문의 원리를 보존한 판단입니다. ${applied.explanation} B는 지문이 제시한 조건·관계·판단 범위를 그대로 유지하는지 대조해 제외합니다. 적용할 근거는 ${applied.evidenceLines.map(index => `${index + 1}행`).join('·')}에서 확인합니다.`
+            });
+            if (passage === archivePassage && lessonIndex === 1) examples.push({
+                label: '매체 만들기 · 자료 공개 범위',
+                text: archivePrompt,
+                analysis: archiveAnswer + ' ' + archiveExplanation
             });
             if (passage === recommendationPassage && lessonIndex === 1) examples.push({
                 label: '매체 읽기 · 같은 결정, 다른 보도',

@@ -5,7 +5,7 @@ if(!D){$('scienceCatalog').textContent='과학 자료를 불러오지 못했어�
 await R?.ready;
 const user=()=>window.UserSession?.getActiveUser?.()||R?.getActiveUser?.()||'guest';
 const owner=user();
-const catalogUnits=[...D.units,...(D.middle1Units||[]),...(D.middle2Units||[])];
+const catalogUnits=[...D.units,...(D.middle1Units||[]),...(D.middle2Units||[]),...(D.middle3Units||[])];
 const profileGrade=Number(window.SmartStudy?.LearningPlan?.getProfile?.(owner)?.grade);
 let explanationGrade=Number.isInteger(profileGrade)&&profileGrade>=6&&profileGrade<=12?profileGrade:6;
 const key=id=>'science:draft:'+user()+':'+id;
@@ -70,7 +70,7 @@ function catalog(){
  save();unit=null;session=null;studyTimer?.stopTimer();cancelAnimationFrame(raf);document.querySelector('.science-prediction')?.remove();view('scienceCatalog');drawMenu();$('scienceCatalog').replaceChildren();
  const level=D.levels.find(l=>l.id===selectedLevel);if(!selectedDomain){$('scienceCatalog').innerHTML='<p class="science-menu-empty">위의 분야를 선택하면 단원이 보여요.</p>';return;}
  if(!level?.available){$('scienceCatalog').innerHTML='<div class="science-menu-empty"><strong>'+escape(level?.title||selectedLevel)+' · '+escape(D.domains.find(d=>d.id===selectedDomain)?.title||'')+'</strong><p>이 레벨의 학습 콘텐츠는 준비 중이에요. 아직 퀴즈를 시작할 수 없어요.</p></div>';return;}
- const units=catalogUnits.filter(u=>u.levelId===selectedLevel&&u.domainId===selectedDomain);for(const u of units){const a=document.createElement('a');a.className='science-unit-card';a.href='science.html?level='+encodeURIComponent(selectedLevel)+'&unit='+encodeURIComponent(u.id);a.innerHTML='<span>'+escape([D.domains.find(d=>d.id===u.domainId)?.title,u.internalBand==='middle1'?'중1':u.internalBand==='middle2'?'중2':''].filter(Boolean).join(' · '))+'</span><h2>'+escape(u.title)+'</h2><p>'+escape(u.goals[0])+'</p><strong>탐구 + 확인 10문항 →</strong>';$('scienceCatalog').append(a);}
+ const units=catalogUnits.filter(u=>u.levelId===selectedLevel&&u.domainId===selectedDomain);for(const u of units){const a=document.createElement('a');a.className='science-unit-card';a.href='science.html?level='+encodeURIComponent(selectedLevel)+'&unit='+encodeURIComponent(u.id);a.innerHTML='<span>'+escape([D.domains.find(d=>d.id===u.domainId)?.title,({middle1:'중1',middle2:'중2',middle3:'중3'})[u.internalBand]].filter(Boolean).join(' · '))+'</span><h2>'+escape(u.title)+'</h2><p>'+escape(u.goals[0])+'</p><strong>탐구 + 확인 10문항 →</strong>';$('scienceCatalog').append(a);}
 }
 function hasScene(){return !['middle1-reading','science-reading'].includes(lessonScene());}
 function lessonScene(){return unit?.lessons?.[lesson]?.sceneId||unit?.sceneId;}

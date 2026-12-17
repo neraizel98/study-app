@@ -2485,6 +2485,13 @@
     "semanticStatus": "unreviewed"
   },
   {
+    "id": "reading/kr-m3-r4-v1/kr-m3-r4-v1-q7",
+    "subject": "reading",
+    "passageId": "kr-m3-r4-v1",
+    "hash": "a73a784ddc071ffc50678653565197472eb0a73c727e5bc665cfd4be97681bea",
+    "semanticStatus": "unreviewed"
+  },
+  {
     "id": "reading/kr-m3-r5-v1/kr-m3-r5-v1-q1",
     "subject": "reading",
     "passageId": "kr-m3-r5-v1",
@@ -8824,6 +8831,13 @@
     "subject": "english_reading",
     "passageId": "mr3-unit1-p2",
     "hash": "c94ce5ef5c859ea9501381550a6ad032a9a618a92cd07e90a5a34c42fa1fbd73",
+    "semanticStatus": "unreviewed"
+  },
+  {
+    "id": "english_reading/mr3-unit1-p2/mr3-unit1-p2-q7",
+    "subject": "english_reading",
+    "passageId": "mr3-unit1-p2",
+    "hash": "ee7342f3781fd1724d1dfef79987d6bdebc149938487ead79e87fda402fd57e1",
     "semanticStatus": "unreviewed"
   },
   {

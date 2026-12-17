@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const oracle=require('./tests/helpers/math-answer-oracles.cjs');
 const c={console,Math:Object.create(Math)};c.window=c;vm.createContext(c);
-for(const f of ['utils.js','MathQuizData.js','MathQuizMiddle1.js','MathQuizMiddle1Semester2.js','MathQuizMiddle2.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f});
+for(const f of ['utils.js','MathQuizData.js','MathQuizMiddle1.js','MathQuizMiddle1Semester2.js','MathQuizMiddle2.js','MathQuizMiddle3.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f});
 const templates=Object.entries(c.MathQuizData).flatMap(([unit,data])=>['basic','advanced','word'].flatMap(type=>(data[type]||[]).map((t,i)=>({templateId:`${unit}/${type}/${i}`,unit,type,t}))));
 const known=JSON.parse(fs.readFileSync('tests/helpers/math-template-inventory.json','utf8'));
 assert.deepEqual(templates.map(x=>x.templateId),known.map(x=>x.templateId),'new or removed templates require explicit inventory review');

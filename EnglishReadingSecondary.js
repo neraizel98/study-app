@@ -305,6 +305,19 @@
         ['The class later agreed that checking the scope and date of a claim before sharing it can prevent confusion that a later correction may not fully repair.','반은 나중에 공유 전 주장의 범위와 날짜를 확인하면 후속 수정으로 완전히 바로잡기 어려운 혼란을 예방할 수 있다고 의견을 모았습니다.']
     ],[['scope','범위','the extent covered by something','the speed of a bicycle','the owner of an account','the cost of a repair',5],['permanently','영구적으로'],['inspect','점검하다'],['alternative','대체의'],['correction','수정']],["n3u1", "과거완료 had already shared", "주인이 수정한 과거 시점보다 앞서 이용자들이 이미 공유했던 일을 나타냅니다.", 0],["What did the original notice describe?", "a short closure of one section", "a permanent closure of the entire path", "a new road through the school", "a ban on every bicycle in the city", 1],["Checking a claim before sharing it can prevent confusion that later corrections cannot fully remove.", "Correcting the original post automatically changes all screenshots.", "The full notice confirmed that the path would close permanently.", "Harin shared the headline without reading the notice."],['these details',3,'the reopening date and alternative route','the runners’ names and addresses','the account owner’s password','the number of screenshots',2],['Removing an error from its source does not ensure every reader sees the correction.','The account owner refused to correct the post.','Harin proved the bridge needed no inspection.','The path was never closed at all.',[3,4],'수정된 원문과 달리 이미 퍼진 캡처에는 옛 정보가 남았습니다.'],['some users had seen only an older copy',4]);
 
+    // 교육부 고시 제2022-33호 별책 14, 중학교 영어 표현 영역.
+    const headline = data.units.find(unit => unit.id === 'mr3-unit1').passages.find(passage => passage.id === 'mr3-unit1-p2');
+    headline.grammarNotes.push({
+        title: '출처를 밝히고 확인한 범위만 정정하기',
+        text: 'According to the city notice, only one section is closed for now. In my earlier message, I said the whole path would close. I got the scope wrong. 정정할 때는 이전 주장과 확인한 공식 정보의 차이를 밝히고 still, for now, planned 등으로 범위를 정확히 표현해요.'
+    });
+    headline.questions.push(q('mr3-unit1-p2-q7','inference',
+        'You shared the old headline with your running club. Which message best corrects it using the notice?',
+        '이전 제목을 달리기 모임에 공유했다면 공지 내용에 근거해 바로잡는 메시지를 고르세요.',
+        ['Correction: The city notice says one section is temporarily closed for inspection. Check the notice for the planned reopening date and the alternative route.', 'Update: The city will close every riverside path for good, just as I said.', 'Correction: The entire path is open right now, so you can ignore the notice.', 'Update: I deleted my old message. There is no need to check which part of the path is closed.'],
+        [1,2,3], '공식 공지를 출처로 밝히고 대상이 한 구간, 기간이 점검 중임을 정확히 바로잡았어요. 재개방 예정일과 대체 경로도 공식 공지에서 확인하도록 안내해요.'));
+    headline.source.note += ' · 교육부 고시 제2022-33호 별책 14 참고';
+
     add('middle3','mr3-unit1','A Model Is Not a River','모형의 유용성과 한계',2,[
         ['To compare two riverbank designs, a geography class built a tray model with sand, small stones, and water poured from a jug at one end.','두 강둑 설계를 비교하려고 지리 수업에서 모래와 작은 돌을 쟁반에 넣고 한쪽에서 주전자로 물을 붓는 모형을 만들었습니다.'],
         ['Students watched how a curved channel and a straight channel carried water, measuring where sand moved after each carefully repeated trial.','학생들은 굽은 수로와 곧은 수로가 물을 운반하는 모습을 보고 신중히 반복한 실험마다 모래가 이동한 곳을 측정했습니다.'],

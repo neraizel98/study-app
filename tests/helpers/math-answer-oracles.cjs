@@ -55,6 +55,24 @@ case 'hypotenuse': {
     return decimal(length);
 }
 case 'multiplyChoices':return p.reduce((product,n)=>mul(product,decimal(n)),decimal(1));
+case 'upperQuartile': {
+    const sorted=[...p].sort((a,b)=>a-b);
+    if(sorted.length!==5)throw Error('expected five data points');
+    return fraction(sorted[3]+sorted[4],2);
+}
+case 'iqrDifference':return decimal((p[3]-p[2])-(p[1]-p[0]));
+case 'squareRoot':return decimal(Math.sqrt(p[0]));
+case 'radicalCoefficient':return decimal(Math.sqrt(p[0]/p[1]));
+case 'positiveLength':return decimal((Math.sqrt(p[0]**2+4*p[1])-p[0])/2);
+case 'chordLength':return decimal(2*Math.sqrt(p[0]**2-p[1]**2));
+case 'populationVariance':
+case 'populationDeviation': {
+    const n=p.length;
+    const sum=p.reduce((a,b)=>a+b,0);
+    const sumSquares=p.reduce((a,b)=>a+b*b,0);
+    const variance=(n*sumSquares-sum*sum)/(n*n);
+    return decimal(meta.kind==='populationVariance'?variance:Math.sqrt(variance));
+}
 default:throw Error('unsupported oracle '+meta.kind);
 }}
 const equal=(a,b)=>a[0]===b[0]&&a[1]===b[1];

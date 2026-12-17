@@ -313,17 +313,18 @@
     const units = definitions.map(definition => createUnit(definition));
     const middle1Units = [];
     const middle2Units = [];
+    const middle3Units = [];
     function registerUnits(additions) {
         if (!Array.isArray(additions)) throw new Error('과학 확장 단원 목록이 필요합니다.');
-        const seen = new Set([...units, ...middle1Units, ...middle2Units].map(unit => unit.id));
+        const seen = new Set([...units, ...middle1Units, ...middle2Units, ...middle3Units].map(unit => unit.id));
         const pending = [];
         for (const unit of additions) {
             if (seen.has(unit?.id)) {
-                const existing = [...units, ...middle1Units, ...middle2Units].find(item => item.id === unit.id) || pending.find(item => item.id === unit.id);
+                const existing = [...units, ...middle1Units, ...middle2Units, ...middle3Units].find(item => item.id === unit.id) || pending.find(item => item.id === unit.id);
                 if (JSON.stringify(existing) !== JSON.stringify(unit)) throw new Error('다른 과학 단원 ID가 중복되었습니다: ' + unit.id);
                 continue;
             }
-            if (!unit?.id || (unit.levelId !== 'level1' && !(unit.levelId === 'level2' && ['middle1', 'middle2'].includes(unit.internalBand))) || !domains.some(domain => domain.id === unit.domainId)
+            if (!unit?.id || (unit.levelId !== 'level1' && !(unit.levelId === 'level2' && ['middle1', 'middle2', 'middle3'].includes(unit.internalBand))) || !domains.some(domain => domain.id === unit.domainId)
                 || !Array.isArray(unit.lessons) || !unit.lessons.length || !(unit.questions?.length >= 20)
                 || unit.lessons.some(lesson => !lesson.sceneId || !Number.isInteger(lesson.modelCondition))
                 || unit.questions.some(question => question.unitId !== unit.id || question.levelId !== unit.levelId
@@ -337,10 +338,11 @@
         units.push(...pending.filter(unit => unit.levelId === 'level1'));
         middle1Units.push(...pending.filter(unit => unit.levelId === 'level2' && unit.internalBand === 'middle1'));
         middle2Units.push(...pending.filter(unit => unit.levelId === 'level2' && unit.internalBand === 'middle2'));
+        middle3Units.push(...pending.filter(unit => unit.levelId === 'level2' && unit.internalBand === 'middle3'));
         return pending.length;
     }
     function appendQuestions(unitId, questionRows) {
-        const unit = [...units, ...middle1Units, ...middle2Units].find(item => item.id === unitId);
+        const unit = [...units, ...middle1Units, ...middle2Units, ...middle3Units].find(item => item.id === unitId);
         if (!unit || !Array.isArray(questionRows)) throw new Error('추가 문항의 단원을 확인해 주세요.');
         const existingRows = unit.questions.map(question => [question.skill, question.question, question.correctAnswer,
             question.choices.filter(choice => choice !== question.correctAnswer).join('|'), question.explanation, question.lessonId]);
@@ -358,10 +360,10 @@
         version: '20261112-science-l1-v1',
         levels: [
             { id: 'level1', title: 'Level 1', subtitle: '초등 과학 핵심', available: true },
-            { id: 'level2', title: 'Level 2', get subtitle() { return middle2Units.length ? '중학 과학 · 중1~중2' : '중학 과학 · 중1'; }, get available() { return middle1Units.length + middle2Units.length > 0; } },
+            { id: 'level2', title: 'Level 2', get subtitle() { return middle3Units.length ? '중학 과학 · 중1~중3' : middle2Units.length ? '중학 과학 · 중1~중2' : '중학 과학 · 중1'; }, get available() { return middle1Units.length + middle2Units.length + middle3Units.length > 0; } },
             { id: 'level3', title: 'Level 3', subtitle: '고등 과학 · 준비 중', available: false }
         ],
-        domains, units, middle1Units, middle2Units, createUnit, registerUnits, appendQuestions
+        domains, units, middle1Units, middle2Units, middle3Units, createUnit, registerUnits, appendQuestions
     };
     root.ScienceData = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;

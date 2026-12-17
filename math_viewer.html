@@ -437,6 +437,7 @@
                 <div class="principle-text" id="principleText">원리 내용이 여기에 표시됩니다.</div>
                 
                 <div id="explanationContainer" class="explanation-section"></div>
+                <section id="boxplotLab" hidden></section>
 
                 <div id="conceptImageContainer" class="concept-image-box" style="display: none;">
                     <img src="" alt="개념 이미지" class="concept-image" id="conceptImg">
@@ -478,7 +479,7 @@
     <script src="english-curriculum.js?v=20261021-english-three-levels"></script><script src="study-timer.js?v=20261102-paper-omr-fix"></script>
     <script src="MathData.js?v=20261019-content-fix"></script>
     <script src="MathDataMiddle1.js?v=20261019-content-fix"></script>
-    <script src="MathDataMiddle1Semester2.js?v=20261216-middle1"></script><script src="MathDataMiddle2.js?v=20261217-middle2"></script>
+    <script src="MathDataMiddle1Semester2.js?v=20261216-middle1"></script><script src="MathDataMiddle2.js?v=20261217-middle2"></script><script src="MathDataMiddle3.js?v=20261218-middle3"></script><script src="math-boxplot.js?v=20261218-middle3"></script>
     <script src="MathDataExtra.js?v=20261019-content-fix"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
@@ -555,6 +556,11 @@
             document.getElementById('unitTitle').innerText = unit.title;
             document.getElementById('chapterTitle').innerText = chapter.title;
             const chapterSource = document.getElementById('chapterSource');
+            if (chapter.id === 'm3-2-u1-c1') {
+                const boxplotLab = document.getElementById('boxplotLab');
+                MathBoxplot.mount(boxplotLab);
+                boxplotLab.hidden = false;
+            }
             if (chapter.source) {
                 chapterSource.href = chapter.source;
                 chapterSource.textContent = '교육과정 참고';
@@ -793,6 +799,6 @@
         }
     </script>
 <script src="version-check.js?v=20261116-mock25"></script>
-<script src="parent-scope-guard.js?v=20261023-korean-reading"></script><script src="weekly-schedule.js?v=20261021-stabilization"></script><script src="KoreanVocabData.js?v=20261020-korean-vocab"></script><script src="learning-budget-policy.js?v=20261021-stabilization"></script><script src="learning-plan.js?v=20261217-middle2"></script><script src="unified-learning.js?v=20261106-learning-games-r2"></script><script src="today-journey.js?v=20261104-mock-learning"></script><script src="today-flow.js?v=20261021-stabilization"></script><script src="icons.js?v=20261014-scratchpad"></script><script src="scratchpad.js?v=20261014-scratchpad"></script>
+<script src="parent-scope-guard.js?v=20261023-korean-reading"></script><script src="weekly-schedule.js?v=20261021-stabilization"></script><script src="KoreanVocabData.js?v=20261020-korean-vocab"></script><script src="learning-budget-policy.js?v=20261021-stabilization"></script><script src="learning-plan.js?v=20261218-middle3"></script><script src="unified-learning.js?v=20261106-learning-games-r2"></script><script src="today-journey.js?v=20261104-mock-learning"></script><script src="today-flow.js?v=20261021-stabilization"></script><script src="icons.js?v=20261014-scratchpad"></script><script src="scratchpad.js?v=20261014-scratchpad"></script>
 </body>
 </html>
