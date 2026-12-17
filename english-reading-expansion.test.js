@@ -51,3 +51,14 @@ test('middle1 direction passage teaches and checks a useful reply without replac
  assert(passage.grammarNotes.some(note=>note.text.includes('Could you tell me where to turn?')));
  assert(passage.source.note.includes('2022-33'));
 });
+
+test('middle2 garden passage checks an understood concern and a reasoned suggestion',()=>{
+ const data=load().EnglishReadingData;
+ const passage=data.units.find(unit=>unit.id==='mr2-unit2').passages.find(item=>item.id==='mr2-unit2-p2');
+ assert.deepEqual(Array.from(passage.questions,question=>question.id),Array.from({length:7},(_,i)=>'mr2-unit2-p2-q'+(i+1)));
+ const question=passage.questions.at(-1);
+ assert.match(question.choices[question.answerIndex],/^Do you mean the arrow could point to either bed\?/);
+ assert.match(question.choices[question.answerIndex],/so you can match it to the sign/);
+ assert(passage.grammarNotes.some(note=>note.title.includes('이유를 들어 제안하기')));
+ assert(passage.source.note.includes('2022-33'));
+});

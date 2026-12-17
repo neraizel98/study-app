@@ -265,6 +265,19 @@
         ['The garden became easier to use when translation was combined with clear design and a chance for users to explain their confusion.','번역에 명확한 디자인과 사용자가 혼란을 설명할 기회를 더하자 정원을 이용하기 더 쉬워졌습니다.']
     ],[['unfamiliar','낯선','not known or recognized','written in very large letters','easy to find in any garden','grown by every local family',1],['background','배경'],['translate','번역하다'],['symbol','기호'],['confusion','혼란']],['m6','because로 원인 설명','because절은 번역을 했는데도 실수가 생긴 이유를 설명합니다.',1],['What was added beside plant names?','photographs and matching symbols','prices for each vegetable','the names of former gardeners','more arrows pointing to two beds',2],['Accessible garden instructions need more than direct translation.','Translation caused every gardening problem.','Only local families should join the garden.','Written rules can replace every kind of testing.'],['These symbols',3,'the matching colored symbols','the local plant names','the translated paragraphs','the new members’ questions',2],['A translated word may still be hard to connect to a real object.','Photographs make every instruction perfectly clear.','New members did not offer any useful feedback.','All families already knew the local plant names.',[1,2,4],'번역된 식물 이름도 낯설었으므로 사진과 장소를 연결할 단서가 필요했습니다.'],['a confusing arrow was removed after testing',4]);
 
+    // 교육부 고시 제2022-33호 별책 14, 중학교 영어 표현 영역.
+    const gardenSigns = data.units.find(unit => unit.id === 'mr2-unit2').passages.find(passage => passage.id === 'mr2-unit2-p2');
+    gardenSigns.grammarNotes.push({
+        title: '상대의 우려를 확인하고 이유를 들어 제안하기',
+        text: '확인: Do you mean the two arrows look alike? / 제안: Let’s match a shape to each garden bed because shapes are easy to compare. 상대의 말에서 이해한 내용이 맞는지 확인한 뒤, 제안과 이유를 연결해요.'
+    });
+    gardenSigns.questions.push(q('mr2-unit2-p2-q7','inference',
+        'A new member says, “I know the plant names now, but I still cannot tell which bed this arrow points to.” Which reply checks the problem and offers a reasoned suggestion?',
+        '새 회원의 어려움을 확인하고 이유를 들어 대안을 제안하는 답을 고르세요.',
+        ['Do you mean the arrow could point to either bed? Let’s give each bed a different shape so you can match it to the sign.', 'Do you mean you forgot the plant names? Let’s add more plant names because the list is short.', 'The arrow is already on the sign. Let’s add a copy of the same arrow beside it.', 'I can read the sign, so let’s ask new members to stop testing it.'],
+        [2,3,4], '어느 밭인지 구별하기 어렵다는 말을 먼저 확인하고, 밭과 안내판에서 모양을 맞춰 볼 수 있도록 이유가 있는 제안을 했어요. 이 문항의 대화는 지문의 원리를 새 상황에 적용한 예시입니다.'));
+    gardenSigns.source.note += ' · 교육부 고시 제2022-33호 별책 14 참고';
+
     add('middle2','mr2-unit2','The Robot and the Glossy Floor','환경이 바꾸는 기술의 성능',2,[
         ['A robotics team built a small vehicle that followed a dark line across a sheet of paper, using a sensor to compare reflected light.','로봇 팀은 반사된 빛을 비교하는 센서로 종이 위의 검은 선을 따라가는 작은 차량을 만들었습니다.'],
         ['It worked well in the classroom, so the students expected the same program to succeed at the school exhibition without further changes.','그것은 교실에서 잘 작동했기에 학생들은 추가 수정 없이 학교 전시회에서도 같은 프로그램이 성공하리라 예상했습니다.'],
