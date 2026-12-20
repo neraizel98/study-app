@@ -62,3 +62,13 @@ test('middle2 garden passage checks an understood concern and a reasoned suggest
  assert(passage.grammarNotes.some(note=>note.title.includes('이유를 들어 제안하기')));
  assert(passage.source.note.includes('2022-33'));
 });
+
+test('middle3 headline passage teaches and checks an evidence-based correction message',()=>{
+ const data=load().EnglishReadingData;
+ const passage=data.units.find(unit=>unit.id==='mr3-unit1').passages.find(item=>item.id==='mr3-unit1-p2');
+ assert.deepEqual(Array.from(passage.questions,question=>question.id),Array.from({length:7},(_,i)=>'mr3-unit1-p2-q'+(i+1)));
+ const question=passage.questions.at(-1);
+ assert.match(question.choices[question.answerIndex],/city notice says one section is temporarily closed/);
+ assert(passage.grammarNotes.some(note=>note.title.includes('범위만 정정하기')));
+ assert(passage.source.note.includes('2022-33'));
+});

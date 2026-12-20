@@ -3,7 +3,7 @@ const prefs=new Map(),reports=[], users={};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const local={getPreference:(k,d)=>prefs.has(k)?clone(prefs.get(k)):d,setPreference:(k,v)=>prefs.set(k,clone(v)),listReports:u=>clone(reports.filter(r=>r.userId===u)),getWrongAnswers:()=>({}),getUser:u=>users[u]||{}};
 const ctx={console,Date,Math,Set,Map,URLSearchParams};ctx.window=ctx;ctx.SmartStudy={LocalRepository:local};vm.createContext(ctx);
-for(const f of ['ReadingData.js','VocabEng.js','EnglishReadingData.js','EnglishGrammarData.js','VocabHanja.js','MathData.js','MathDataMiddle1.js','MathDataMiddle1Semester2.js','MathDataMiddle2.js','MathFormulaData.js','MathFormulaDataExtra.js','MathFormulaDataVolume2.js','MathFormulaDataVolume3.js','MathFormulaDataVolume4.js','EnglishCourse.js','KoreanVocabData.js','english-curriculum.js','learning-budget-policy.js','learning-plan.js','unified-learning.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});
+for(const f of ['ReadingData.js','VocabEng.js','EnglishReadingData.js','EnglishGrammarData.js','VocabHanja.js','MathData.js','MathDataMiddle1.js','MathDataMiddle1Semester2.js','MathDataMiddle2.js','MathDataMiddle3.js','MathFormulaData.js','MathFormulaDataExtra.js','MathFormulaDataVolume2.js','MathFormulaDataVolume3.js','MathFormulaDataVolume4.js','EnglishCourse.js','KoreanVocabData.js','english-curriculum.js','learning-budget-policy.js','learning-plan.js','unified-learning.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});
 const p=ctx.SmartStudy.LearningPlan,progress=ctx.SmartStudy.LearningProgress;
 local.areReportsPersisted=()=>true;
 for(const budget of [30,45,60]){
@@ -178,5 +178,16 @@ console.log('Promotion: aced levels step up (3×90%+ or 8×80%+, recent and stea
   assert.equal(choices.length,semester===1?5:3);
   assert(choices.every(row=>row.context.levelId==='middle-2'&&row.context.semesterId===String(semester)));
   assert.match(p.target('math',choices[0].context),new RegExp('level=middle-2&semester='+semester+'&unit=m2-'));
+ }
+}
+
+{
+ const user='middle3-math-plan';
+ for(const semester of [1,2]){
+  p.applyParentSettings(user,{budgetMinutes:45,grade:9,semester});
+  const choices=p.catalog('math',p.getProfile(user));
+  assert.equal(choices.length,4);
+  assert(choices.every(row=>row.context.levelId==='middle-3'&&row.context.semesterId===String(semester)));
+  assert.match(p.target('math',choices[0].context),new RegExp('level=middle-3&semester='+semester+'&unit=m3-'));
  }
 }

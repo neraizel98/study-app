@@ -38,7 +38,7 @@
         return null;
     };
     const contextKey=(subject,context)=>`${subject}:${context?.levelId||''}:${context?.semesterId||''}:${context?.unitId||''}`;
-    const mathLevelForGrade=grade=>({6:'elementary-6',7:'middle-1',8:'middle-2'})[grade];
+    const mathLevelForGrade=grade=>({6:'elementary-6',7:'middle-1',8:'middle-2',9:'middle-3'})[grade];
     function allowed(profile,subject,context){
         if(!context)return false;
         if(subject==='math'){

@@ -31,7 +31,7 @@ for(const passage of passages){
  assert(!ids.has(passage.id));ids.add(passage.id);
  assert.equal(passage.levelId,api.levelForGrade(passage.grade));
  assert(passage.lines.length>=5&&passage.lines.every(line=>typeof line==='string'&&line.trim()));
- assert.equal(passage.questions.length,['kr-m1-r5-v1','kr-m2-r5-v1'].includes(passage.id)?7:6);
+ assert.equal(passage.questions.length,['kr-m1-r5-v1','kr-m2-r5-v1','kr-m3-r4-v1'].includes(passage.id)?7:6);
  if(passage.id==='kr-m1-r5-v1'){
   assert.equal(passage.questions.at(-1).id,'kr-m1-r5-v1-q7');
   assert.equal(passage.questions.at(-1).subskill,'홍보 자료 검증');
@@ -42,13 +42,19 @@ for(const passage of passages){
   assert.equal(passage.questions.at(-1).subskill,'매체 보도의 공정성');
   assert(c.KoreanReadingMiddleLessons['kr-m2-r5'].some(lesson=>lesson.examples.some(example=>example.label.includes('다른 보도'))));
  }
+ if(passage.id==='kr-m3-r4-v1'){
+  const question=passage.questions.at(-1);
+  assert.equal(question.id,'kr-m3-r4-v1-q7');
+  assert.match(question.answer,/공개 사용 동의.*연락처/);
+  assert(c.KoreanReadingMiddleLessons['kr-m3-r4'].some(lesson=>lesson.examples.some(example=>example.label.includes('자료 공개 범위'))));
+ }
  assert(passage.questions.some(q=>q.question.includes('보기')),`${passage.id}: apply to a new case`);
  for(const q of passage.questions){
   assert(q.id&&!questions.has(q.id));questions.add(q.id);
   assert(q.skill&&q.question&&q.evidence&&q.explanation,`${q.id}: explanation and skill`);
   assert.equal(q.difficulty,'standard');assert.equal(q.choices.length,4);assert.equal(new Set(q.choices).size,4);
   assert.equal(q.choices.filter(choice=>choice===q.answer).length,1);
-  assert(q.evidenceLines.length&&q.evidenceLines.every(index=>Number.isInteger(index)&&index>=0&&index<passage.lines.length),`${q.id}: real evidence lines`);
+  assert((q.evidenceLines.length || (q.question.startsWith('〈보기〉') && q.evidence.startsWith('〈보기〉'))) && q.evidenceLines.every(index=>Number.isInteger(index)&&index>=0&&index<passage.lines.length),`${q.id}: real evidence lines`);
  }
 }
 for(const original of legacy){
