@@ -5,7 +5,7 @@ if(!D){$('scienceCatalog').textContent='과학 자료를 불러오지 못했어�
 await R?.ready;
 const user=()=>window.UserSession?.getActiveUser?.()||R?.getActiveUser?.()||'guest';
 const owner=user();
-const catalogUnits=[...D.units,...(D.middle1Units||[]),...(D.middle2Units||[]),...(D.middle3Units||[])];
+const catalogUnits=[...D.units,...(D.middle1Units||[]),...(D.middle2Units||[]),...(D.middle3Units||[]),...(D.high1Units||[])];
 const profileGrade=Number(window.SmartStudy?.LearningPlan?.getProfile?.(owner)?.grade);
 let explanationGrade=Number.isInteger(profileGrade)&&profileGrade>=6&&profileGrade<=12?profileGrade:6;
 const key=id=>'science:draft:'+user()+':'+id;
@@ -17,12 +17,12 @@ const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const button=(label,fn,active=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',active);b.onclick=fn;return b;};
 function renderExplanation(l) {
     const selected=$('scienceExplanationGrade');
-    selected.parentElement.hidden=unit.levelId==='level2';
+    selected.parentElement.hidden=unit.levelId!=='level1';
     selected.value=String(explanationGrade);
     const authored=window.ScienceExplanations?.describe(unit,l,explanationGrade);
     const extra=window.ScienceExtendedExplanations?.[l.id];
     const paragraphs=authored||[...l.body,...(extra?.slice(0,2)||[])];
-    $('lessonReason').open=unit.levelId==='level2'||explanationGrade>=7;
+    $('lessonReason').open=unit.levelId!=='level1'||explanationGrade>=7;
     if(!authored&&explanationGrade>=10&&extra?.[2])paragraphs.push(extra[2]);
     $('lessonBody').replaceChildren(...paragraphs.map(copy=>{
         const p=document.createElement('p');p.textContent=copy;return p;
@@ -34,7 +34,7 @@ function renderExplanation(l) {
     }));
     glossary.hidden=!terms.length;
     const references=$('scienceLessonSources');
-    const sources=unit.levelId==='level2'?unit.sourceRefs:[];
+    const sources=unit.levelId!=='level1'?unit.sourceRefs:[];
     references.replaceChildren(...sources.map(({title,label,name,url})=>{
         const link=document.createElement('a');
         link.href=url;link.textContent=title||label||name||'교육과정 출처';return link;
@@ -70,7 +70,7 @@ function catalog(){
  save();unit=null;session=null;studyTimer?.stopTimer();cancelAnimationFrame(raf);document.querySelector('.science-prediction')?.remove();view('scienceCatalog');drawMenu();$('scienceCatalog').replaceChildren();
  const level=D.levels.find(l=>l.id===selectedLevel);if(!selectedDomain){$('scienceCatalog').innerHTML='<p class="science-menu-empty">위의 분야를 선택하면 단원이 보여요.</p>';return;}
  if(!level?.available){$('scienceCatalog').innerHTML='<div class="science-menu-empty"><strong>'+escape(level?.title||selectedLevel)+' · '+escape(D.domains.find(d=>d.id===selectedDomain)?.title||'')+'</strong><p>이 레벨의 학습 콘텐츠는 준비 중이에요. 아직 퀴즈를 시작할 수 없어요.</p></div>';return;}
- const units=catalogUnits.filter(u=>u.levelId===selectedLevel&&u.domainId===selectedDomain);for(const u of units){const a=document.createElement('a');a.className='science-unit-card';a.href='science.html?level='+encodeURIComponent(selectedLevel)+'&unit='+encodeURIComponent(u.id);a.innerHTML='<span>'+escape([D.domains.find(d=>d.id===u.domainId)?.title,({middle1:'중1',middle2:'중2',middle3:'중3'})[u.internalBand]].filter(Boolean).join(' · '))+'</span><h2>'+escape(u.title)+'</h2><p>'+escape(u.goals[0])+'</p><strong>탐구 + 확인 10문항 →</strong>';$('scienceCatalog').append(a);}
+ const units=catalogUnits.filter(u=>u.levelId===selectedLevel&&u.domainId===selectedDomain);for(const u of units){const a=document.createElement('a');a.className='science-unit-card';a.href='science.html?level='+encodeURIComponent(selectedLevel)+'&unit='+encodeURIComponent(u.id);a.innerHTML='<span>'+escape([D.domains.find(d=>d.id===u.domainId)?.title,({middle1:'중1',middle2:'중2',middle3:'중3',high1:'고1'})[u.internalBand]].filter(Boolean).join(' · '))+'</span><h2>'+escape(u.title)+'</h2><p>'+escape(u.goals[0])+'</p><strong>탐구 + 확인 10문항 →</strong>';$('scienceCatalog').append(a);}
 }
 function hasScene(){return !['middle1-reading','science-reading'].includes(lessonScene());}
 function lessonScene(){return unit?.lessons?.[lesson]?.sceneId||unit?.sceneId;}

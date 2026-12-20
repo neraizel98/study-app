@@ -127,4 +127,37 @@ await page.waitForFunction(()=>ScienceApp.getState().session.persisted===true);
 await page.reload();
 await page.waitForSelector('#scienceResults:not([hidden])');
 assert.match(await page.locator('#scienceFirstScore').textContent(),/10 \/ 10/);
+// High 1 uses the normal Level 3 list and preserves the selected unit through reload.
+await page.goto(base+'/science.html');
+await page.waitForFunction(()=>ScienceData.high1Units.length===6);
+const high1Units=await page.evaluate(()=>ScienceData.high1Units.map(unit=>({
+    id:unit.id,domain:unit.domainId,scenes:unit.lessons.map(lesson=>lesson.sceneId)
+})));
+for(const {id,domain,scenes} of high1Units){
+    await page.goto(base+'/science.html?level=level3&domain='+domain);
+    await page.locator('.science-unit-card[href$="'+id+'"]').click();
+    await page.waitForSelector('#lessonBody p');
+    assert.equal(await page.locator('#scienceExplanationGrade').isVisible(),false);
+    assert.ok(await page.locator('#scienceLessonSources a').count());
+    for(const [index,scene] of scenes.entries()){
+        await page.locator('#scienceLessons button').nth(index).click();
+        const hasModel=!['middle1-reading','science-reading'].includes(scene);
+        assert.equal(await page.locator('#scienceVisualPanel').isVisible(),hasModel,id);
+        if(hasModel)await page.waitForSelector('#scienceScene svg, #scienceScene canvas');
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,id);
+    }
+}
+await page.click('#scienceStartQuiz');
+await page.waitForSelector('#scienceQuiz:not([hidden])');
+const high1Items=await page.evaluate(()=>ScienceApp.getState().session.questions);
+assert.equal(new Set(high1Items.map(q=>q.id)).size,10);
+assert.ok(high1Items.every(q=>q.unitId===high1Units.at(-1).id&&q.levelId==='level3'));
+for(const item of high1Items){
+    await page.locator('#scienceQuizChoices button').nth(item.answerIndex).click();
+    await page.click('#scienceNextQuestion');
+}
+await page.waitForFunction(()=>ScienceApp.getState().session.persisted===true);
+await page.reload();
+await page.waitForSelector('#scienceResults:not([hidden])');
+assert.match(await page.locator('#scienceFirstScore').textContent(),/10 \/ 10/);
 await page.goto(base+'/science.html?level=level9&unit=bad');assert.match(await page.locator('#scienceCatalog').textContent(),/요청한 레벨/);assert.deepEqual(errors,[]);console.log('science browser: eight models x 3 widths, available meaningful stages, independent orbit conditions, reduced-motion, actual play/pause/reset, condition/draft restore, save failure/retry, user isolation, 10 answers, retry, first score, single report, invalid scope passed');}finally{await browser?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

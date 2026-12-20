@@ -274,6 +274,7 @@
             <button class="level-btn" data-level="middle-1">레벨 2</button>
             <button class="level-btn" data-level="middle-2">레벨 3</button>
             <button class="level-btn" data-level="middle-3">레벨 4</button>
+            <button class="level-btn" data-level="high-1">고1 · 공통수학</button>
         </div>
 
         <!-- 학기 선택기 추가 -->
@@ -298,13 +299,13 @@
             await window.SmartStudy?.LocalRepository?.ready;
             AppUI.init({
                 title: 'Smart Math',
-                subtitle: '레벨 1부터 4까지 수학 원리 마스터'
+                subtitle: '단원별 수학 원리와 퀴즈'
             });
         });
     </script>
     <script src="MathData.js?v=20261019-content-fix"></script>
     <script src="MathDataMiddle1.js?v=20261019-content-fix"></script>
-    <script src="MathDataMiddle1Semester2.js?v=20261216-middle1"></script><script src="MathDataMiddle2.js?v=20261217-middle2"></script><script src="MathDataMiddle3.js?v=20261218-middle3"></script>
+    <script src="MathDataMiddle1Semester2.js?v=20261216-middle1"></script><script src="MathDataMiddle2.js?v=20261217-middle2"></script><script src="MathDataMiddle3.js?v=20261218-middle3"></script><script src="MathDataHigh1.js?v=20261221-high1"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             await window.SmartStudy?.LocalRepository?.ready;
@@ -368,7 +369,7 @@
                         }
                     } else {
                         // 퀴즈 모드: 단원 단위로 타입별 진입
-                        chaptersHtml = ["middle-2", "middle-3"].includes(currentLevel) ? `
+                        chaptersHtml = ["middle-2", "middle-3", "high-1"].includes(currentLevel) ? `
                             <a href="math_quiz.html?level=${currentLevel}&semester=${currentSemester}&unit=${unit.id}&type=basic" class="chapter-item">
                                 <span>단원 확인 (10문항)</span>
                             </a>
@@ -474,6 +475,6 @@
         }
     </script>
 <script src="version-check.js?v=20261116-mock25"></script>
-<script src="parent-scope-guard.js?v=20261023-korean-reading"></script><script src="weekly-schedule.js?v=20261021-stabilization"></script><script src="KoreanVocabData.js?v=20261020-korean-vocab"></script><script src="learning-budget-policy.js?v=20261021-stabilization"></script><script src="learning-plan.js?v=20261218-middle3"></script><script src="unified-learning.js?v=20261106-learning-games-r2"></script><script src="today-journey.js?v=20261104-mock-learning"></script><script src="today-flow.js?v=daily-arithmetic-v1"></script><script src="icons.js?v=20261014-scratchpad"></script><script src="scratchpad.js?v=20261014-scratchpad"></script>
+<script src="parent-scope-guard.js?v=20261023-korean-reading"></script><script src="weekly-schedule.js?v=20261021-stabilization"></script><script src="KoreanVocabData.js?v=20261020-korean-vocab"></script><script src="learning-budget-policy.js?v=20261021-stabilization"></script><script src="learning-plan.js?v=20261221-high1"></script><script src="unified-learning.js?v=20261106-learning-games-r2"></script><script src="today-journey.js?v=20261104-mock-learning"></script><script src="today-flow.js?v=daily-arithmetic-v1"></script><script src="icons.js?v=20261014-scratchpad"></script><script src="scratchpad.js?v=20261014-scratchpad"></script>
 </body>
 </html>

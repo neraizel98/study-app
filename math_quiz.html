@@ -235,12 +235,12 @@
     <script src="english-curriculum.js?v=20261021-english-three-levels"></script><script src="study-timer.js?v=20261102-paper-omr-fix"></script>
     <script src="MathData.js?v=20261019-content-fix"></script>
     <script src="MathDataMiddle1.js?v=20261019-content-fix"></script>
-    <script src="MathDataMiddle1Semester2.js?v=20261216-middle1"></script><script src="MathDataMiddle2.js?v=20261217-middle2"></script><script src="MathDataMiddle3.js?v=20261218-middle3"></script>
+    <script src="MathDataMiddle1Semester2.js?v=20261216-middle1"></script><script src="MathDataMiddle2.js?v=20261217-middle2"></script><script src="MathDataMiddle3.js?v=20261218-middle3"></script><script src="MathDataHigh1.js?v=20261221-high1"></script>
     <script src="math-session-questions.js?v=20261023-progression"></script>
     <script src="quiz-exposure.js?v=20261106-learning-games-r2"></script>
     <script src="MathQuizData.js?v=20261019-content-fix"></script>
     <script src="MathQuizMiddle1.js?v=20261021-stabilization"></script>
-    <script src="MathQuizMiddle1Semester2.js?v=20261216-middle1"></script><script src="MathQuizMiddle2.js?v=20261217-middle2"></script><script src="MathQuizMiddle3.js?v=20261218-middle3"></script>
+    <script src="MathQuizMiddle1Semester2.js?v=20261216-middle1"></script><script src="MathQuizMiddle2.js?v=20261217-middle2"></script><script src="MathQuizMiddle3.js?v=20261218-middle3"></script><script src="MathQuizHigh1.js?v=20261221-high1"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             await window.SmartStudy?.LocalRepository?.ready;
@@ -274,7 +274,7 @@
             }
 
             const isReviewMode = params.get('mode') === 'review';
-            const typeName = ['middle-2', 'middle-3'].includes(levelId) ? '단원 확인' : typeId === 'basic' ? '기본 계산' : typeId === 'advanced' ? '심화 연산' : '서술형';
+            const typeName = ['middle-2', 'middle-3', 'high-1'].includes(levelId) ? '단원 확인' : typeId === 'basic' ? '기본 계산' : typeId === 'advanced' ? '심화 연산' : '서술형';
 
             const levelData = (window.MathData || {})[levelId];
             if (!levelData) {
@@ -610,7 +610,7 @@
                     kakaoBtn.innerHTML = '💬 아빠에게 결과 전송하기 🏆';
                     kakaoBtn.onclick = () => {
                         const pct = Math.round((quizSessionData.currentScore / quizSessionData.total) * 100);
-                        const gradeLabel = {'elementary-6':'초6','middle-1':'중1','middle-2':'중2','middle-3':'중3'}[levelId] || levelId;
+                        const gradeLabel = {'elementary-6':'초6','middle-1':'중1','middle-2':'중2','middle-3':'중3','high-1':'고1'}[levelId] || levelId;
                         const levelInfo = `${gradeLabel}-${semesterId} (${unit.title})`;
                         
                         KakaoShare.sendReport('math', quizSessionData.currentScore, quizSessionData.total, pct, quizSessionData.initialScore, quizSessionData.roundCount, {
@@ -700,7 +700,7 @@
         }
     </script>
 <script src="version-check.js?v=20261116-mock25"></script>
-<script src="parent-scope-guard.js?v=20261023-korean-reading"></script><script src="weekly-schedule.js?v=20261021-stabilization"></script><script src="KoreanVocabData.js?v=20261020-korean-vocab"></script><script src="learning-budget-policy.js?v=20261021-stabilization"></script><script src="learning-plan.js?v=20261218-middle3"></script><script src="unified-learning.js?v=20261106-learning-games-r2"></script><script src="today-journey.js?v=20261104-mock-learning"></script><script src="today-flow.js?v=daily-arithmetic-v1"></script><script src="celebrate.js?v=20261014-redesign"></script>
+<script src="parent-scope-guard.js?v=20261023-korean-reading"></script><script src="weekly-schedule.js?v=20261021-stabilization"></script><script src="KoreanVocabData.js?v=20261020-korean-vocab"></script><script src="learning-budget-policy.js?v=20261021-stabilization"></script><script src="learning-plan.js?v=20261221-high1"></script><script src="unified-learning.js?v=20261106-learning-games-r2"></script><script src="today-journey.js?v=20261104-mock-learning"></script><script src="today-flow.js?v=daily-arithmetic-v1"></script><script src="celebrate.js?v=20261014-redesign"></script>
 <script src="icons.js?v=20261014-scratchpad"></script><script src="scratchpad.js?v=20261014-scratchpad"></script>
 </body>
 </html>

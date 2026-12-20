@@ -72,3 +72,13 @@ test('middle3 headline passage teaches and checks an evidence-based correction m
  assert(passage.grammarNotes.some(note=>note.title.includes('범위만 정정하기')));
  assert(passage.source.note.includes('2022-33'));
 });
+
+test('high1 museum passage teaches and checks a bounded summary',()=>{
+ const data=load().EnglishReadingData;
+ const passage=data.units.find(unit=>unit.id==='hr1-unit1').passages.find(item=>item.id==='hr1-unit1-p1');
+ assert.deepEqual(Array.from(passage.questions,question=>question.id),Array.from({length:7},(_,i)=>'hr1-unit1-p1-q'+(i+1)));
+ const question=passage.questions.at(-1);
+ assert.match(question.choices[question.answerIndex],/the count did not measure learning/);
+ assert(passage.grammarNotes.some(note=>note.title.includes('제한 조건과 함께 요약하기')));
+ assert(passage.source.note.includes('2022-33'));
+});

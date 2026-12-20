@@ -31,7 +31,7 @@ for(const passage of passages){
  assert(!ids.has(passage.id));ids.add(passage.id);
  assert.equal(passage.levelId,api.levelForGrade(passage.grade));
  assert(passage.lines.length>=5&&passage.lines.every(line=>typeof line==='string'&&line.trim()));
- assert.equal(passage.questions.length,['kr-m1-r5-v1','kr-m2-r5-v1','kr-m3-r4-v1'].includes(passage.id)?7:6);
+ assert.equal(passage.questions.length,['kr-m1-r5-v1','kr-m2-r5-v1','kr-m3-r4-v1','kr-h1-r5-v1'].includes(passage.id)?7:6);
  if(passage.id==='kr-m1-r5-v1'){
   assert.equal(passage.questions.at(-1).id,'kr-m1-r5-v1-q7');
   assert.equal(passage.questions.at(-1).subskill,'홍보 자료 검증');
@@ -47,6 +47,12 @@ for(const passage of passages){
   assert.equal(question.id,'kr-m3-r4-v1-q7');
   assert.match(question.answer,/공개 사용 동의.*연락처/);
   assert(c.KoreanReadingMiddleLessons['kr-m3-r4'].some(lesson=>lesson.examples.some(example=>example.label.includes('자료 공개 범위'))));
+ }
+ if(passage.id==='kr-h1-r5-v1'){
+  const question=passage.questions.at(-1);
+  assert.equal(question.id,'kr-h1-r5-v1-q7');
+  assert.match(question.answer,/약 14%/);
+  assert(c.KoreanReadingHighLessons['kr-h1-r5'].some(lesson=>lesson.examples.some(example=>example.label.includes('그래프가 주는 인상'))));
  }
  assert(passage.questions.some(q=>q.question.includes('보기')),`${passage.id}: apply to a new case`);
  for(const q of passage.questions){
