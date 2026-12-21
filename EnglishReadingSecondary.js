@@ -365,6 +365,19 @@
         ['Attendance remained useful, but the museum began reading it alongside evidence of access and learning, recognizing that one visible measure could not represent every purpose of a public institution.','관람객 수는 여전히 유용했지만 박물관은 눈에 잘 보이는 수치 하나가 공공기관의 모든 목적을 대표할 수 없음을 알고 접근성과 학습의 근거와 함께 해석하기 시작했습니다.']
     ],[['hesitated','망설였다','paused because of uncertainty','rejected without consideration','announced with complete confidence','counted with an automatic device',0],['attendance','관람객 수'],['voluntary','자발적인'],['identifying','신원을 알아볼 수 있는'],['institution','기관']],["h1u6", "whether가 이끄는 명사절", "whether visitors understood ...는 방문객이 이해했는지라는 확인 내용을 나타냅니다. understood, felt, wished는 visitors를 주어로 공유하는 병렬 동사입니다.", 0],['What problem did first-time visitors report?','Labels assumed specialist knowledge they lacked.','Free entry required a café purchase.','The museum refused questions from families.','Every display was closed on weekends.',5],['A museum needs several kinds of evidence to judge its different purposes.','Entrance counts have no useful role in museum management.','Free admission prevents any learning from taking place.','A café visit must always be excluded from public value.'],['They',4,'the education team','the identifying details','the entrance counters','the café customers',0],['The same attendance increase can coexist with barriers to learning.','A larger visitor count proves that every label is clear.','All brief visits were treated as worthless.','The interviews identified every visitor by name.',[0,3,5],'방문은 늘었지만 설명을 이해하기 어려운 문제는 별도로 남아 있었습니다.'],['some labels were rewritten and tested',6]);
 
+    // 교육부 고시 제2022-33호 별책 14, 공통영어2 [10공영2-02-05].
+    const attendance = data.units.find(unit => unit.id === 'hr1-unit1').passages.find(passage => passage.id === 'hr1-unit1-p1');
+    attendance.grammarNotes.push({
+        title: '두 가지 근거를 제한 조건과 함께 요약하기',
+        text: 'Model summary: Visits rose after free entry began, but the count did not measure learning. Interviews revealed difficulty with technical labels, so the team revised and tested some of them. Use but for the limit and so for the response. 조사에 없는 인과관계나 전체 방문객에 대한 단정을 덧붙이지 않아요.'
+    });
+    attendance.questions.push(q('hr1-unit1-p1-q7','main',
+        'Which two-sentence summary would accurately brief a museum volunteer who has not read the report?',
+        '보고서를 아직 읽지 않은 자원봉사자에게 전달할 정확한 두 문장 요약을 고르세요.',
+        ['Attendance rose after free entry began, but the count did not measure learning. Interviews revealed difficulty with some labels, so the team revised and tested them.', 'The rise in visits proved that the labels were easy to understand. The team therefore cancelled all plans to review them.', 'Interviews showed that every visitor came to use the café. The museum therefore decided to end free admission.', 'After all exhibition labels were revised, the number of visits fell. This established that clearer labels discourage museum visits.'],
+        [0,3,5,6], '입장 집계의 증가, 이해도를 보여 주지 못하는 한계, 면담에서 확인한 문제와 대응을 함께 담았습니다. 방문 증가가 이해도 상승을 증명한다고 단정하지 않았습니다.'));
+    attendance.source.note += ' · 교육부 고시 제2022-33호 별책 14 참고';
+
     add('high1','hr1-unit1','Where Shade Matters Most','공공 자원의 배분 기준',1,[
         ['A town had enough funding to plant trees along only a few streets that year, so its planners initially proposed giving the same number to each neighborhood.','한 마을은 그해 일부 거리에만 나무를 심을 예산이 있어 계획 담당자들은 처음에 동네마다 같은 수를 주자고 제안했습니다.'],
         ['Equal numbers seemed easy to explain at a public meeting, especially because residents could compare the allocations without needing a complicated map or technical report.','같은 수량은 주민들이 복잡한 지도나 기술 보고서 없이 배분을 비교할 수 있어 공청회에서 설명하기 쉬워 보였습니다.'],

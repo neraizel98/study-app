@@ -4,7 +4,7 @@
     const data = () => root.ScienceData || { units: [], levels: [] };
     function findUnit(levelId, unitId) {
         if (!data().levels.some(level => level.id === levelId && level.available)) return null;
-        const units = levelId === 'level2' ? [...(data().middle1Units || []), ...(data().middle2Units || []), ...(data().middle3Units || [])] : data().units;
+        const units = levelId === 'level2' ? [...(data().middle1Units || []), ...(data().middle2Units || []), ...(data().middle3Units || [])] : levelId === 'level3' ? (data().high1Units || []) : data().units;
         return units.find(unit => unit.levelId === levelId && unit.id === unitId) || null;
     }
     function contextOf(value) {

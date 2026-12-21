@@ -61,6 +61,19 @@ case 'upperQuartile': {
     return fraction(sorted[3]+sorted[4],2);
 }
 case 'iqrDifference':return decimal((p[3]-p[2])-(p[1]-p[0]));
+case 'quadraticValue':return decimal((p[0]*p[3]+p[1])*p[3]+p[2]);
+case 'sumThree':return decimal(p.reduce((sum,n)=>sum+n,0));
+case 'discriminant':return decimal(p[1]**2-4*p[0]*p[2]);
+case 'largerRoot':return decimal(Math.max(...p));
+case 'combination':
+case 'permutation': {
+    const [n,k]=p;
+    let count=1, factorial=1;
+    for(let i=0;i<k;i++){count*=n-i;factorial*=i+1;}
+    return meta.kind==='combination'?fraction(count,factorial):decimal(count);
+}
+case 'dotTwo':return decimal(p[0]*p[2]+p[1]*p[3]);
+case 'inverseAffine':return fraction(p[2]-p[1],p[0]);
 case 'squareRoot':return decimal(Math.sqrt(p[0]));
 case 'radicalCoefficient':return decimal(Math.sqrt(p[0]/p[1]));
 case 'positiveLength':return decimal((Math.sqrt(p[0]**2+4*p[1])-p[0])/2);

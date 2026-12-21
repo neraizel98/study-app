@@ -436,6 +436,10 @@
     ]);
     const skills = ['중심 내용', '전개 방식', '추론', '추론', '근거 판단', '내용 확인'];
     const subskills = ['중심 내용', '글의 구조', '추론', '적용', '근거 확인', '비판적 읽기'];
+    // 교육부 고시 제2022-33호 별책 5, 공통국어2 [10공국2-06-01].
+    const dashboardPrompt = '〈보기〉 구청 홍보 카드의 막대그래프는 대기 시간 14분과 12분을 나타낸다. 세로축은 11분부터 시작한다. 카드 제목은 “대기 시간 3분의 2 감소”이다. 온라인 게시판에 이 카드의 문제를 비평한다면 가장 적절한 내용은?';
+    const dashboardAnswer = '막대 길이는 세로축의 시작값에 따라 달라진다. 실제 감소는 2분으로 이전 값의 약 14%이므로, 제목을 바로잡고 기준이 드러나는 그래프를 제시해야 한다.';
+    const dashboardExplanation = '11분을 뺀 막대 높이는 3과 1이지만 이는 실제 대기 시간의 비율이 아니에요. 실제 수치의 차이 2분을 이전 값 14분으로 나누어 감소율을 구해요. 비평에는 표현이 주는 인상, 그 인상이 생긴 방법, 독자가 수치를 정확히 해석할 수 있게 하는 개선안을 담아요.';
     packets.forEach((packet, packetIndex) => {
         const unitId = `kr-h${packet.grade - 9}-r${packet.slot}`;
         const id = `${unitId}-v1`;
@@ -448,9 +452,17 @@
             return {id: `${id}-q${questionIndex + 1}`, skill: skills[questionIndex], subskill: subskills[questionIndex], question, choices: rotated,
                 answer, difficulty: 'standard', evidence, explanation, evidenceLines};
         });
+        const hasDashboardExample = packet.grade === 10 && packet.slot === 5;
+        if (hasDashboardExample) {
+            questions.push({id: id + '-q7', skill: '근거 판단', subskill: '매체 자료 비평',
+                question: dashboardPrompt,
+                choices: ['수치를 두 개 제시했으므로 제목이 옳다.', dashboardAnswer, '그래프의 세로축은 언제나 0부터 시작하므로 그림을 다시 확인할 필요가 없다.', '사람들이 빨리 이해하도록 원래 수치를 없애고 막대만 남겨야 한다.'],
+                answer: dashboardAnswer, difficulty: 'standard', evidence: '〈보기〉에서 대기 시간은 14분에서 12분으로 줄었고, 세로축은 11분에서 시작해요.',
+                explanation: dashboardExplanation, evidenceLines: []});
+        }
         window.ReadingPassages.push({id, levelId: 'level2', grade: packet.grade, unitId,
             category: packet.category, title: packet.title, difficulty: 'standard',
-            sourceNote: '자체 창작 · EBS 국어 독해 학습 요소 참고', lines: packet.lines, questions});
+            sourceNote: hasDashboardExample ? '자체 창작 · EBS 국어 독해 학습 요소 및 교육부 고시 제2022-33호 별책 5 참고' : '자체 창작 · EBS 국어 독해 학습 요소 참고', lines: packet.lines, questions});
         const guide = guides[packet.slot - 1];
         // 이론만 반복하지 않고 각 학년의 실제 원문, 그 원문에 붙은 판단, 새 보기의 오답을 대조한다.
         const focus = packet.checks[packet.slot === 7 ? 1 : 2];
@@ -482,5 +494,9 @@
                 example: `${applicationQuestion}\n${applicationAnswer}\n${applicationReason}`,
                 tip: '선택지의 표현이 비슷해도 누가, 무엇을, 어느 조건에서 판단하는지가 같은지 대조하세요. 새 사실을 보태야만 성립하는 선택지는 경계하세요.'}
         ];
+        if (hasDashboardExample) window.KoreanReadingHighLessons[unitId][1].examples.push({
+            label: '매체 비평 · 그래프가 주는 인상 검토', text: dashboardPrompt,
+            analysis: dashboardAnswer + ' ' + dashboardExplanation
+        });
     });
 })();
